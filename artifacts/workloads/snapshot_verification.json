@@ -1,0 +1,178 @@
+{
+  "datasets": {
+    "sakila": {
+      "canonical_db": "sakila",
+      "experimental_db": "sakila_exp",
+      "pre_canonical_sha256": "88d90efbbc80717be6499eaeb93c03850b9e8bf568ad27cb1bb266cb1e79694b",
+      "post_canonical_sha256": "88d90efbbc80717be6499eaeb93c03850b9e8bf568ad27cb1bb266cb1e79694b",
+      "canonical_total_rows": 47268,
+      "canonical_unchanged": true,
+      "initial_clone_exact_match": true,
+      "canonicalization": "typed_length_prefixed_multiset_sha256_mod_2_256",
+      "status": "PASS"
+    },
+    "northwind": {
+      "canonical_db": "northwind",
+      "experimental_db": "northwind_exp",
+      "pre_canonical_sha256": "d96cde73d4a39099d92d274c6fcad09696f54054e9f82b2defdcbeec1b506800",
+      "post_canonical_sha256": "d96cde73d4a39099d92d274c6fcad09696f54054e9f82b2defdcbeec1b506800",
+      "canonical_total_rows": 3308,
+      "canonical_unchanged": true,
+      "initial_clone_exact_match": true,
+      "canonicalization": "typed_length_prefixed_multiset_sha256_mod_2_256",
+      "status": "PASS"
+    },
+    "tpch_sf001": {
+      "canonical_db": "tpch_sf001",
+      "experimental_db": "tpch_sf001_exp",
+      "pre_canonical_sha256": "04365f8cc32a1c68c5e129622423cfe1860ba6c4f92f30ce6fe5649091f27c87",
+      "post_canonical_sha256": "04365f8cc32a1c68c5e129622423cfe1860ba6c4f92f30ce6fe5649091f27c87",
+      "canonical_total_rows": 86805,
+      "canonical_unchanged": true,
+      "initial_clone_exact_match": true,
+      "canonicalization": "typed_length_prefixed_multiset_sha256_mod_2_256",
+      "status": "PASS"
+    },
+    "tpch_sf01": {
+      "canonical_db": "tpch_sf01",
+      "experimental_db": "tpch_sf01_exp",
+      "pre_canonical_sha256": "cb9f612e6a16c526b86dbdc76a5afada6bdbf41b3d60e5ab4da5a2cc3863a891",
+      "post_canonical_sha256": "cb9f612e6a16c526b86dbdc76a5afada6bdbf41b3d60e5ab4da5a2cc3863a891",
+      "canonical_total_rows": 866602,
+      "canonical_unchanged": true,
+      "initial_clone_exact_match": true,
+      "canonicalization": "typed_length_prefixed_multiset_sha256_mod_2_256",
+      "status": "PASS"
+    }
+  },
+  "status": "PASS",
+  "general_log_state_after_run": {
+    "general_log": "OFF",
+    "general_log_file": "D:/PROJECTS/BigData/data/workloads/raw_logs/tpch_sf01/tpch_sf01_read_heavy_heldout.log",
+    "log_output": "FILE"
+  },
+  "deep_qa_verification": {
+    "checked_at_utc": "2026-12-28T18:52:37.906386+00:00",
+    "workload_rw_grants": [
+      "GRANT USAGE ON *.* TO `workload_rw`@`127.0.0.1`",
+      "GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE, SHOW VIEW, TRIGGER ON `northwind_exp`.* TO `workload_rw`@`127.0.0.1`",
+      "GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE, SHOW VIEW, TRIGGER ON `sakila_exp`.* TO `workload_rw`@`127.0.0.1`",
+      "GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE, SHOW VIEW, TRIGGER ON `tpch_sf001_exp`.* TO `workload_rw`@`127.0.0.1`",
+      "GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE, SHOW VIEW, TRIGGER ON `tpch_sf01_exp`.* TO `workload_rw`@`127.0.0.1`"
+    ],
+    "workload_rw_zero_canonical_grants": true,
+    "experimental_schema_parity": {
+      "sakila": {
+        "experimental_db": "sakila_exp",
+        "canonical_objects": {
+          "base_tables": 16,
+          "views": 7,
+          "triggers": 6,
+          "routines": 6,
+          "foreign_keys": 22,
+          "primary_keys": 16
+        },
+        "experimental_objects": {
+          "base_tables": 16,
+          "views": 7,
+          "triggers": 6,
+          "routines": 6,
+          "foreign_keys": 22,
+          "primary_keys": 16
+        },
+        "exact_schema_object_match": true
+      },
+      "northwind": {
+        "experimental_db": "northwind_exp",
+        "canonical_objects": {
+          "base_tables": 13,
+          "views": 0,
+          "triggers": 0,
+          "routines": 0,
+          "foreign_keys": 13,
+          "primary_keys": 13
+        },
+        "experimental_objects": {
+          "base_tables": 13,
+          "views": 0,
+          "triggers": 0,
+          "routines": 0,
+          "foreign_keys": 13,
+          "primary_keys": 13
+        },
+        "exact_schema_object_match": true
+      },
+      "tpch_sf001": {
+        "experimental_db": "tpch_sf001_exp",
+        "canonical_objects": {
+          "base_tables": 8,
+          "views": 0,
+          "triggers": 0,
+          "routines": 0,
+          "foreign_keys": 8,
+          "primary_keys": 8
+        },
+        "experimental_objects": {
+          "base_tables": 8,
+          "views": 0,
+          "triggers": 0,
+          "routines": 0,
+          "foreign_keys": 8,
+          "primary_keys": 8
+        },
+        "exact_schema_object_match": true
+      },
+      "tpch_sf01": {
+        "experimental_db": "tpch_sf01_exp",
+        "canonical_objects": {
+          "base_tables": 8,
+          "views": 0,
+          "triggers": 0,
+          "routines": 0,
+          "foreign_keys": 8,
+          "primary_keys": 8
+        },
+        "experimental_objects": {
+          "base_tables": 8,
+          "views": 0,
+          "triggers": 0,
+          "routines": 0,
+          "foreign_keys": 8,
+          "primary_keys": 8
+        },
+        "exact_schema_object_match": true
+      }
+    },
+    "cross_schema_canonical_refs_in_triggers_or_routines": [],
+    "isolated_restoration_demo": {
+      "fixture_db": "smoke_env_db",
+      "mutation_detected": true,
+      "restoration_exact_match": true,
+      "preserves_null_vs_literal_null_tag": true,
+      "status": "PASS"
+    },
+    "live_canonical_recheck": {
+      "northwind": {
+        "saved_pre_sha256": "d96cde73d4a39099d92d274c6fcad09696f54054e9f82b2defdcbeec1b506800",
+        "live_sha256": "d96cde73d4a39099d92d274c6fcad09696f54054e9f82b2defdcbeec1b506800",
+        "exact_match": true
+      },
+      "sakila": {
+        "saved_pre_sha256": "88d90efbbc80717be6499eaeb93c03850b9e8bf568ad27cb1bb266cb1e79694b",
+        "live_sha256": "88d90efbbc80717be6499eaeb93c03850b9e8bf568ad27cb1bb266cb1e79694b",
+        "exact_match": true
+      },
+      "tpch_sf001": {
+        "saved_pre_sha256": "04365f8cc32a1c68c5e129622423cfe1860ba6c4f92f30ce6fe5649091f27c87",
+        "live_sha256": "04365f8cc32a1c68c5e129622423cfe1860ba6c4f92f30ce6fe5649091f27c87",
+        "exact_match": true
+      },
+      "tpch_sf01": {
+        "saved_pre_sha256": "cb9f612e6a16c526b86dbdc76a5afada6bdbf41b3d60e5ab4da5a2cc3863a891",
+        "live_sha256": "cb9f612e6a16c526b86dbdc76a5afada6bdbf41b3d60e5ab4da5a2cc3863a891",
+        "exact_match": true
+      }
+    },
+    "status": "PASS"
+  }
+}
