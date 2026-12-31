@@ -1,4 +1,4 @@
-# Normalize line endings across Windows/Linux while keeping shell scripts OS-appropriate
+# Normalize line endings across source code, docs, configs, and scripts
 * text=auto eol=lf
 *.ps1 text eol=crlf
 *.cmd text eol=crlf
@@ -8,3 +8,11 @@
 *.png binary
 *.svg binary
 *.ico binary
+
+# Preserve exact raw bytes (including original line endings) for immutable
+# research artifacts, manifests, frozen plans, and workload schedules whose
+# cryptographic SHA-256 digests are verified in code and provenance audits.
+data/workloads/schedules/**/*.jsonl -text
+artifacts/**/*.json -text
+artifacts/**/*.csv -text
+artifacts/selected_results/**/*.md -text
