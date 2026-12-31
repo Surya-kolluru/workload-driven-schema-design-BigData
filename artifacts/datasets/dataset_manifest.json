@@ -1,0 +1,54 @@
+{
+  "project": "Workload-Driven Embed/Reference Schema Design",
+  "phase": "Phase 2 \u2014 Dataset Acquisition, Loading, Validation, and Profiling",
+  "generated_at_utc": "2026-12-28T17:53:27.689888+00:00",
+  "overall_status": "PASS",
+  "resources": {
+    "ram_free_before_gb": 2.61,
+    "ram_free_after_gb": 2.6,
+    "disk_d_free_before_gb": 47.2,
+    "disk_d_free_after_gb": 47.2
+  },
+  "datasets": {
+    "sakila": {
+      "database": "sakila",
+      "version": "1.5 (archive Last-Modified 2026-11-30)",
+      "mysql_version": "8.4.13",
+      "schema_fingerprint_sha256": "8d833b67a060a6279d994ed06a44c5d7d03de7e5c1103cc5c18e8620324078e9",
+      "total_rows": 47268,
+      "validation_status": "PASS",
+      "catalog_path": "artifacts/datasets/catalogs/sakila.json",
+      "schema_graph_path": "artifacts/datasets/schema_graphs/sakila.mmd"
+    },
+    "northwind": {
+      "database": "northwind",
+      "version": "sql-server-samples@7f0630c531f83af7b78e371e55401c71b2c0de9c",
+      "mysql_version": "8.4.13",
+      "schema_fingerprint_sha256": "afb7059251eb233bc34878d70acaeae653fca26430dcb8f9eb369057b2ad5454",
+      "total_rows": 3308,
+      "validation_status": "PASS",
+      "catalog_path": "artifacts/datasets/catalogs/northwind.json",
+      "schema_graph_path": "artifacts/datasets/schema_graphs/northwind.mmd"
+    },
+    "tpch_sf001": {
+      "database": "tpch_sf001",
+      "version": "SF=0.01 (non-official scaled-down research dataset)",
+      "mysql_version": "8.4.13",
+      "schema_fingerprint_sha256": "9b4797fce8c277afe1ff505c79a7e39885cef683fe0364453ddb306e97194280",
+      "total_rows": 86805,
+      "validation_status": "PASS",
+      "catalog_path": "artifacts/datasets/catalogs/tpch_sf001.json",
+      "schema_graph_path": "artifacts/datasets/schema_graphs/tpch_sf001.mmd"
+    },
+    "tpch_sf01": {
+      "database": "tpch_sf01",
+      "version": "SF=0.1 (non-official scaled-down research dataset)",
+      "mysql_version": "8.4.13",
+      "schema_fingerprint_sha256": "9b4797fce8c277afe1ff505c79a7e39885cef683fe0364453ddb306e97194280",
+      "total_rows": 866602,
+      "validation_status": "PASS",
+      "catalog_path": "artifacts/datasets/catalogs/tpch_sf01.json",
+      "schema_graph_path": "artifacts/datasets/schema_graphs/tpch_sf01.mmd"
+    }
+  }
+}

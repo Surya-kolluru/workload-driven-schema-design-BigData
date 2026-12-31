@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or experimental artifacts, please cite this repository alongside the base paper (DOI: 10.46481/jnsps.2023.1089)."
+title: "Workload-Driven Embed/Reference Schema Design"
+type: software
+authors:
+  - family-names: Hiroshini
+    given-names: K
+  - family-names: Suryesh
+    given-names: K K
+repository-code: "https://github.com/Surya-kolluru/workload-driven-schema-design-BigData"
+abstract: >-
+  Workload-mined, BSON-feasibility-aware embed/reference schema optimization,
+  staged migration, differential SQL-versus-hand-written-MQL equivalence
+  verification, controlled benchmarking, and break-even drift re-decision
+  framework for MySQL 8 to MongoDB 8 relational-to-document migration.
+keywords:
+  - relational-to-document migration
+  - mongodb schema design
+  - apache spark
+  - workload mining
+  - differential testing
+  - bson size constraint
+  - break-even adaptation

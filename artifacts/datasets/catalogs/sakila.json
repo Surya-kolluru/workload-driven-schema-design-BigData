@@ -1,0 +1,2916 @@
+{
+  "dataset": "sakila",
+  "dataset_version": "1.5 (archive Last-Modified 2026-11-30)",
+  "database": "sakila",
+  "mysql_version": "8.4.13",
+  "extracted_at_utc": "2026-12-28T18:04:15.289599+00:00",
+  "schema_fingerprint_sha256": "8d833b67a060a6279d994ed06a44c5d7d03de7e5c1103cc5c18e8620324078e9",
+  "summary": {
+    "base_table_count": 16,
+    "view_count": 7,
+    "trigger_count": 0,
+    "routine_count": 0,
+    "declared_fk_count": 22,
+    "composite_pk_tables": [
+      "film_actor",
+      "film_category"
+    ],
+    "self_reference_count": 0,
+    "cycle_count": 1,
+    "junction_table_count": 2,
+    "total_exact_rows": 47268
+  },
+  "views": [
+    "actor_info",
+    "customer_list",
+    "film_list",
+    "nicer_but_slower_film_list",
+    "sales_by_film_category",
+    "sales_by_store",
+    "staff_list"
+  ],
+  "triggers": [],
+  "routines": [],
+  "junction_tables": [
+    {
+      "table": "film_actor",
+      "primary_key": [
+        "actor_id",
+        "film_id"
+      ],
+      "referenced_parents": [
+        "actor",
+        "film"
+      ]
+    },
+    {
+      "table": "film_category",
+      "primary_key": [
+        "film_id",
+        "category_id"
+      ],
+      "referenced_parents": [
+        "category",
+        "film"
+      ]
+    }
+  ],
+  "cycles": [
+    [
+      "staff",
+      "store",
+      "staff"
+    ]
+  ],
+  "tables": {
+    "actor": {
+      "table_id": "tbl_actor",
+      "table_name": "actor",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 200,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "actor_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_actor_last_name",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "last_name"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "actor_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "actor_id",
+          "ordinal_position": 1,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "first_name",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(45)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_name",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(45)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 4,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "address": {
+      "table_id": "tbl_address",
+      "table_name": "address",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 603,
+      "physical_data_bytes": 98304,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "address_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_fk_city_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "city_id"
+          ]
+        },
+        {
+          "name": "idx_location",
+          "unique": false,
+          "type": "SPATIAL",
+          "columns": [
+            "location"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "address_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "address_id",
+          "ordinal_position": 1,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "address",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(50)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "address2",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(50)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "district",
+          "ordinal_position": 4,
+          "data_type": "varchar",
+          "column_type": "varchar(20)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "city_id",
+          "ordinal_position": 5,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "postal_code",
+          "ordinal_position": 6,
+          "data_type": "varchar",
+          "column_type": "varchar(10)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "phone",
+          "ordinal_position": 7,
+          "data_type": "varchar",
+          "column_type": "varchar(20)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "location",
+          "ordinal_position": 8,
+          "data_type": "geometry",
+          "column_type": "geometry",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "SPATIAL"
+          ]
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 9,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {
+        "address2": 4,
+        "postal_code": 0
+      },
+      "special_columns": [
+        {
+          "column": "location",
+          "type": "geometry",
+          "flags": [
+            "SPATIAL"
+          ]
+        },
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "category": {
+      "table_id": "tbl_category",
+      "table_name": "category",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 16,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 0,
+      "primary_key": [
+        "category_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "category_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "category_id",
+          "ordinal_position": 1,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "name",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(25)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 3,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "city": {
+      "table_id": "tbl_city",
+      "table_name": "city",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 600,
+      "physical_data_bytes": 49152,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "city_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_fk_country_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "country_id"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "city_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "city_id",
+          "ordinal_position": 1,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "city",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(50)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "country_id",
+          "ordinal_position": 3,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 4,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "country": {
+      "table_id": "tbl_country",
+      "table_name": "country",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 109,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 0,
+      "primary_key": [
+        "country_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "country_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "country_id",
+          "ordinal_position": 1,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "country",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(50)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 3,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "customer": {
+      "table_id": "tbl_customer",
+      "table_name": "customer",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 599,
+      "physical_data_bytes": 81920,
+      "physical_index_bytes": 49152,
+      "primary_key": [
+        "customer_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_fk_address_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "address_id"
+          ]
+        },
+        {
+          "name": "idx_fk_store_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "store_id"
+          ]
+        },
+        {
+          "name": "idx_last_name",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "last_name"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "customer_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "customer_id",
+          "ordinal_position": 1,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "store_id",
+          "ordinal_position": 2,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "first_name",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(45)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_name",
+          "ordinal_position": 4,
+          "data_type": "varchar",
+          "column_type": "varchar(45)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "email",
+          "ordinal_position": 5,
+          "data_type": "varchar",
+          "column_type": "varchar(50)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "address_id",
+          "ordinal_position": 6,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "active",
+          "ordinal_position": 7,
+          "data_type": "tinyint",
+          "column_type": "tinyint(1)",
+          "is_nullable": false,
+          "default": "1",
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "create_date",
+          "ordinal_position": 8,
+          "data_type": "datetime",
+          "column_type": "datetime",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 9,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {
+        "email": 0,
+        "last_update": 0
+      },
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "film": {
+      "table_id": "tbl_film",
+      "table_name": "film",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 1000,
+      "physical_data_bytes": 196608,
+      "physical_index_bytes": 81920,
+      "primary_key": [
+        "film_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_fk_language_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "language_id"
+          ]
+        },
+        {
+          "name": "idx_fk_original_language_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "original_language_id"
+          ]
+        },
+        {
+          "name": "idx_title",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "title"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "film_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "film_id",
+          "ordinal_position": 1,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "title",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(128)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 128,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "description",
+          "ordinal_position": 3,
+          "data_type": "text",
+          "column_type": "text",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 65535,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": [
+            "TEXT"
+          ]
+        },
+        {
+          "name": "release_year",
+          "ordinal_position": 4,
+          "data_type": "year",
+          "column_type": "year",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "YEAR"
+          ]
+        },
+        {
+          "name": "language_id",
+          "ordinal_position": 5,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "original_language_id",
+          "ordinal_position": 6,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "rental_duration",
+          "ordinal_position": 7,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": "3",
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "rental_rate",
+          "ordinal_position": 8,
+          "data_type": "decimal",
+          "column_type": "decimal(4,2)",
+          "is_nullable": false,
+          "default": "4.99",
+          "char_max_length": null,
+          "numeric_precision": 4,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "length",
+          "ordinal_position": 9,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "replacement_cost",
+          "ordinal_position": 10,
+          "data_type": "decimal",
+          "column_type": "decimal(5,2)",
+          "is_nullable": false,
+          "default": "19.99",
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "rating",
+          "ordinal_position": 11,
+          "data_type": "enum",
+          "column_type": "enum('G','PG','PG-13','R','NC-17')",
+          "is_nullable": true,
+          "default": "G",
+          "char_max_length": 5,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": [
+            "ENUM"
+          ]
+        },
+        {
+          "name": "special_features",
+          "ordinal_position": 12,
+          "data_type": "set",
+          "column_type": "set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 54,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": [
+            "SET"
+          ]
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 13,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {
+        "description": 0,
+        "release_year": 0,
+        "original_language_id": 1000,
+        "length": 0,
+        "rating": 0,
+        "special_features": 0
+      },
+      "special_columns": [
+        {
+          "column": "description",
+          "type": "text",
+          "flags": [
+            "TEXT"
+          ]
+        },
+        {
+          "column": "release_year",
+          "type": "year",
+          "flags": [
+            "YEAR"
+          ]
+        },
+        {
+          "column": "rental_rate",
+          "type": "decimal(4,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "column": "replacement_cost",
+          "type": "decimal(5,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "column": "rating",
+          "type": "enum('G','PG','PG-13','R','NC-17')",
+          "flags": [
+            "ENUM"
+          ]
+        },
+        {
+          "column": "special_features",
+          "type": "set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')",
+          "flags": [
+            "SET"
+          ]
+        },
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "film_actor": {
+      "table_id": "tbl_film_actor",
+      "table_name": "film_actor",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 5462,
+      "physical_data_bytes": 196608,
+      "physical_index_bytes": 81920,
+      "primary_key": [
+        "actor_id",
+        "film_id"
+      ],
+      "is_composite_pk": true,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_fk_film_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "film_id"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "actor_id",
+            "film_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "actor_id",
+          "ordinal_position": 1,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "film_id",
+          "ordinal_position": 2,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 3,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "film_category": {
+      "table_id": "tbl_film_category",
+      "table_name": "film_category",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 1000,
+      "physical_data_bytes": 65536,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "film_id",
+        "category_id"
+      ],
+      "is_composite_pk": true,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "fk_film_category_category",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "category_id"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "film_id",
+            "category_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "film_id",
+          "ordinal_position": 1,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "category_id",
+          "ordinal_position": 2,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 3,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "film_text": {
+      "table_id": "tbl_film_text",
+      "table_name": "film_text",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 1000,
+      "physical_data_bytes": 180224,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "film_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_title_description",
+          "unique": false,
+          "type": "FULLTEXT",
+          "columns": [
+            "title",
+            "description"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "film_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "film_id",
+          "ordinal_position": 1,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "title",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(255)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 255,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "description",
+          "ordinal_position": 3,
+          "data_type": "text",
+          "column_type": "text",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 65535,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": [
+            "TEXT"
+          ]
+        }
+      ],
+      "null_counts": {
+        "description": 0
+      },
+      "special_columns": [
+        {
+          "column": "description",
+          "type": "text",
+          "flags": [
+            "TEXT"
+          ]
+        }
+      ]
+    },
+    "inventory": {
+      "table_id": "tbl_inventory",
+      "table_name": "inventory",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 4581,
+      "physical_data_bytes": 180224,
+      "physical_index_bytes": 196608,
+      "primary_key": [
+        "inventory_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_fk_film_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "film_id"
+          ]
+        },
+        {
+          "name": "idx_store_id_film_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "store_id",
+            "film_id"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "inventory_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "inventory_id",
+          "ordinal_position": 1,
+          "data_type": "mediumint",
+          "column_type": "mediumint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 7,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "film_id",
+          "ordinal_position": 2,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "store_id",
+          "ordinal_position": 3,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 4,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "language": {
+      "table_id": "tbl_language",
+      "table_name": "language",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 6,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 0,
+      "primary_key": [
+        "language_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "language_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "language_id",
+          "ordinal_position": 1,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "name",
+          "ordinal_position": 2,
+          "data_type": "char",
+          "column_type": "char(20)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 3,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "payment": {
+      "table_id": "tbl_payment",
+      "table_name": "payment",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 16044,
+      "physical_data_bytes": 1589248,
+      "physical_index_bytes": 638976,
+      "primary_key": [
+        "payment_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "fk_payment_rental",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "rental_id"
+          ]
+        },
+        {
+          "name": "idx_fk_customer_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "customer_id"
+          ]
+        },
+        {
+          "name": "idx_fk_staff_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "staff_id"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "payment_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "payment_id",
+          "ordinal_position": 1,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "customer_id",
+          "ordinal_position": 2,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "staff_id",
+          "ordinal_position": 3,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "rental_id",
+          "ordinal_position": 4,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "amount",
+          "ordinal_position": 5,
+          "data_type": "decimal",
+          "column_type": "decimal(5,2)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "payment_date",
+          "ordinal_position": 6,
+          "data_type": "datetime",
+          "column_type": "datetime",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 7,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {
+        "rental_id": 0,
+        "last_update": 0
+      },
+      "special_columns": [
+        {
+          "column": "amount",
+          "type": "decimal(5,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "rental": {
+      "table_id": "tbl_rental",
+      "table_name": "rental",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 16044,
+      "physical_data_bytes": 1589248,
+      "physical_index_bytes": 1196032,
+      "primary_key": [
+        "rental_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [
+        {
+          "name": "rental_date",
+          "columns": [
+            "rental_date",
+            "inventory_id",
+            "customer_id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_fk_customer_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "customer_id"
+          ]
+        },
+        {
+          "name": "idx_fk_inventory_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "inventory_id"
+          ]
+        },
+        {
+          "name": "idx_fk_staff_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "staff_id"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "rental_id"
+          ]
+        },
+        {
+          "name": "rental_date",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "rental_date",
+            "inventory_id",
+            "customer_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "rental_id",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "rental_date",
+          "ordinal_position": 2,
+          "data_type": "datetime",
+          "column_type": "datetime",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "inventory_id",
+          "ordinal_position": 3,
+          "data_type": "mediumint",
+          "column_type": "mediumint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 7,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "customer_id",
+          "ordinal_position": 4,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "return_date",
+          "ordinal_position": 5,
+          "data_type": "datetime",
+          "column_type": "datetime",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "staff_id",
+          "ordinal_position": 6,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 7,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {
+        "return_date": 183
+      },
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "staff": {
+      "table_id": "tbl_staff",
+      "table_name": "staff",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 2,
+      "physical_data_bytes": 65536,
+      "physical_index_bytes": 32768,
+      "primary_key": [
+        "staff_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_fk_address_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "address_id"
+          ]
+        },
+        {
+          "name": "idx_fk_store_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "store_id"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "staff_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "staff_id",
+          "ordinal_position": 1,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "first_name",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(45)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_name",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(45)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "address_id",
+          "ordinal_position": 4,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "picture",
+          "ordinal_position": 5,
+          "data_type": "blob",
+          "column_type": "blob",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 65535,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "BINARY_OR_BLOB"
+          ]
+        },
+        {
+          "name": "email",
+          "ordinal_position": 6,
+          "data_type": "varchar",
+          "column_type": "varchar(50)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "store_id",
+          "ordinal_position": 7,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "active",
+          "ordinal_position": 8,
+          "data_type": "tinyint",
+          "column_type": "tinyint(1)",
+          "is_nullable": false,
+          "default": "1",
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "username",
+          "ordinal_position": 9,
+          "data_type": "varchar",
+          "column_type": "varchar(16)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 16,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "password",
+          "ordinal_position": 10,
+          "data_type": "varchar",
+          "column_type": "varchar(40)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 40,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_bin",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 11,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {
+        "picture": 1,
+        "email": 0,
+        "password": 1
+      },
+      "special_columns": [
+        {
+          "column": "picture",
+          "type": "blob",
+          "flags": [
+            "BINARY_OR_BLOB"
+          ]
+        },
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    },
+    "store": {
+      "table_id": "tbl_store",
+      "table_name": "store",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 2,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 32768,
+      "primary_key": [
+        "store_id"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [
+        {
+          "name": "idx_unique_manager",
+          "columns": [
+            "manager_staff_id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_fk_address_id",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "address_id"
+          ]
+        },
+        {
+          "name": "idx_unique_manager",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "manager_staff_id"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "store_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "store_id",
+          "ordinal_position": 1,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "manager_staff_id",
+          "ordinal_position": 2,
+          "data_type": "tinyint",
+          "column_type": "tinyint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "address_id",
+          "ordinal_position": 3,
+          "data_type": "smallint",
+          "column_type": "smallint unsigned",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "last_update",
+          "ordinal_position": 4,
+          "data_type": "timestamp",
+          "column_type": "timestamp",
+          "is_nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "special_flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "last_update",
+          "type": "timestamp",
+          "flags": [
+            "AUTO_UPDATED_TIMESTAMP"
+          ]
+        }
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "relationship_id": "rel_address_to_city_9e4e624714",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_address_city",
+      "child_table": "address",
+      "fk_columns": [
+        "city_id"
+      ],
+      "parent_table": "city",
+      "referenced_columns": [
+        "city_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_city_to_country_47cd5fd9e7",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_city_country",
+      "child_table": "city",
+      "fk_columns": [
+        "country_id"
+      ],
+      "parent_table": "country",
+      "referenced_columns": [
+        "country_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_customer_to_address_71a7e5d7c4",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_customer_address",
+      "child_table": "customer",
+      "fk_columns": [
+        "address_id"
+      ],
+      "parent_table": "address",
+      "referenced_columns": [
+        "address_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_customer_to_store_2029254fd2",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_customer_store",
+      "child_table": "customer",
+      "fk_columns": [
+        "store_id"
+      ],
+      "parent_table": "store",
+      "referenced_columns": [
+        "store_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_film_to_language_2ec042875c",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_film_language",
+      "child_table": "film",
+      "fk_columns": [
+        "language_id"
+      ],
+      "parent_table": "language",
+      "referenced_columns": [
+        "language_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": true
+    },
+    {
+      "relationship_id": "rel_film_to_language_6e567b689c",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_film_language_original",
+      "child_table": "film",
+      "fk_columns": [
+        "original_language_id"
+      ],
+      "parent_table": "language",
+      "referenced_columns": [
+        "language_id"
+      ],
+      "is_composite": false,
+      "is_nullable": true,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": true
+    },
+    {
+      "relationship_id": "rel_film_actor_to_actor_97bef0df17",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_film_actor_actor",
+      "child_table": "film_actor",
+      "fk_columns": [
+        "actor_id"
+      ],
+      "parent_table": "actor",
+      "referenced_columns": [
+        "actor_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_film_actor_to_film_8a832e1634",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_film_actor_film",
+      "child_table": "film_actor",
+      "fk_columns": [
+        "film_id"
+      ],
+      "parent_table": "film",
+      "referenced_columns": [
+        "film_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_film_category_to_category_4a0dcdf81c",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_film_category_category",
+      "child_table": "film_category",
+      "fk_columns": [
+        "category_id"
+      ],
+      "parent_table": "category",
+      "referenced_columns": [
+        "category_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_film_category_to_film_b58e69002a",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_film_category_film",
+      "child_table": "film_category",
+      "fk_columns": [
+        "film_id"
+      ],
+      "parent_table": "film",
+      "referenced_columns": [
+        "film_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_inventory_to_film_35c9ca8405",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_inventory_film",
+      "child_table": "inventory",
+      "fk_columns": [
+        "film_id"
+      ],
+      "parent_table": "film",
+      "referenced_columns": [
+        "film_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_inventory_to_store_5230b6afe1",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_inventory_store",
+      "child_table": "inventory",
+      "fk_columns": [
+        "store_id"
+      ],
+      "parent_table": "store",
+      "referenced_columns": [
+        "store_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_payment_to_customer_078ae1d5ea",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_payment_customer",
+      "child_table": "payment",
+      "fk_columns": [
+        "customer_id"
+      ],
+      "parent_table": "customer",
+      "referenced_columns": [
+        "customer_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_payment_to_rental_a84a5b74f4",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_payment_rental",
+      "child_table": "payment",
+      "fk_columns": [
+        "rental_id"
+      ],
+      "parent_table": "rental",
+      "referenced_columns": [
+        "rental_id"
+      ],
+      "is_composite": false,
+      "is_nullable": true,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "SET NULL",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_payment_to_staff_4ac0016aff",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_payment_staff",
+      "child_table": "payment",
+      "fk_columns": [
+        "staff_id"
+      ],
+      "parent_table": "staff",
+      "referenced_columns": [
+        "staff_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_rental_to_customer_7101a074f7",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_rental_customer",
+      "child_table": "rental",
+      "fk_columns": [
+        "customer_id"
+      ],
+      "parent_table": "customer",
+      "referenced_columns": [
+        "customer_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_rental_to_inventory_e2c422d220",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_rental_inventory",
+      "child_table": "rental",
+      "fk_columns": [
+        "inventory_id"
+      ],
+      "parent_table": "inventory",
+      "referenced_columns": [
+        "inventory_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_rental_to_staff_cdd6940cee",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_rental_staff",
+      "child_table": "rental",
+      "fk_columns": [
+        "staff_id"
+      ],
+      "parent_table": "staff",
+      "referenced_columns": [
+        "staff_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_staff_to_address_951c3c6e73",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_staff_address",
+      "child_table": "staff",
+      "fk_columns": [
+        "address_id"
+      ],
+      "parent_table": "address",
+      "referenced_columns": [
+        "address_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_staff_to_store_d111cf3e11",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_staff_store",
+      "child_table": "staff",
+      "fk_columns": [
+        "store_id"
+      ],
+      "parent_table": "store",
+      "referenced_columns": [
+        "store_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_store_to_address_1cdf485a37",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_store_address",
+      "child_table": "store",
+      "fk_columns": [
+        "address_id"
+      ],
+      "parent_table": "address",
+      "referenced_columns": [
+        "address_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_store_to_staff_ded9b395d6",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_store_staff",
+      "child_table": "store",
+      "fk_columns": [
+        "manager_staff_id"
+      ],
+      "parent_table": "staff",
+      "referenced_columns": [
+        "staff_id"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "1:1",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "multiple_fks_same_pair": false
+    }
+  ]
+}

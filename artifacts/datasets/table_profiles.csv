@@ -1,0 +1,46 @@
+dataset,database,table_name,engine,expected_rows,exact_rows,row_count_match,pk_columns,is_composite_pk,pk_nulls,pk_duplicates,unique_violations,physical_data_bytes,physical_index_bytes,avg_logical_payload_bytes,max_logical_payload_bytes,min_logical_payload_bytes,special_column_count,canonical_data_sha256
+sakila,sakila,actor,InnoDB,200,200,True,"[""actor_id""]",False,0,0,0,16384,16384,21.54,29,17,1,147e0a1b7447284855659193741c3cc3bc7913f2a6ecede539548358b8072ec1
+sakila,sakila,address,InnoDB,603,603,True,"[""address_id""]",False,0,0,0,98304,16384,82.27,105,58,2,b24bc51e360368f592ed5743701d6fd40693f7d8c2b5274ffc54d1819eb93e22
+sakila,sakila,category,InnoDB,16,16,True,"[""category_id""]",False,0,0,0,16384,0,15.44,20,12,1,4fbdd51b7e646dbec392a21df4ac69e35e9ff03f52380ffb00c9a5b70077d4dc
+sakila,sakila,city,InnoDB,600,600,True,"[""city_id""]",False,0,0,0,49152,16384,20.6,38,15,1,a3f6f12d8f007ea041156b212315d23b01f0a08ff4605ebb53d912849c69787b
+sakila,sakila,country,InnoDB,109,109,True,"[""country_id""]",False,0,0,0,16384,0,18.95,47,14,1,65913f3ebcf6f1876e3983ffa5b13fbd47dd30eea0c75e641ff2ea5071849a91
+sakila,sakila,customer,InnoDB,599,599,True,"[""customer_id""]",False,0,0,0,81920,49152,65.74,82,54,1,c56085442cc53a546b46c0e2358d374a95e11efa208da500f36252af780dbfbf
+sakila,sakila,film,InnoDB,1000,1000,True,"[""film_id""]",False,0,0,0,196608,81920,161.05,223,118,7,949cc63312fa2e2b61241f91a2e63f6ab0f5220e804f03ac46718c88491233b3
+sakila,sakila,film_actor,InnoDB,5462,5462,True,"[""actor_id"", ""film_id""]",True,0,0,0,196608,81920,12.0,12,12,1,7518d259ed370cd97b92688519af0422f9bf3407a5fdae5fab47e53a613ba01e
+sakila,sakila,film_category,InnoDB,1000,1000,True,"[""film_id"", ""category_id""]",True,0,0,0,65536,16384,11.0,11,11,1,ea382c5479b2f5a2814f423e4a975c675461b0c82f82989507a3c463b74e380f
+sakila,sakila,film_text,InnoDB,,1000,True,"[""film_id""]",False,0,0,0,180224,16384,110.08,155,85,1,ef3b86efc8a8d8391dfcd3032183382a69086cecc1ce2fb912b78e9a0ec58dd8
+sakila,sakila,inventory,InnoDB,4581,4581,True,"[""inventory_id""]",False,0,0,0,180224,196608,14.0,14,14,1,452af07b1a48730527e62d7590a9a05332cc794001154628ead2b98ad907a715
+sakila,sakila,language,InnoDB,6,6,True,"[""language_id""]",False,0,0,0,16384,0,16.0,17,15,1,cc0dd083d7918b5f5e4e72b9f367aa67a9efe06ff2355f64ff38e602e4f7aed3
+sakila,sakila,payment,InnoDB,16044,16044,True,"[""payment_id""]",False,0,0,0,1589248,638976,28.0,28,28,2,b5dc7c16f940ca3ca7ab57cadcf4cae067842c2de0075bd0a00ea8fb92f5a0b0
+sakila,sakila,rental,InnoDB,16044,16044,True,"[""rental_id""]",False,0,0,0,1589248,1196032,33.91,34,26,1,5ac5761f38d86055328fc9616d2b9dfd67e12f5af47a14691416a1df5f2f87c1
+sakila,sakila,staff,InnoDB,2,2,True,"[""staff_id""]",False,0,0,0,65536,32768,18258.0,36461,55,2,f1283b64522601415c11c3ecd0b2ffccc0738bfd0b60fe8af56340e4b4c50790
+sakila,sakila,store,InnoDB,2,2,True,"[""store_id""]",False,0,0,0,16384,32768,12.0,12,12,1,744a09c049bddb65365a11cbed49183a2a64552b8794f84df9ffde25c6283890
+northwind,northwind,categories,InnoDB,8,8,True,"[""CategoryID""]",False,0,0,0,147456,16384,10789.62,10818,10771,2,18b6adfba98873f09f076783ca825422894938291273ec17f0ccba0d97e69496
+northwind,northwind,customercustomerdemo,InnoDB,0,0,True,"[""CustomerID"", ""CustomerTypeID""]",True,0,0,0,16384,16384,0.0,0,0,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+northwind,northwind,customerdemographics,InnoDB,0,0,True,"[""CustomerTypeID""]",False,0,0,0,16384,0,0.0,0,0,1,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+northwind,northwind,customers,InnoDB,91,91,True,"[""CustomerID""]",False,0,0,0,16384,65536,114.42,159,78,0,e5ad6146c871267f38ef05fe977401f3c726cedd1511efd69bf2052ec45348e5
+northwind,northwind,employees,InnoDB,9,9,True,"[""EmployeeID""]",False,0,0,0,311296,49152,22051.11,22217,21865,2,1a931af919a540adeb02cf7d3a692d7bb979df61b86904c04fc0985ac9ef2e07
+northwind,northwind,employeeterritories,InnoDB,49,49,True,"[""EmployeeID"", ""TerritoryID""]",True,0,0,0,16384,16384,9.0,9,9,0,04ef3456453ee5c39d751eb70a6caf914b66a31e3d72736d777582c50b8dd650
+northwind,northwind,order details,InnoDB,2155,2155,True,"[""OrderID"", ""ProductID""]",True,0,0,0,131072,114688,28.0,28,28,1,dc12adc62fa6b252b905e63d9a6f653dfd03c50dbb335e3edb15a975e39622b3
+northwind,northwind,orders,InnoDB,830,830,True,"[""OrderID""]",False,0,0,0,147456,98304,108.23,144,82,1,dadc69618070541f00fcbb98beab6ffce3090be7c4e36ecd80574d56c594aac9
+northwind,northwind,products,InnoDB,77,77,True,"[""ProductID""]",False,0,0,0,16384,49152,60.35,78,41,1,a5a47588e047aa1193ab5dabdee12b8abc3293ed2b16d9b0c8d3b1cc3089a569
+northwind,northwind,region,InnoDB,4,4,True,"[""RegionID""]",False,0,0,0,16384,0,11.5,12,11,0,57160924137c8c9f390cda72ea07b68ee22613509072c1cc64851cdd1e8719dd
+northwind,northwind,shippers,InnoDB,3,3,True,"[""ShipperID""]",False,0,0,0,16384,0,32.67,34,32,0,9d3f5a1d95e1f5a7e67c56edc61eeb984f4efe169b7869f7c82b80fd033a1c2c
+northwind,northwind,suppliers,InnoDB,29,29,True,"[""SupplierID""]",False,0,0,0,16384,32768,124.21,230,89,1,884d176d35d2ee966ed4553f6c98ae40690355c7fb9b8219d316a974d2714944
+northwind,northwind,territories,InnoDB,53,53,True,"[""TerritoryID""]",False,0,0,0,16384,16384,17.6,25,13,0,f992153b3ccc597f211ef0240c3a641ae5e81ea392ba62ef3d8a1b745db5db72
+tpch_sf001,tpch_sf001,customer,InnoDB,1500,1500,True,"[""c_custkey""]",False,0,0,0,327680,49152,155.9,215,99,1,bb124c3011b937a018e7dac696ac2c20d30832098deda55d38167a3425980377
+tpch_sf001,tpch_sf001,lineitem,InnoDB,60175,60175,True,"[""l_orderkey"", ""l_linenumber""]",True,0,0,0,9977856,4227072,104.85,129,79,4,243fd2e0a98d6f0758e2ba7459922f48b17cb307c972092f1d11a00c69aa044b
+tpch_sf001,tpch_sf001,nation,InnoDB,25,25,True,"[""n_nationkey""]",False,0,0,0,16384,16384,89.36,131,47,0,3c1c0f705530d1e7056ff455af5b69131224b6e8d82b60ea8c5b9f1e494d4f8a
+tpch_sf001,tpch_sf001,orders,InnoDB,15000,15000,True,"[""o_orderkey""]",False,0,0,0,2637824,557056,96.9,133,64,1,adbda2e1555ff4a31a0c78943427399f5953508ec2433b04268525959bce4aea
+tpch_sf001,tpch_sf001,part,InnoDB,2000,2000,True,"[""p_partkey""]",False,0,0,0,360448,0,112.41,131,91,1,13e7706bb74b7996f521cbf7d51dd77f42f04e4bc5e0f1b2711d7cf30e7b49e4
+tpch_sf001,tpch_sf001,partsupp,InnoDB,8000,8000,True,"[""ps_partkey"", ""ps_suppkey""]",True,0,0,0,2637824,147456,144.07,218,69,1,db25c08c34386ed458f30e4a3629efc67b19f0d8c3bd33037cba8f82b152ff1b
+tpch_sf001,tpch_sf001,region,InnoDB,5,5,True,"[""r_regionkey""]",False,0,0,0,16384,0,76.8,125,39,0,ce65113ac007279a94ea521fe3f563398ca514c6eeaa18939670f3a0384d6fd2
+tpch_sf001,tpch_sf001,supplier,InnoDB,100,100,True,"[""s_suppkey""]",False,0,0,0,49152,16384,135.52,186,90,1,263e157334eb08d9e286160172c224cebfcfdb38008dca2902046429d60f3b5b
+tpch_sf01,tpch_sf01,customer,InnoDB,15000,15000,True,"[""c_custkey""]",False,0,0,0,3686400,327680,155.99,215,97,1,f82a4e9dba58d550f960be98deca1df14c2e88d126436f34493704b9e7d194c3
+tpch_sf01,tpch_sf01,lineitem,InnoDB,600572,600572,True,"[""l_orderkey"", ""l_linenumber""]",True,0,0,0,16384,32768,104.79,129,79,4,8f853c8260fafb7d7f97d10df722dc877987baa4ec4622d42d06ce747d59e23a
+tpch_sf01,tpch_sf01,nation,InnoDB,25,25,True,"[""n_nationkey""]",False,0,0,0,16384,16384,89.36,131,47,0,3c1c0f705530d1e7056ff455af5b69131224b6e8d82b60ea8c5b9f1e494d4f8a
+tpch_sf01,tpch_sf01,orders,InnoDB,150000,150000,True,"[""o_orderkey""]",False,0,0,0,16384,32768,96.92,133,64,1,e029e6bb27c6e587b2633820a8b4462cf5b6eb4833cdd4dccbee4f4a08f4edfc
+tpch_sf01,tpch_sf01,part,InnoDB,20000,20000,True,"[""p_partkey""]",False,0,0,0,16384,0,112.39,136,91,1,c2540ccb5141eac2d465c9db27ebab3eb3e7800d741e4ae2777ef008d19fc288
+tpch_sf01,tpch_sf01,partsupp,InnoDB,80000,80000,True,"[""ps_partkey"", ""ps_suppkey""]",True,0,0,0,16384,16384,143.48,218,69,1,e713d8d4485a43afe95d453d9c7b0592080301c84367cf96cf50be6843c11cfd
+tpch_sf01,tpch_sf01,region,InnoDB,5,5,True,"[""r_regionkey""]",False,0,0,0,16384,0,76.8,125,39,0,ce65113ac007279a94ea521fe3f563398ca514c6eeaa18939670f3a0384d6fd2
+tpch_sf01,tpch_sf01,supplier,InnoDB,1000,1000,True,"[""s_suppkey""]",False,0,0,0,212992,16384,136.25,188,85,1,0b1cc25c85078dbf08ce18fb3c3690e49fd3e8197800f4cad4c4fa027d353a44

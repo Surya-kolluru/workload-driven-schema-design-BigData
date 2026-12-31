@@ -1,0 +1,286 @@
+{
+  "databases": {
+    "sakila": {
+      "base_tables_ro_vs_admin": [
+        16,
+        16
+      ],
+      "views_ro_vs_admin": [
+        7,
+        7
+      ],
+      "triggers_ro_vs_admin": [
+        0,
+        6
+      ],
+      "triggers_hidden_from_ro": true,
+      "triggers_verified_admin": [
+        {
+          "name": "customer_create_date",
+          "table": "customer",
+          "timing": "BEFORE",
+          "event": "INSERT"
+        },
+        {
+          "name": "del_film",
+          "table": "film",
+          "timing": "AFTER",
+          "event": "DELETE"
+        },
+        {
+          "name": "ins_film",
+          "table": "film",
+          "timing": "AFTER",
+          "event": "INSERT"
+        },
+        {
+          "name": "payment_date",
+          "table": "payment",
+          "timing": "BEFORE",
+          "event": "INSERT"
+        },
+        {
+          "name": "rental_date",
+          "table": "rental",
+          "timing": "BEFORE",
+          "event": "INSERT"
+        },
+        {
+          "name": "upd_film",
+          "table": "film",
+          "timing": "AFTER",
+          "event": "UPDATE"
+        }
+      ],
+      "routines_ro_vs_admin": [
+        0,
+        6
+      ],
+      "routines_hidden_from_ro": true,
+      "routines_verified_admin": [
+        {
+          "name": "film_in_stock",
+          "type": "PROCEDURE"
+        },
+        {
+          "name": "film_not_in_stock",
+          "type": "PROCEDURE"
+        },
+        {
+          "name": "get_customer_balance",
+          "type": "FUNCTION"
+        },
+        {
+          "name": "inventory_held_by_customer",
+          "type": "FUNCTION"
+        },
+        {
+          "name": "inventory_in_stock",
+          "type": "FUNCTION"
+        },
+        {
+          "name": "rewards_report",
+          "type": "PROCEDURE"
+        }
+      ],
+      "views_verified_admin": [
+        "actor_info",
+        "customer_list",
+        "film_list",
+        "nicer_but_slower_film_list",
+        "sales_by_film_category",
+        "sales_by_store",
+        "staff_list"
+      ],
+      "special_feature_migration_requirements": {
+        "AUTO_UPDATED_TIMESTAMP": {
+          "count": 15,
+          "examples": [
+            "actor.last_update (timestamp)",
+            "address.last_update (timestamp)",
+            "category.last_update (timestamp)",
+            "city.last_update (timestamp)",
+            "country.last_update (timestamp)"
+          ],
+          "migration_note": "Map as UTC BSON Date; note update-time trigger semantics are application-managed in MongoDB."
+        },
+        "BINARY_OR_BLOB": {
+          "count": 1,
+          "examples": [
+            "staff.picture (blob)"
+          ],
+          "migration_note": "Map as BSON BinData; check impact on 16,777,216-byte BSON document limit."
+        },
+        "DECIMAL": {
+          "count": 3,
+          "examples": [
+            "film.rental_rate (decimal(4,2))",
+            "film.replacement_cost (decimal(5,2))",
+            "payment.amount (decimal(5,2))"
+          ],
+          "migration_note": "Map as BSON Decimal128 (never lossy IEEE-754 float)."
+        },
+        "ENUM": {
+          "count": 1,
+          "examples": [
+            "film.rating (enum('G','PG','PG-13','R','NC-17'))"
+          ],
+          "migration_note": "Map as validated string; document domain constraint ($jsonSchema enum)."
+        },
+        "SET": {
+          "count": 1,
+          "examples": [
+            "film.special_features (set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes'))"
+          ],
+          "migration_note": "Map as string array (preserving empty set vs NULL semantics)."
+        },
+        "SPATIAL": {
+          "count": 1,
+          "examples": [
+            "address.location (geometry)"
+          ],
+          "migration_note": "Requires explicit GeoJSON or WKB binary mapping in MongoDB 8 (plus 2dsphere index if geo-queried)."
+        },
+        "TEXT": {
+          "count": 2,
+          "examples": [
+            "film.description (text)",
+            "film_text.description (text)"
+          ],
+          "migration_note": "Map as UTF-8 string; include exact byte length in BSON sizing."
+        },
+        "YEAR": {
+          "count": 1,
+          "examples": [
+            "film.release_year (year)"
+          ],
+          "migration_note": "Map as int32 (preserve 4-digit year semantics)."
+        }
+      }
+    },
+    "northwind": {
+      "base_tables_ro_vs_admin": [
+        13,
+        13
+      ],
+      "views_ro_vs_admin": [
+        0,
+        0
+      ],
+      "triggers_ro_vs_admin": [
+        0,
+        0
+      ],
+      "triggers_hidden_from_ro": false,
+      "triggers_verified_admin": [],
+      "routines_ro_vs_admin": [
+        0,
+        0
+      ],
+      "routines_hidden_from_ro": false,
+      "routines_verified_admin": [],
+      "views_verified_admin": [],
+      "special_feature_migration_requirements": {
+        "BINARY_OR_BLOB": {
+          "count": 2,
+          "examples": [
+            "categories.Picture (longblob)",
+            "employees.Photo (longblob)"
+          ],
+          "migration_note": "Map as BSON BinData; check impact on 16,777,216-byte BSON document limit."
+        },
+        "DECIMAL": {
+          "count": 3,
+          "examples": [
+            "order details.UnitPrice (decimal(19,4))",
+            "orders.Freight (decimal(19,4))",
+            "products.UnitPrice (decimal(19,4))"
+          ],
+          "migration_note": "Map as BSON Decimal128 (never lossy IEEE-754 float)."
+        },
+        "TEXT": {
+          "count": 4,
+          "examples": [
+            "categories.Description (longtext)",
+            "customerdemographics.CustomerDesc (longtext)",
+            "employees.Notes (longtext)",
+            "suppliers.HomePage (longtext)"
+          ],
+          "migration_note": "Map as UTF-8 string; include exact byte length in BSON sizing."
+        }
+      }
+    },
+    "tpch_sf001": {
+      "base_tables_ro_vs_admin": [
+        8,
+        8
+      ],
+      "views_ro_vs_admin": [
+        0,
+        0
+      ],
+      "triggers_ro_vs_admin": [
+        0,
+        0
+      ],
+      "triggers_hidden_from_ro": false,
+      "triggers_verified_admin": [],
+      "routines_ro_vs_admin": [
+        0,
+        0
+      ],
+      "routines_hidden_from_ro": false,
+      "routines_verified_admin": [],
+      "views_verified_admin": [],
+      "special_feature_migration_requirements": {
+        "DECIMAL": {
+          "count": 9,
+          "examples": [
+            "customer.c_acctbal (decimal(15,2))",
+            "lineitem.l_quantity (decimal(15,2))",
+            "lineitem.l_extendedprice (decimal(15,2))",
+            "lineitem.l_discount (decimal(15,2))",
+            "lineitem.l_tax (decimal(15,2))"
+          ],
+          "migration_note": "Map as BSON Decimal128 (never lossy IEEE-754 float)."
+        }
+      }
+    },
+    "tpch_sf01": {
+      "base_tables_ro_vs_admin": [
+        8,
+        8
+      ],
+      "views_ro_vs_admin": [
+        0,
+        0
+      ],
+      "triggers_ro_vs_admin": [
+        0,
+        0
+      ],
+      "triggers_hidden_from_ro": false,
+      "triggers_verified_admin": [],
+      "routines_ro_vs_admin": [
+        0,
+        0
+      ],
+      "routines_hidden_from_ro": false,
+      "routines_verified_admin": [],
+      "views_verified_admin": [],
+      "special_feature_migration_requirements": {
+        "DECIMAL": {
+          "count": 9,
+          "examples": [
+            "customer.c_acctbal (decimal(15,2))",
+            "lineitem.l_quantity (decimal(15,2))",
+            "lineitem.l_extendedprice (decimal(15,2))",
+            "lineitem.l_discount (decimal(15,2))",
+            "lineitem.l_tax (decimal(15,2))"
+          ],
+          "migration_note": "Map as BSON Decimal128 (never lossy IEEE-754 float)."
+        }
+      }
+    }
+  }
+}

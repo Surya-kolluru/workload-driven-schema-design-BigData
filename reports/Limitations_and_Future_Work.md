@@ -1,0 +1,34 @@
+# Research Limitations & Future Work Roadmap
+
+## 1. Documented Limitations Across Phases 0–9
+
+1. **Base Paper Non-Executable State (`B1`):** Erraji et al. (2023) published conceptual diagrams only (`p. 23`); all `B1` benchmarks evaluate our independent faithful reconstruction and explicit integrity adaptations rather than official author code (`base_paper_reconstruction_limitations.md`).
+2. **Only Base Paper Full-PDF Audited (`13` External Papers Metadata-Only):** Only `10.46481/jnsps.2023.1089` had full local 23-page PDF audit; the 13 external related papers in `references.bib` carry `BIBLIOGRAPHIC_METADATA_VERIFIED` status with unverified internal cells explicitly marked `NOT_VERIFIED_FULL_PDF`.
+3. **Heuristic Convergence of `B2` and `B4`:** Under strict cycle-breaking and multi-parent safety without workload weights, structure-driven `B2` selected pure normalized references identical to `B4` across all 4 datasets (`physical_fingerprint` verified identical, preventing duplicate benchmarking but reducing distinct baseline variety).
+4. **All-Embedded `B3` Infeasibility:** `B3` failed structural acyclicity/ownership across all 4 datasets (`sakila`/`northwind` FK cycles; `tpch` dual ownership of `lineitem`) and was refused (`NOT_APPLICABLE_INFEASIBLE`) rather than silently patched.
+5. **Cost-Model Calibration & Rank-Correlation Gap:** `write_emb_child_update` failed synthetic NNLS linearity (`R^2=0.0818`), forcing a static fallback constant (`0.7444 ms`). Worse, post-hoc Spearman correlation between `2.0.0` proxy latency rankings and bounded 60-op MongoDB walls ranged widely (`rho = +1.0` to `-1.0`) because multi-stage `$lookup` buffering and index-path mismatches dwarf per-KB scan constants.
+6. **`{__sql_date__}` Document-Wrapper Index Bypass:** Wrapping SQL `DATE` fields as subdocuments `{__sql_date__: 'YYYY-MM-DD'}` preserved lossless relational dates in MongoDB 8 yet disabled structural single-field indexes (`{o_orderdate: 1}`, `{l_shipdate: 1}`), forcing `COLLSCAN`s on `150k`/`600k` TPC-H SF 0.1 documents (`runtime_bottleneck_analysis.json`).
+7. **Northwind Held-Out Latency Regression (`0.5286x` vs `B1`, `0.9061x` vs `B2`):** On small in-memory Northwind (`3,308` rows), optimizer penalties on duplication/storage outweighed small-dataset join elimination benefits.
+8. **Primary Statistical Inconclusiveness on Sakila (`p_holm=0.1680`) and TPC-H SF 0.1 (`p_holm=0.1289` vs `B1`):** Large `10`-block variance on slow multi-hop analytical queries left medium/large positive median differences below statistical significance.
+9. **Resource-Scoped Amendment (`V1 -> V1.1`) & Sleep Interruption:** Full 240-trial secondary execution exceeded single-laptop thermal/time bounds and was transparently scoped to 144 bounded 60-op trials (`amendment_sha256`). One `tpch_sf01` trial (`SEC_BND_tpch_sf01_analytical_fitting_B02__B1`) captured `13,044.91 s` of Windows host sleep (`valid_trial=False`, preserved raw with `n=2` vs `n=3` sensitivity).
+10. **Descriptive Migration Sample Size (`n=3`):** Three fresh migrations per primary target verify deterministic reproducibility and descriptive variance only; no inferential migration tests are claimed.
+11. **Synthetic Workload, Causality & Single-Dataset Live Drift Scope:** Workloads derive from seeded MySQL templates rather than production multi-tenant enterprise traffic; Phase 9 live SQL->Spark->Mongo transitions ran on `northwind` (`minimum viable scope`), while multi-dataset policy ablations ran at decision-level replay (`DECISION_LEVEL_REPLAY_NOT_COUNTERFACTUAL_TIMING`). Moreover, while candidate selection (`<= W2`) was strictly causal, `breakeven_results.json` reported standalone measured `M=2,857.0 ms` from `TR_NW_COMMITTED_WRITES` prior to replay (pre-switch `TR_PROBE_BUILD=2.8129 s` and Phase 6 `4.3123 s` estimates yield comparable projected horizons of `18` and `19` windows).
+12. **Adaptive Probing Overhead (`36.93 s`) vs Short Horizons:** Dual-DB 3-rep probing dominates switching cost (`O = 37.61 s` vs transition `M = 2.86 s`), making switching unprofitable for bursts shorter than the projected `18`-window horizon (observed live episode spanned `6` windows with higher total end-to-end cost).
+
+## 2. Structured 12-Item Future Work Roadmap
+
+| Priority | Extension Item | Technical Mechanism | Expected Impact |
+| --- | --- | --- | --- |
+| F1 | Native UTC / Dotted `{__sql_date__}` Indexing | Index `field.__sql_date__` or map pure SQL `DATE` to UTC midnight `BSON Date` | Eliminates TPC-H SF 0.1 `COLLSCAN` bottleneck on `TPCH_R08/R09/R10/R12/R13` |
+| F2 | Joint Schema + Secondary Compound Index Co-Optimization | Co-select equality/sort/range compound indexes alongside embed/ref decisions | Prevents `MISSING_INDEX(payment_date)` bottlenecks observed in `SAK_R10` |
+| F3 | Non-Linear `$lookup` & Selectivity-Aware Cost Calibration | Fit piecewise/tree cost models incorporating predicate selectivity and `$lookup` spill curves | Fixes Northwind/TPC-H rank-correlation inversions (`rho = -1.0 -> positive`) |
+| F4 | Change-Stream Zero-Downtime Online Transition | Dual-write buffer + MongoDB change streams + incremental catch-up before pointer swap | Eliminates offline write pause (`cutover` lock + bulk rebuild window) |
+| F5 | Continuous PySpark Structured Streaming Log Ingestion | Replace discrete log batches with stateful watermarked Structured Streaming windows | Real-time continuous drift tracking over high-throughput production logs |
+| F6 | Multi-Dataset Live Adaptive Episodes (Sakila, TPC-H SF 0.1+) | Execute full MySQL->Spark->Mongo offline transitions across complex multi-cycle & 866k-row DBs | Validates scaling laws of `M` vs `G` at large scale |
+| F7 | Exact MILP Solver vs. Beam Search Benchmark | Formulate integer linear program over coherent subtrees in PuLP/OR-Tools | Quantifies optimality vs wall-clock trade-off beyond 50-table schemas |
+| F8 | Bandit / Sequential Early-Stopping Probe Scheduler | SPRT / Hoeffding adaptive races between current & candidate DBs | Cuts `36.9 s` empirical probe overhead `O` by 50%–75% when difference is clear |
+| F9 | Workload-Driven Shard Key & Replica-Set Co-Design | Extend cost objective with distributed scatter-gather and cross-shard transaction penalties | Generalizes single-node MongoDB 8 design to sharded clusters |
+| F10 | Automated Differential SQL/MQL Property Fuzzer | AST-guided random predicate/aggregation/null fuzzing beyond 68 fixed templates | Broadens semantic correctness guarantees for unseen production queries |
+| F11 | Full-PDF Acquisition & Live Code Comparison of Literature | Implement and benchmark SDAM, DBSR, and Bansal et al. against `B5` on same snapshots | Establishes head-to-head SOTA comparisons beyond `B1–B4` |
+| F12 | Large-Scale TPC-H `SF 1.0` & `SF 10.0` Evaluation | Multi-node NVMe server provisioning (64+ GB RAM) | Removes laptop memory ceilings and `V1.1` secondary truncation |
+

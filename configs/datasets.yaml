@@ -1,0 +1,66 @@
+# Dataset configuration for Workload-Driven Embed/Reference Schema Design (Phase 2)
+# Raw sources under data/raw/ are immutable research inputs.
+# Derived/adapted MySQL 8.4 scripts and exported CSVs live under data/processed/.
+
+datasets:
+  sakila:
+    database: sakila
+    display_name: "Sakila Sample Database"
+    publisher: "Oracle / MySQL"
+    version: "1.5 (archive Last-Modified 2026-11-30)"
+    source_url: "https://downloads.mysql.com/docs/sakila-db.zip"
+    license: "BSD-3-Clause (stated in sakila-schema.sql header)"
+    published_checksum: null
+    raw_dir: "data/raw/sakila"
+    raw_archive: "data/raw/sakila/sakila-db.zip"
+    schema_sql: "data/raw/sakila/sakila-db/sakila-schema.sql"
+    data_sql: "data/raw/sakila/sakila-db/sakila-data.sql"
+    expected_views: 7
+    generator: null
+    adaptations: "Loaded unmodified into MySQL 8.4.13; views, triggers, routines, and GEOMETRY SRID 0 column preserved."
+
+  northwind:
+    database: northwind
+    display_name: "Northwind Sample Database (Microsoft SQL Server Official)"
+    publisher: "Microsoft Corporation"
+    version: "sql-server-samples@7f0630c531f83af7b78e371e55401c71b2c0de9c"
+    source_url: "https://raw.githubusercontent.com/microsoft/sql-server-samples/7f0630c531f83af7b78e371e55401c71b2c0de9c/samples/databases/northwind-pubs/instnwnd.sql"
+    license: "MIT License (microsoft/sql-server-samples license.txt)"
+    published_checksum: null
+    raw_dir: "data/raw/northwind"
+    raw_source: "data/raw/northwind/instnwnd.sql"
+    derived_sql: "data/processed/northwind_mysql84.sql"
+    expected_counts_json: "data/processed/northwind_expected.json"
+    expected_views: 0
+    generator: null
+    adaptations: "Derived MySQL 8.4 SQL converted deterministically from official T-SQL instnwnd.sql (all 13 base tables, composite PKs, self-ref Employees.ReportsTo FK, nullable FKs, DECIMAL(19,4) money columns, UTC DATETIME). Raw instnwnd.sql preserved unmodified."
+
+  tpch_sf001:
+    database: tpch_sf001
+    display_name: "TPC-H Derived (Scale Factor 0.01 — Development)"
+    publisher: "TPC specification; offline generation via DuckDB TPC-H extension"
+    version: "SF=0.01 (non-official scaled-down research dataset)"
+    source_url: "https://www.tpc.org/tpch/"
+    license: "TPC-H specification; DuckDB MIT license"
+    published_checksum: null
+    scale_factor: 0.01
+    raw_dir: "data/raw/tpch/sf001"
+    expected_counts_json: "data/processed/tpch_sf001_expected.json"
+    expected_views: 0
+    generator: "duckdb==2.0.1 tpch extension (isolated runtime/tpch_gen_venv)"
+    adaptations: "Generated offline to CSV via DuckDB TPC-H dbgen(sf=0.01) and loaded into MySQL 8.4 with explicit PK/composite PK/FK constraints and exact DECIMAL(15,2) types. Not an official TPC benchmark result."
+
+  tpch_sf01:
+    database: tpch_sf01
+    display_name: "TPC-H Derived (Scale Factor 0.1 — Primary Controlled Experiment)"
+    publisher: "TPC specification; offline generation via DuckDB TPC-H extension"
+    version: "SF=0.1 (non-official scaled-down research dataset)"
+    source_url: "https://www.tpc.org/tpch/"
+    license: "TPC-H specification; DuckDB MIT license"
+    published_checksum: null
+    scale_factor: 0.1
+    raw_dir: "data/raw/tpch/sf01"
+    expected_counts_json: "data/processed/tpch_sf01_expected.json"
+    expected_views: 0
+    generator: "duckdb==2.0.1 tpch extension (isolated runtime/tpch_gen_venv)"
+    adaptations: "Generated offline to CSV via DuckDB TPC-H dbgen(sf=0.1) and loaded into MySQL 8.4 with explicit PK/composite PK/FK constraints and exact DECIMAL(15,2) types. Not an official TPC benchmark result."

@@ -1,0 +1,2469 @@
+{
+  "dataset": "northwind",
+  "dataset_version": "sql-server-samples@7f0630c531f83af7b78e371e55401c71b2c0de9c",
+  "database": "northwind",
+  "mysql_version": "8.4.13",
+  "extracted_at_utc": "2026-12-28T18:04:15.428337+00:00",
+  "schema_fingerprint_sha256": "afb7059251eb233bc34878d70acaeae653fca26430dcb8f9eb369057b2ad5454",
+  "summary": {
+    "base_table_count": 13,
+    "view_count": 0,
+    "trigger_count": 0,
+    "routine_count": 0,
+    "declared_fk_count": 13,
+    "composite_pk_tables": [
+      "customercustomerdemo",
+      "employeeterritories",
+      "order details"
+    ],
+    "self_reference_count": 1,
+    "cycle_count": 1,
+    "junction_table_count": 3,
+    "total_exact_rows": 3308
+  },
+  "views": [],
+  "triggers": [],
+  "routines": [],
+  "junction_tables": [
+    {
+      "table": "customercustomerdemo",
+      "primary_key": [
+        "CustomerID",
+        "CustomerTypeID"
+      ],
+      "referenced_parents": [
+        "customerdemographics",
+        "customers"
+      ]
+    },
+    {
+      "table": "employeeterritories",
+      "primary_key": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "referenced_parents": [
+        "employees",
+        "territories"
+      ]
+    },
+    {
+      "table": "order details",
+      "primary_key": [
+        "OrderID",
+        "ProductID"
+      ],
+      "referenced_parents": [
+        "orders",
+        "products"
+      ]
+    }
+  ],
+  "cycles": [
+    [
+      "employees",
+      "employees"
+    ]
+  ],
+  "tables": {
+    "categories": {
+      "table_id": "tbl_categories",
+      "table_name": "categories",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 8,
+      "physical_data_bytes": 147456,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "CategoryID"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_CategoryName",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "CategoryName"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "CategoryID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "CategoryID",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "CategoryName",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Description",
+          "ordinal_position": 3,
+          "data_type": "longtext",
+          "column_type": "longtext",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 4294967295,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": [
+            "TEXT"
+          ]
+        },
+        {
+          "name": "Picture",
+          "ordinal_position": 4,
+          "data_type": "longblob",
+          "column_type": "longblob",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 4294967295,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "BINARY_OR_BLOB"
+          ]
+        }
+      ],
+      "null_counts": {
+        "Description": 0,
+        "Picture": 0
+      },
+      "special_columns": [
+        {
+          "column": "Description",
+          "type": "longtext",
+          "flags": [
+            "TEXT"
+          ]
+        },
+        {
+          "column": "Picture",
+          "type": "longblob",
+          "flags": [
+            "BINARY_OR_BLOB"
+          ]
+        }
+      ]
+    },
+    "customercustomerdemo": {
+      "table_id": "tbl_customercustomerdemo",
+      "table_name": "customercustomerdemo",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 0,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "CustomerID",
+        "CustomerTypeID"
+      ],
+      "is_composite_pk": true,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_CustomerTypeID",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "CustomerTypeID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "CustomerID",
+            "CustomerTypeID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "CustomerID",
+          "ordinal_position": 1,
+          "data_type": "char",
+          "column_type": "char(5)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 5,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "CustomerTypeID",
+          "ordinal_position": 2,
+          "data_type": "char",
+          "column_type": "char(10)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": []
+    },
+    "customerdemographics": {
+      "table_id": "tbl_customerdemographics",
+      "table_name": "customerdemographics",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 0,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 0,
+      "primary_key": [
+        "CustomerTypeID"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "CustomerTypeID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "CustomerTypeID",
+          "ordinal_position": 1,
+          "data_type": "char",
+          "column_type": "char(10)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "CustomerDesc",
+          "ordinal_position": 2,
+          "data_type": "longtext",
+          "column_type": "longtext",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 4294967295,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": [
+            "TEXT"
+          ]
+        }
+      ],
+      "null_counts": {
+        "CustomerDesc": 0
+      },
+      "special_columns": [
+        {
+          "column": "CustomerDesc",
+          "type": "longtext",
+          "flags": [
+            "TEXT"
+          ]
+        }
+      ]
+    },
+    "customers": {
+      "table_id": "tbl_customers",
+      "table_name": "customers",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 91,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 65536,
+      "primary_key": [
+        "CustomerID"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_City",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "City"
+          ]
+        },
+        {
+          "name": "idx_CompanyName",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "CompanyName"
+          ]
+        },
+        {
+          "name": "idx_PostalCode",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "PostalCode"
+          ]
+        },
+        {
+          "name": "idx_Region",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "Region"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "CustomerID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "CustomerID",
+          "ordinal_position": 1,
+          "data_type": "char",
+          "column_type": "char(5)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 5,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "CompanyName",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(40)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 40,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ContactName",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(30)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 30,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ContactTitle",
+          "ordinal_position": 4,
+          "data_type": "varchar",
+          "column_type": "varchar(30)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 30,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Address",
+          "ordinal_position": 5,
+          "data_type": "varchar",
+          "column_type": "varchar(60)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 60,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "City",
+          "ordinal_position": 6,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Region",
+          "ordinal_position": 7,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "PostalCode",
+          "ordinal_position": 8,
+          "data_type": "varchar",
+          "column_type": "varchar(10)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Country",
+          "ordinal_position": 9,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Phone",
+          "ordinal_position": 10,
+          "data_type": "varchar",
+          "column_type": "varchar(24)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 24,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Fax",
+          "ordinal_position": 11,
+          "data_type": "varchar",
+          "column_type": "varchar(24)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 24,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {
+        "ContactName": 0,
+        "ContactTitle": 0,
+        "Address": 0,
+        "City": 0,
+        "Region": 60,
+        "PostalCode": 1,
+        "Country": 0,
+        "Phone": 0,
+        "Fax": 22
+      },
+      "special_columns": []
+    },
+    "employees": {
+      "table_id": "tbl_employees",
+      "table_name": "employees",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 9,
+      "physical_data_bytes": 311296,
+      "physical_index_bytes": 49152,
+      "primary_key": [
+        "EmployeeID"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_LastName",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "LastName"
+          ]
+        },
+        {
+          "name": "idx_PostalCode",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "PostalCode"
+          ]
+        },
+        {
+          "name": "idx_ReportsTo",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "ReportsTo"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "EmployeeID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "EmployeeID",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "LastName",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(20)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "FirstName",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(10)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Title",
+          "ordinal_position": 4,
+          "data_type": "varchar",
+          "column_type": "varchar(30)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 30,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "TitleOfCourtesy",
+          "ordinal_position": 5,
+          "data_type": "varchar",
+          "column_type": "varchar(25)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "BirthDate",
+          "ordinal_position": 6,
+          "data_type": "datetime",
+          "column_type": "datetime",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "HireDate",
+          "ordinal_position": 7,
+          "data_type": "datetime",
+          "column_type": "datetime",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Address",
+          "ordinal_position": 8,
+          "data_type": "varchar",
+          "column_type": "varchar(60)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 60,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "City",
+          "ordinal_position": 9,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Region",
+          "ordinal_position": 10,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "PostalCode",
+          "ordinal_position": 11,
+          "data_type": "varchar",
+          "column_type": "varchar(10)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Country",
+          "ordinal_position": 12,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "HomePhone",
+          "ordinal_position": 13,
+          "data_type": "varchar",
+          "column_type": "varchar(24)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 24,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Extension",
+          "ordinal_position": 14,
+          "data_type": "varchar",
+          "column_type": "varchar(4)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 4,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Photo",
+          "ordinal_position": 15,
+          "data_type": "longblob",
+          "column_type": "longblob",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 4294967295,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "BINARY_OR_BLOB"
+          ]
+        },
+        {
+          "name": "Notes",
+          "ordinal_position": 16,
+          "data_type": "longtext",
+          "column_type": "longtext",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 4294967295,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": [
+            "TEXT"
+          ]
+        },
+        {
+          "name": "ReportsTo",
+          "ordinal_position": 17,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "PhotoPath",
+          "ordinal_position": 18,
+          "data_type": "varchar",
+          "column_type": "varchar(255)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 255,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {
+        "Title": 0,
+        "TitleOfCourtesy": 0,
+        "BirthDate": 0,
+        "HireDate": 0,
+        "Address": 0,
+        "City": 0,
+        "Region": 4,
+        "PostalCode": 0,
+        "Country": 0,
+        "HomePhone": 0,
+        "Extension": 0,
+        "Photo": 0,
+        "Notes": 0,
+        "ReportsTo": 1,
+        "PhotoPath": 0
+      },
+      "special_columns": [
+        {
+          "column": "Photo",
+          "type": "longblob",
+          "flags": [
+            "BINARY_OR_BLOB"
+          ]
+        },
+        {
+          "column": "Notes",
+          "type": "longtext",
+          "flags": [
+            "TEXT"
+          ]
+        }
+      ]
+    },
+    "employeeterritories": {
+      "table_id": "tbl_employeeterritories",
+      "table_name": "employeeterritories",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 49,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "is_composite_pk": true,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_TerritoryID",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "TerritoryID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "EmployeeID",
+            "TerritoryID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "EmployeeID",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "TerritoryID",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(20)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": []
+    },
+    "order details": {
+      "table_id": "tbl_order details",
+      "table_name": "order details",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 2155,
+      "physical_data_bytes": 131072,
+      "physical_index_bytes": 114688,
+      "primary_key": [
+        "OrderID",
+        "ProductID"
+      ],
+      "is_composite_pk": true,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_OrderID",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "OrderID"
+          ]
+        },
+        {
+          "name": "idx_ProductID",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "ProductID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "OrderID",
+            "ProductID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "OrderID",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ProductID",
+          "ordinal_position": 2,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "UnitPrice",
+          "ordinal_position": 3,
+          "data_type": "decimal",
+          "column_type": "decimal(19,4)",
+          "is_nullable": false,
+          "default": "0.0000",
+          "char_max_length": null,
+          "numeric_precision": 19,
+          "numeric_scale": 4,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "Quantity",
+          "ordinal_position": 4,
+          "data_type": "smallint",
+          "column_type": "smallint",
+          "is_nullable": false,
+          "default": "1",
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Discount",
+          "ordinal_position": 5,
+          "data_type": "double",
+          "column_type": "double",
+          "is_nullable": false,
+          "default": "0",
+          "char_max_length": null,
+          "numeric_precision": 22,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "UnitPrice",
+          "type": "decimal(19,4)",
+          "flags": [
+            "DECIMAL"
+          ]
+        }
+      ]
+    },
+    "orders": {
+      "table_id": "tbl_orders",
+      "table_name": "orders",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 830,
+      "physical_data_bytes": 147456,
+      "physical_index_bytes": 98304,
+      "primary_key": [
+        "OrderID"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_CustomerID",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "CustomerID"
+          ]
+        },
+        {
+          "name": "idx_EmployeeID",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "EmployeeID"
+          ]
+        },
+        {
+          "name": "idx_OrderDate",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "OrderDate"
+          ]
+        },
+        {
+          "name": "idx_ShippedDate",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "ShippedDate"
+          ]
+        },
+        {
+          "name": "idx_ShipPostalCode",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "ShipPostalCode"
+          ]
+        },
+        {
+          "name": "idx_ShipVia",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "ShipVia"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "OrderID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "OrderID",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "CustomerID",
+          "ordinal_position": 2,
+          "data_type": "char",
+          "column_type": "char(5)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 5,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "EmployeeID",
+          "ordinal_position": 3,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "OrderDate",
+          "ordinal_position": 4,
+          "data_type": "datetime",
+          "column_type": "datetime",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "RequiredDate",
+          "ordinal_position": 5,
+          "data_type": "datetime",
+          "column_type": "datetime",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ShippedDate",
+          "ordinal_position": 6,
+          "data_type": "datetime",
+          "column_type": "datetime",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": 0,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ShipVia",
+          "ordinal_position": 7,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Freight",
+          "ordinal_position": 8,
+          "data_type": "decimal",
+          "column_type": "decimal(19,4)",
+          "is_nullable": true,
+          "default": "0.0000",
+          "char_max_length": null,
+          "numeric_precision": 19,
+          "numeric_scale": 4,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "ShipName",
+          "ordinal_position": 9,
+          "data_type": "varchar",
+          "column_type": "varchar(40)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 40,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ShipAddress",
+          "ordinal_position": 10,
+          "data_type": "varchar",
+          "column_type": "varchar(60)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 60,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ShipCity",
+          "ordinal_position": 11,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ShipRegion",
+          "ordinal_position": 12,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ShipPostalCode",
+          "ordinal_position": 13,
+          "data_type": "varchar",
+          "column_type": "varchar(10)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ShipCountry",
+          "ordinal_position": 14,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {
+        "CustomerID": 0,
+        "EmployeeID": 0,
+        "OrderDate": 0,
+        "RequiredDate": 0,
+        "ShippedDate": 21,
+        "ShipVia": 0,
+        "Freight": 0,
+        "ShipName": 0,
+        "ShipAddress": 0,
+        "ShipCity": 0,
+        "ShipRegion": 507,
+        "ShipPostalCode": 19,
+        "ShipCountry": 0
+      },
+      "special_columns": [
+        {
+          "column": "Freight",
+          "type": "decimal(19,4)",
+          "flags": [
+            "DECIMAL"
+          ]
+        }
+      ]
+    },
+    "products": {
+      "table_id": "tbl_products",
+      "table_name": "products",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 77,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 49152,
+      "primary_key": [
+        "ProductID"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_CategoryID",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "CategoryID"
+          ]
+        },
+        {
+          "name": "idx_ProductName",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "ProductName"
+          ]
+        },
+        {
+          "name": "idx_SupplierID",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "SupplierID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "ProductID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "ProductID",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "ProductName",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(40)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 40,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "SupplierID",
+          "ordinal_position": 3,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "CategoryID",
+          "ordinal_position": 4,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "QuantityPerUnit",
+          "ordinal_position": 5,
+          "data_type": "varchar",
+          "column_type": "varchar(20)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "UnitPrice",
+          "ordinal_position": 6,
+          "data_type": "decimal",
+          "column_type": "decimal(19,4)",
+          "is_nullable": true,
+          "default": "0.0000",
+          "char_max_length": null,
+          "numeric_precision": 19,
+          "numeric_scale": 4,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "UnitsInStock",
+          "ordinal_position": 7,
+          "data_type": "smallint",
+          "column_type": "smallint",
+          "is_nullable": true,
+          "default": "0",
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "UnitsOnOrder",
+          "ordinal_position": 8,
+          "data_type": "smallint",
+          "column_type": "smallint",
+          "is_nullable": true,
+          "default": "0",
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ReorderLevel",
+          "ordinal_position": 9,
+          "data_type": "smallint",
+          "column_type": "smallint",
+          "is_nullable": true,
+          "default": "0",
+          "char_max_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Discontinued",
+          "ordinal_position": 10,
+          "data_type": "tinyint",
+          "column_type": "tinyint(1)",
+          "is_nullable": false,
+          "default": "0",
+          "char_max_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {
+        "SupplierID": 0,
+        "CategoryID": 0,
+        "QuantityPerUnit": 0,
+        "UnitPrice": 0,
+        "UnitsInStock": 0,
+        "UnitsOnOrder": 0,
+        "ReorderLevel": 0
+      },
+      "special_columns": [
+        {
+          "column": "UnitPrice",
+          "type": "decimal(19,4)",
+          "flags": [
+            "DECIMAL"
+          ]
+        }
+      ]
+    },
+    "region": {
+      "table_id": "tbl_region",
+      "table_name": "region",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 4,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 0,
+      "primary_key": [
+        "RegionID"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "RegionID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "RegionID",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "RegionDescription",
+          "ordinal_position": 2,
+          "data_type": "char",
+          "column_type": "char(50)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": []
+    },
+    "shippers": {
+      "table_id": "tbl_shippers",
+      "table_name": "shippers",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 3,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 0,
+      "primary_key": [
+        "ShipperID"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "ShipperID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "ShipperID",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "CompanyName",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(40)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 40,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Phone",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(24)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 24,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {
+        "Phone": 0
+      },
+      "special_columns": []
+    },
+    "suppliers": {
+      "table_id": "tbl_suppliers",
+      "table_name": "suppliers",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 29,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 32768,
+      "primary_key": [
+        "SupplierID"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_CompanyName",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "CompanyName"
+          ]
+        },
+        {
+          "name": "idx_PostalCode",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "PostalCode"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "SupplierID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "SupplierID",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "auto_increment",
+          "special_flags": []
+        },
+        {
+          "name": "CompanyName",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(40)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 40,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ContactName",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(30)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 30,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ContactTitle",
+          "ordinal_position": 4,
+          "data_type": "varchar",
+          "column_type": "varchar(30)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 30,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Address",
+          "ordinal_position": 5,
+          "data_type": "varchar",
+          "column_type": "varchar(60)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 60,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "City",
+          "ordinal_position": 6,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Region",
+          "ordinal_position": 7,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "PostalCode",
+          "ordinal_position": 8,
+          "data_type": "varchar",
+          "column_type": "varchar(10)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Country",
+          "ordinal_position": 9,
+          "data_type": "varchar",
+          "column_type": "varchar(15)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Phone",
+          "ordinal_position": 10,
+          "data_type": "varchar",
+          "column_type": "varchar(24)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 24,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "Fax",
+          "ordinal_position": 11,
+          "data_type": "varchar",
+          "column_type": "varchar(24)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 24,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "HomePage",
+          "ordinal_position": 12,
+          "data_type": "longtext",
+          "column_type": "longtext",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 4294967295,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": [
+            "TEXT"
+          ]
+        }
+      ],
+      "null_counts": {
+        "ContactName": 0,
+        "ContactTitle": 0,
+        "Address": 0,
+        "City": 0,
+        "Region": 20,
+        "PostalCode": 0,
+        "Country": 0,
+        "Phone": 0,
+        "Fax": 16,
+        "HomePage": 24
+      },
+      "special_columns": [
+        {
+          "column": "HomePage",
+          "type": "longtext",
+          "flags": [
+            "TEXT"
+          ]
+        }
+      ]
+    },
+    "territories": {
+      "table_id": "tbl_territories",
+      "table_name": "territories",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 53,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "TerritoryID"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_RegionID",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "RegionID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "TerritoryID"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "TerritoryID",
+          "ordinal_position": 1,
+          "data_type": "varchar",
+          "column_type": "varchar(20)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "TerritoryDescription",
+          "ordinal_position": 2,
+          "data_type": "char",
+          "column_type": "char(50)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "RegionID",
+          "ordinal_position": 3,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": []
+    }
+  },
+  "relationships": [
+    {
+      "relationship_id": "rel_customercustomerdemo_to_customerdemographics_8953f25f45",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_CustomerCustomerDemo_CustomerDemographics",
+      "child_table": "customercustomerdemo",
+      "fk_columns": [
+        "CustomerTypeID"
+      ],
+      "parent_table": "customerdemographics",
+      "referenced_columns": [
+        "CustomerTypeID"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_customercustomerdemo_to_customers_7328d4399b",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_CustomerCustomerDemo_Customers",
+      "child_table": "customercustomerdemo",
+      "fk_columns": [
+        "CustomerID"
+      ],
+      "parent_table": "customers",
+      "referenced_columns": [
+        "CustomerID"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_employees_to_employees_9f15155780",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_Employees_Employees",
+      "child_table": "employees",
+      "fk_columns": [
+        "ReportsTo"
+      ],
+      "parent_table": "employees",
+      "referenced_columns": [
+        "EmployeeID"
+      ],
+      "is_composite": false,
+      "is_nullable": true,
+      "is_self_reference": true,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_employeeterritories_to_employees_1382f448ad",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_EmployeeTerritories_Employees",
+      "child_table": "employeeterritories",
+      "fk_columns": [
+        "EmployeeID"
+      ],
+      "parent_table": "employees",
+      "referenced_columns": [
+        "EmployeeID"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_employeeterritories_to_territories_476745932a",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_EmployeeTerritories_Territories",
+      "child_table": "employeeterritories",
+      "fk_columns": [
+        "TerritoryID"
+      ],
+      "parent_table": "territories",
+      "referenced_columns": [
+        "TerritoryID"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_order details_to_orders_292fecb86f",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_Order_Details_Orders",
+      "child_table": "order details",
+      "fk_columns": [
+        "OrderID"
+      ],
+      "parent_table": "orders",
+      "referenced_columns": [
+        "OrderID"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_order details_to_products_659a352353",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_Order_Details_Products",
+      "child_table": "order details",
+      "fk_columns": [
+        "ProductID"
+      ],
+      "parent_table": "products",
+      "referenced_columns": [
+        "ProductID"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_orders_to_customers_6fe8fee636",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_Orders_Customers",
+      "child_table": "orders",
+      "fk_columns": [
+        "CustomerID"
+      ],
+      "parent_table": "customers",
+      "referenced_columns": [
+        "CustomerID"
+      ],
+      "is_composite": false,
+      "is_nullable": true,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_orders_to_employees_9a43159742",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_Orders_Employees",
+      "child_table": "orders",
+      "fk_columns": [
+        "EmployeeID"
+      ],
+      "parent_table": "employees",
+      "referenced_columns": [
+        "EmployeeID"
+      ],
+      "is_composite": false,
+      "is_nullable": true,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_orders_to_shippers_59ec81eb27",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_Orders_Shippers",
+      "child_table": "orders",
+      "fk_columns": [
+        "ShipVia"
+      ],
+      "parent_table": "shippers",
+      "referenced_columns": [
+        "ShipperID"
+      ],
+      "is_composite": false,
+      "is_nullable": true,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_products_to_categories_0f03149029",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_Products_Categories",
+      "child_table": "products",
+      "fk_columns": [
+        "CategoryID"
+      ],
+      "parent_table": "categories",
+      "referenced_columns": [
+        "CategoryID"
+      ],
+      "is_composite": false,
+      "is_nullable": true,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_products_to_suppliers_8efdfb2f28",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_Products_Suppliers",
+      "child_table": "products",
+      "fk_columns": [
+        "SupplierID"
+      ],
+      "parent_table": "suppliers",
+      "referenced_columns": [
+        "SupplierID"
+      ],
+      "is_composite": false,
+      "is_nullable": true,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_territories_to_region_2a45b631bc",
+      "source": "DECLARED_FK",
+      "constraint_name": "FK_Territories_Region",
+      "child_table": "territories",
+      "fk_columns": [
+        "RegionID"
+      ],
+      "parent_table": "region",
+      "referenced_columns": [
+        "RegionID"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    }
+  ]
+}

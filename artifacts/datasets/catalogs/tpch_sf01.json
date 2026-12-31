@@ -1,0 +1,1574 @@
+{
+  "dataset": "tpch_sf01",
+  "dataset_version": "SF=0.1 (non-official scaled-down research dataset)",
+  "database": "tpch_sf01",
+  "mysql_version": "8.4.13",
+  "extracted_at_utc": "2026-12-28T18:04:15.787320+00:00",
+  "schema_fingerprint_sha256": "9b4797fce8c277afe1ff505c79a7e39885cef683fe0364453ddb306e97194280",
+  "summary": {
+    "base_table_count": 8,
+    "view_count": 0,
+    "trigger_count": 0,
+    "routine_count": 0,
+    "declared_fk_count": 8,
+    "composite_pk_tables": [
+      "lineitem",
+      "partsupp"
+    ],
+    "self_reference_count": 0,
+    "cycle_count": 0,
+    "junction_table_count": 1,
+    "total_exact_rows": 866602
+  },
+  "views": [],
+  "triggers": [],
+  "routines": [],
+  "junction_tables": [
+    {
+      "table": "partsupp",
+      "primary_key": [
+        "ps_partkey",
+        "ps_suppkey"
+      ],
+      "referenced_parents": [
+        "part",
+        "supplier"
+      ]
+    }
+  ],
+  "cycles": [],
+  "tables": {
+    "customer": {
+      "table_id": "tbl_customer",
+      "table_name": "customer",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 15000,
+      "physical_data_bytes": 3686400,
+      "physical_index_bytes": 327680,
+      "primary_key": [
+        "c_custkey"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_c_nationkey",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "c_nationkey"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "c_custkey"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "c_custkey",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "c_name",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(25)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "c_address",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(40)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 40,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "c_nationkey",
+          "ordinal_position": 4,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "c_phone",
+          "ordinal_position": 5,
+          "data_type": "char",
+          "column_type": "char(15)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "c_acctbal",
+          "ordinal_position": 6,
+          "data_type": "decimal",
+          "column_type": "decimal(15,2)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 15,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "c_mktsegment",
+          "ordinal_position": 7,
+          "data_type": "char",
+          "column_type": "char(10)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "c_comment",
+          "ordinal_position": 8,
+          "data_type": "varchar",
+          "column_type": "varchar(117)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 117,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "c_acctbal",
+          "type": "decimal(15,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        }
+      ]
+    },
+    "lineitem": {
+      "table_id": "tbl_lineitem",
+      "table_name": "lineitem",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 600572,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 32768,
+      "primary_key": [
+        "l_orderkey",
+        "l_linenumber"
+      ],
+      "is_composite_pk": true,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_l_partsupp",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "l_partkey",
+            "l_suppkey"
+          ]
+        },
+        {
+          "name": "idx_l_shipdate",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "l_shipdate"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "l_orderkey",
+            "l_linenumber"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "l_orderkey",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_partkey",
+          "ordinal_position": 2,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_suppkey",
+          "ordinal_position": 3,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_linenumber",
+          "ordinal_position": 4,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_quantity",
+          "ordinal_position": 5,
+          "data_type": "decimal",
+          "column_type": "decimal(15,2)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 15,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "l_extendedprice",
+          "ordinal_position": 6,
+          "data_type": "decimal",
+          "column_type": "decimal(15,2)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 15,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "l_discount",
+          "ordinal_position": 7,
+          "data_type": "decimal",
+          "column_type": "decimal(15,2)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 15,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "l_tax",
+          "ordinal_position": 8,
+          "data_type": "decimal",
+          "column_type": "decimal(15,2)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 15,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "l_returnflag",
+          "ordinal_position": 9,
+          "data_type": "char",
+          "column_type": "char(1)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 1,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_linestatus",
+          "ordinal_position": 10,
+          "data_type": "char",
+          "column_type": "char(1)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 1,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_shipdate",
+          "ordinal_position": 11,
+          "data_type": "date",
+          "column_type": "date",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_commitdate",
+          "ordinal_position": 12,
+          "data_type": "date",
+          "column_type": "date",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_receiptdate",
+          "ordinal_position": 13,
+          "data_type": "date",
+          "column_type": "date",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_shipinstruct",
+          "ordinal_position": 14,
+          "data_type": "char",
+          "column_type": "char(25)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_shipmode",
+          "ordinal_position": 15,
+          "data_type": "char",
+          "column_type": "char(10)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "l_comment",
+          "ordinal_position": 16,
+          "data_type": "varchar",
+          "column_type": "varchar(44)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 44,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "l_quantity",
+          "type": "decimal(15,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "column": "l_extendedprice",
+          "type": "decimal(15,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "column": "l_discount",
+          "type": "decimal(15,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "column": "l_tax",
+          "type": "decimal(15,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        }
+      ]
+    },
+    "nation": {
+      "table_id": "tbl_nation",
+      "table_name": "nation",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 25,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "n_nationkey"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_n_regionkey",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "n_regionkey"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "n_nationkey"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "n_nationkey",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "n_name",
+          "ordinal_position": 2,
+          "data_type": "char",
+          "column_type": "char(25)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "n_regionkey",
+          "ordinal_position": 3,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "n_comment",
+          "ordinal_position": 4,
+          "data_type": "varchar",
+          "column_type": "varchar(152)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 152,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {
+        "n_comment": 0
+      },
+      "special_columns": []
+    },
+    "orders": {
+      "table_id": "tbl_orders",
+      "table_name": "orders",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 150000,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 32768,
+      "primary_key": [
+        "o_orderkey"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_o_custkey",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "o_custkey"
+          ]
+        },
+        {
+          "name": "idx_o_orderdate",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "o_orderdate"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "o_orderkey"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "o_orderkey",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "o_custkey",
+          "ordinal_position": 2,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "o_orderstatus",
+          "ordinal_position": 3,
+          "data_type": "char",
+          "column_type": "char(1)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 1,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "o_totalprice",
+          "ordinal_position": 4,
+          "data_type": "decimal",
+          "column_type": "decimal(15,2)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 15,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "o_orderdate",
+          "ordinal_position": 5,
+          "data_type": "date",
+          "column_type": "date",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "o_orderpriority",
+          "ordinal_position": 6,
+          "data_type": "char",
+          "column_type": "char(15)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "o_clerk",
+          "ordinal_position": 7,
+          "data_type": "char",
+          "column_type": "char(15)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "o_shippriority",
+          "ordinal_position": 8,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "o_comment",
+          "ordinal_position": 9,
+          "data_type": "varchar",
+          "column_type": "varchar(79)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 79,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "o_totalprice",
+          "type": "decimal(15,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        }
+      ]
+    },
+    "part": {
+      "table_id": "tbl_part",
+      "table_name": "part",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 20000,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 0,
+      "primary_key": [
+        "p_partkey"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "p_partkey"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "p_partkey",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "p_name",
+          "ordinal_position": 2,
+          "data_type": "varchar",
+          "column_type": "varchar(55)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 55,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "p_mfgr",
+          "ordinal_position": 3,
+          "data_type": "char",
+          "column_type": "char(25)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "p_brand",
+          "ordinal_position": 4,
+          "data_type": "char",
+          "column_type": "char(10)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "p_type",
+          "ordinal_position": 5,
+          "data_type": "varchar",
+          "column_type": "varchar(25)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "p_size",
+          "ordinal_position": 6,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "p_container",
+          "ordinal_position": 7,
+          "data_type": "char",
+          "column_type": "char(10)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "p_retailprice",
+          "ordinal_position": 8,
+          "data_type": "decimal",
+          "column_type": "decimal(15,2)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 15,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "p_comment",
+          "ordinal_position": 9,
+          "data_type": "varchar",
+          "column_type": "varchar(23)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 23,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "p_retailprice",
+          "type": "decimal(15,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        }
+      ]
+    },
+    "partsupp": {
+      "table_id": "tbl_partsupp",
+      "table_name": "partsupp",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 80000,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "ps_partkey",
+        "ps_suppkey"
+      ],
+      "is_composite_pk": true,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_ps_suppkey",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "ps_suppkey"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "ps_partkey",
+            "ps_suppkey"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "ps_partkey",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ps_suppkey",
+          "ordinal_position": 2,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ps_availqty",
+          "ordinal_position": 3,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "ps_supplycost",
+          "ordinal_position": 4,
+          "data_type": "decimal",
+          "column_type": "decimal(15,2)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 15,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "ps_comment",
+          "ordinal_position": 5,
+          "data_type": "varchar",
+          "column_type": "varchar(199)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 199,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "ps_supplycost",
+          "type": "decimal(15,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        }
+      ]
+    },
+    "region": {
+      "table_id": "tbl_region",
+      "table_name": "region",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 5,
+      "physical_data_bytes": 16384,
+      "physical_index_bytes": 0,
+      "primary_key": [
+        "r_regionkey"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "r_regionkey"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "r_regionkey",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "r_name",
+          "ordinal_position": 2,
+          "data_type": "char",
+          "column_type": "char(25)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "r_comment",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(152)",
+          "is_nullable": true,
+          "default": null,
+          "char_max_length": 152,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {
+        "r_comment": 0
+      },
+      "special_columns": []
+    },
+    "supplier": {
+      "table_id": "tbl_supplier",
+      "table_name": "supplier",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "exact_row_count": 1000,
+      "physical_data_bytes": 212992,
+      "physical_index_bytes": 16384,
+      "primary_key": [
+        "s_suppkey"
+      ],
+      "is_composite_pk": false,
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "idx_s_nationkey",
+          "unique": false,
+          "type": "BTREE",
+          "columns": [
+            "s_nationkey"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "columns": [
+            "s_suppkey"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "s_suppkey",
+          "ordinal_position": 1,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "s_name",
+          "ordinal_position": 2,
+          "data_type": "char",
+          "column_type": "char(25)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "s_address",
+          "ordinal_position": 3,
+          "data_type": "varchar",
+          "column_type": "varchar(40)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 40,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "s_nationkey",
+          "ordinal_position": 4,
+          "data_type": "int",
+          "column_type": "int",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "s_phone",
+          "ordinal_position": 5,
+          "data_type": "char",
+          "column_type": "char(15)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 15,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        },
+        {
+          "name": "s_acctbal",
+          "ordinal_position": 6,
+          "data_type": "decimal",
+          "column_type": "decimal(15,2)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": null,
+          "numeric_precision": 15,
+          "numeric_scale": 2,
+          "datetime_precision": null,
+          "charset": null,
+          "collation": null,
+          "extra": "",
+          "special_flags": [
+            "DECIMAL"
+          ]
+        },
+        {
+          "name": "s_comment",
+          "ordinal_position": 7,
+          "data_type": "varchar",
+          "column_type": "varchar(101)",
+          "is_nullable": false,
+          "default": null,
+          "char_max_length": 101,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "datetime_precision": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_0900_ai_ci",
+          "extra": "",
+          "special_flags": []
+        }
+      ],
+      "null_counts": {},
+      "special_columns": [
+        {
+          "column": "s_acctbal",
+          "type": "decimal(15,2)",
+          "flags": [
+            "DECIMAL"
+          ]
+        }
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "relationship_id": "rel_customer_to_nation_9c528f4e2b",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_customer_nation",
+      "child_table": "customer",
+      "fk_columns": [
+        "c_nationkey"
+      ],
+      "parent_table": "nation",
+      "referenced_columns": [
+        "n_nationkey"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_lineitem_to_orders_a5d3e3f132",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_lineitem_orders",
+      "child_table": "lineitem",
+      "fk_columns": [
+        "l_orderkey"
+      ],
+      "parent_table": "orders",
+      "referenced_columns": [
+        "o_orderkey"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_lineitem_to_partsupp_f66201d8c5",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_lineitem_partsupp",
+      "child_table": "lineitem",
+      "fk_columns": [
+        "l_partkey",
+        "l_suppkey"
+      ],
+      "parent_table": "partsupp",
+      "referenced_columns": [
+        "ps_partkey",
+        "ps_suppkey"
+      ],
+      "is_composite": true,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_nation_to_region_f3667f3367",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_nation_region",
+      "child_table": "nation",
+      "fk_columns": [
+        "n_regionkey"
+      ],
+      "parent_table": "region",
+      "referenced_columns": [
+        "r_regionkey"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_orders_to_customer_d1731eeff0",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_orders_customer",
+      "child_table": "orders",
+      "fk_columns": [
+        "o_custkey"
+      ],
+      "parent_table": "customer",
+      "referenced_columns": [
+        "c_custkey"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_partsupp_to_part_8621b1b413",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_partsupp_part",
+      "child_table": "partsupp",
+      "fk_columns": [
+        "ps_partkey"
+      ],
+      "parent_table": "part",
+      "referenced_columns": [
+        "p_partkey"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_partsupp_to_supplier_15ae7c73a7",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_partsupp_supplier",
+      "child_table": "partsupp",
+      "fk_columns": [
+        "ps_suppkey"
+      ],
+      "parent_table": "supplier",
+      "referenced_columns": [
+        "s_suppkey"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    },
+    {
+      "relationship_id": "rel_supplier_to_nation_ff1f164c65",
+      "source": "DECLARED_FK",
+      "constraint_name": "fk_supplier_nation",
+      "child_table": "supplier",
+      "fk_columns": [
+        "s_nationkey"
+      ],
+      "parent_table": "nation",
+      "referenced_columns": [
+        "n_nationkey"
+      ],
+      "is_composite": false,
+      "is_nullable": false,
+      "is_self_reference": false,
+      "declared_direction": "child_to_parent",
+      "declared_cardinality_child_to_parent": "N:1",
+      "on_update": "NO ACTION",
+      "on_delete": "NO ACTION",
+      "multiple_fks_same_pair": false
+    }
+  ]
+}

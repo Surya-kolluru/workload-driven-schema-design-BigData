@@ -1,0 +1,94 @@
+# Virtual environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment variables and local database secrets
+.env
+.env.*
+!.env.example
+secrets/
+runtime/secrets/
+*.secret
+*.key
+*.pem
+*.cnf
+
+# Portable runtimes, database engines, raw dumps, spools, and checkpoints
+# Note: Database binaries (MySQL, MongoDB, JDK) and raw datasets (~168 MB) are
+# excluded; reproduce datasets cleanly using docs/datasets.md and scripts/datasets/.
+# Synthetic workload schedule files under data/workloads/schedules/ (~8.6 MB) are
+# retained so offline unit tests and leakage guards pass cleanly.
+runtime/
+data/*
+!data/workloads/
+!data/workloads/schedules/
+checkpoints/
+*bson_spool*
+*.zip
+*.tar.gz
+*.msi
+*.asc
+*.sig
+*.log
+*.pid
+*.parquet
+
+# Full experiment outputs are excluded to keep repository compact;
+# small verified summaries and lightweight fixtures required by `pytest tests/unit`
+# are explicitly retained.
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/selected_results/
+!artifacts/baselines/
+!artifacts/baselines/schema_plans/
+!artifacts/benchmark/
+!artifacts/benchmark/ablation_configuration.json
+!artifacts/benchmark/ablation_results.csv
+!artifacts/cost/
+!artifacts/cost/calibration_coefficients.json
+!artifacts/datasets/
+!artifacts/datasets/catalogs/
+!artifacts/datasets/dataset_manifest.json
+!artifacts/datasets/metadata_visibility_report.json
+!artifacts/datasets/relationship_profiles.json
+!artifacts/datasets/table_profiles.csv
+!artifacts/feasibility/
+!artifacts/feasibility/baseline_feasibility_summary.csv
+!artifacts/migration/
+!artifacts/migration/index_manifest.json
+!artifacts/migration/logical_to_physical_mapping.json
+!artifacts/migration/phase7_target_registry.json
+!artifacts/migration/schema_validator_manifest.json
+!artifacts/miner/
+!artifacts/miner/parsed_queries.parquet
+!artifacts/miner/relationship_workload_profiles.json
+!artifacts/optimizer/
+!artifacts/optimizer/frozen_schema_manifest.json
+!artifacts/optimizer/heldout_evaluation_mapping.json
+!artifacts/optimizer/schema_plans/
+!artifacts/verification/
+!artifacts/verification/benchmark_common_workload_manifest.json
+!artifacts/verification/benchmark_eligibility_registry.json
+!artifacts/verification/canonical_snapshot_verification.json
+!artifacts/verification/frozen_plan_verification.json
+!artifacts/verification/mql_implementation_manifest.json
+!artifacts/verification/target_integrity_verification.json
+!artifacts/workloads/
+!artifacts/workloads/snapshot_verification.json
+!artifacts/workloads/template_registry.json
+!artifacts/workloads/workload_partition_manifest.json
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

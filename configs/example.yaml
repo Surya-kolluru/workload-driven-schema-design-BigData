@@ -1,0 +1,35 @@
+# Safe example configuration template combining dataset, cost, optimizer, migration, and verification paths.
+# Replace placeholder credential paths with local files stored outside version control (runtime/secrets/).
+
+project:
+  name: "Workload-Driven Embed/Reference Schema Design"
+  source_engine: "mysql-8.4"
+  target_engine: "mongodb-8.0"
+
+connections:
+  mysql:
+    host: "127.0.0.1"
+    port: 3306
+    credentials_file: "runtime/secrets/mysql_credentials.json"
+  mongodb:
+    host: "127.0.0.1"
+    port: 27017
+    credentials_file: "runtime/secrets/mongo_credentials.json"
+    wiredtiger_cache_gb: 1
+
+optimizer:
+  weights:
+    read_cost: 0.25
+    write_amplification: 0.25
+    duplication: 0.25
+    storage: 0.25
+  beam_width: 32
+  bson_hard_limit_bytes: 16777216
+  max_nesting_depth: 100
+  growth_projection_multiplier: 2.0
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  spool_root: "runtime/tmp/bson_spool"
+  checkpoints_root: "runtime/tmp/migration_checkpoints"

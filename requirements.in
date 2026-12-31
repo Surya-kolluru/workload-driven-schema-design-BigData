@@ -1,0 +1,19 @@
+# Direct runtime and test dependencies for Workload-Driven Embed/Reference Schema Design
+# Python 3.12.11 isolated venv (.venv), portable Eclipse Temurin JDK 17.
+# Do NOT install standalone `bson`; use PyMongo's built-in `bson` module.
+
+pyspark==3.5.8
+sqlglot
+pymysql[rsa]
+cryptography
+pymongo
+pydantic
+numpy
+scipy
+pandas
+pyarrow
+pyyaml
+matplotlib
+psutil
+pytest
+ruff

@@ -1,0 +1,436 @@
+{
+  "generated_at_utc": "2026-12-28T18:04:01.304741+00:00",
+  "overall_status": "PASS",
+  "method": "Independent raw source vs MySQL 8.4 rows using O(1)-RAM commutative SHA-256 multiset sum mod 2^256",
+  "datasets": {
+    "sakila": {
+      "database": "sakila",
+      "status": "PASS",
+      "tables": {
+        "actor": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO actor",
+          "source_rows": 200,
+          "destination_rows": 200,
+          "source_multiset_sha256": "33a237fcd67141a5ae20aec66525a1d71cff0a2d8d17704945e46274714aa395",
+          "destination_multiset_sha256": "33a237fcd67141a5ae20aec66525a1d71cff0a2d8d17704945e46274714aa395",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "address": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO address",
+          "source_rows": 603,
+          "destination_rows": 603,
+          "source_multiset_sha256": "07cfc9558452b5d46741c53650eb9aaa0e91e332f033ebf8d41cb104a36164d5",
+          "destination_multiset_sha256": "07cfc9558452b5d46741c53650eb9aaa0e91e332f033ebf8d41cb104a36164d5",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "category": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO category",
+          "source_rows": 16,
+          "destination_rows": 16,
+          "source_multiset_sha256": "c85c31995d65786c472ca8a3a91961b1c903df046fe016a1bf87501914993aca",
+          "destination_multiset_sha256": "c85c31995d65786c472ca8a3a91961b1c903df046fe016a1bf87501914993aca",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "city": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO city",
+          "source_rows": 600,
+          "destination_rows": 600,
+          "source_multiset_sha256": "c9f1396cd87388ee37a2a1e0602265ee2893b7a9445415bd6240e4b0b5669d7a",
+          "destination_multiset_sha256": "c9f1396cd87388ee37a2a1e0602265ee2893b7a9445415bd6240e4b0b5669d7a",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "country": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO country",
+          "source_rows": 109,
+          "destination_rows": 109,
+          "source_multiset_sha256": "1fe67761d85799bad3e2a365bed4e2ca6b7599f33cdabe38df872a04e4007ced",
+          "destination_multiset_sha256": "1fe67761d85799bad3e2a365bed4e2ca6b7599f33cdabe38df872a04e4007ced",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "customer": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO customer",
+          "source_rows": 599,
+          "destination_rows": 599,
+          "source_multiset_sha256": "eada472e94db9948b18390df7350b49730363d4f26f0bf6278dfeffd841669d2",
+          "destination_multiset_sha256": "eada472e94db9948b18390df7350b49730363d4f26f0bf6278dfeffd841669d2",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "film": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO film",
+          "source_rows": 1000,
+          "destination_rows": 1000,
+          "source_multiset_sha256": "43ec9c0a774e2fb55a20f1d1ab733a9d161660786615b866082bf69ab5d697b5",
+          "destination_multiset_sha256": "43ec9c0a774e2fb55a20f1d1ab733a9d161660786615b866082bf69ab5d697b5",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "film_actor": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO film_actor",
+          "source_rows": 5462,
+          "destination_rows": 5462,
+          "source_multiset_sha256": "09f964077d306265441a8d16f4f8edc71773812fa5c865a376357daf043ce92e",
+          "destination_multiset_sha256": "09f964077d306265441a8d16f4f8edc71773812fa5c865a376357daf043ce92e",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "film_category": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO film_category",
+          "source_rows": 1000,
+          "destination_rows": 1000,
+          "source_multiset_sha256": "185db5013c562264e2a20ec738740c55eadf91bab9d4fee23f72de2dbdc71456",
+          "destination_multiset_sha256": "185db5013c562264e2a20ec738740c55eadf91bab9d4fee23f72de2dbdc71456",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "film_text": {
+          "source_origin": "TRIGGER_POPULATED_FROM_sakila.film (ins_film)",
+          "source_rows": 1000,
+          "destination_rows": 1000,
+          "source_multiset_sha256": "c957046c082e743d88cb358bfa63ed02c5702d28ae791561e201a24108c4c6f7",
+          "destination_multiset_sha256": "c957046c082e743d88cb358bfa63ed02c5702d28ae791561e201a24108c4c6f7",
+          "canonicalization": "Compared (film_id, title, description) against sakila.film (trigger invariant)",
+          "status": "PASS"
+        },
+        "inventory": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO inventory",
+          "source_rows": 4581,
+          "destination_rows": 4581,
+          "source_multiset_sha256": "430dc470a8cf344dee99874d4a029a47469150e5b06c3077ba005de31f9416fc",
+          "destination_multiset_sha256": "430dc470a8cf344dee99874d4a029a47469150e5b06c3077ba005de31f9416fc",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "language": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO language",
+          "source_rows": 6,
+          "destination_rows": 6,
+          "source_multiset_sha256": "95d8abf1cced0b8afa8bdd729572609fe7d93bf0cf9c5724e34df71c938d3b38",
+          "destination_multiset_sha256": "95d8abf1cced0b8afa8bdd729572609fe7d93bf0cf9c5724e34df71c938d3b38",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "payment": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO payment",
+          "source_rows": 16044,
+          "destination_rows": 16044,
+          "source_multiset_sha256": "f5d80be8def91f90cbd9e61f8c2f2812377a6b644508f207b1b6f2444fe2db7d",
+          "destination_multiset_sha256": "f5d80be8def91f90cbd9e61f8c2f2812377a6b644508f207b1b6f2444fe2db7d",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "rental": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO rental",
+          "source_rows": 16044,
+          "destination_rows": 16044,
+          "source_multiset_sha256": "f230fbc3351b5ba5bdf6230ecbc18f987c98efc92d48e7a1205436855c65dd9d",
+          "destination_multiset_sha256": "f230fbc3351b5ba5bdf6230ecbc18f987c98efc92d48e7a1205436855c65dd9d",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "staff": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO staff",
+          "source_rows": 2,
+          "destination_rows": 2,
+          "source_multiset_sha256": "1da197ea1e1145518d2127d0310886f6ca9b349772688d860c4719159f42ea9c",
+          "destination_multiset_sha256": "1da197ea1e1145518d2127d0310886f6ca9b349772688d860c4719159f42ea9c",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        },
+        "store": {
+          "source_origin": "data/raw/sakila/sakila-db/sakila-data.sql::INSERT INTO store",
+          "source_rows": 2,
+          "destination_rows": 2,
+          "source_multiset_sha256": "f62d3ddda828ec468c192b708e739f249c60d88d0ad1b05cbdc15f9c970422c3",
+          "destination_multiset_sha256": "f62d3ddda828ec468c192b708e739f249c60d88d0ad1b05cbdc15f9c970422c3",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (WKB GEOMETRY & BLOB as 0xhex, ISO timestamps)",
+          "status": "PASS"
+        }
+      }
+    },
+    "northwind": {
+      "database": "northwind",
+      "status": "PASS",
+      "tables": {
+        "categories": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::Categories",
+          "source_rows": 8,
+          "destination_rows": 8,
+          "source_multiset_sha256": "b6e56ece5ed022988fc3bda971be06aa19e131034748a2b9ac2a3c184a060ae6",
+          "destination_multiset_sha256": "b6e56ece5ed022988fc3bda971be06aa19e131034748a2b9ac2a3c184a060ae6",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "customercustomerdemo": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::CustomerCustomerDemo",
+          "source_rows": 0,
+          "destination_rows": 0,
+          "source_multiset_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "destination_multiset_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "customerdemographics": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::CustomerDemographics",
+          "source_rows": 0,
+          "destination_rows": 0,
+          "source_multiset_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "destination_multiset_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "customers": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::Customers",
+          "source_rows": 91,
+          "destination_rows": 91,
+          "source_multiset_sha256": "747cf03aa86babf433f613c0c4432fb5ab5a8ac2dfe2035831fa1a8225d8a0cd",
+          "destination_multiset_sha256": "747cf03aa86babf433f613c0c4432fb5ab5a8ac2dfe2035831fa1a8225d8a0cd",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "employeeterritories": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::EmployeeTerritories",
+          "source_rows": 49,
+          "destination_rows": 49,
+          "source_multiset_sha256": "fc385f2d542771fd28ebfa3719893df453f56160d4689dada71d6dfc9cba49ea",
+          "destination_multiset_sha256": "fc385f2d542771fd28ebfa3719893df453f56160d4689dada71d6dfc9cba49ea",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "employees": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::Employees",
+          "source_rows": 9,
+          "destination_rows": 9,
+          "source_multiset_sha256": "13796419f7a379bc4c0f730bc9d6224379ec1a8ab7ab4c01302210782255ab26",
+          "destination_multiset_sha256": "13796419f7a379bc4c0f730bc9d6224379ec1a8ab7ab4c01302210782255ab26",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "order details": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::Order Details",
+          "source_rows": 2155,
+          "destination_rows": 2155,
+          "source_multiset_sha256": "6d836ab9ed1161112e726bed4523355747da57adc02c8300ef228083a1324771",
+          "destination_multiset_sha256": "6d836ab9ed1161112e726bed4523355747da57adc02c8300ef228083a1324771",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "orders": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::Orders",
+          "source_rows": 830,
+          "destination_rows": 830,
+          "source_multiset_sha256": "e73787415bcc3711e5befa4c9016d06abebde5eeec59a8e3876bf3b796c0732b",
+          "destination_multiset_sha256": "e73787415bcc3711e5befa4c9016d06abebde5eeec59a8e3876bf3b796c0732b",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "products": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::Products",
+          "source_rows": 77,
+          "destination_rows": 77,
+          "source_multiset_sha256": "67bc74ce92af5286b00d6876feeff760ec41c7978612977efd253a9f33e98058",
+          "destination_multiset_sha256": "67bc74ce92af5286b00d6876feeff760ec41c7978612977efd253a9f33e98058",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "region": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::Region",
+          "source_rows": 4,
+          "destination_rows": 4,
+          "source_multiset_sha256": "308be593965eafed6b78c2a1055ee2a5a094863c7cf397f2640b7ca416f46e7b",
+          "destination_multiset_sha256": "308be593965eafed6b78c2a1055ee2a5a094863c7cf397f2640b7ca416f46e7b",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "shippers": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::Shippers",
+          "source_rows": 3,
+          "destination_rows": 3,
+          "source_multiset_sha256": "ab48aac137dca7ae5278c0d1cc313c3bb5f0cd0625da720bdb419f6e3cd8f6d9",
+          "destination_multiset_sha256": "ab48aac137dca7ae5278c0d1cc313c3bb5f0cd0625da720bdb419f6e3cd8f6d9",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "suppliers": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::Suppliers",
+          "source_rows": 29,
+          "destination_rows": 29,
+          "source_multiset_sha256": "7035beee018a6919509e8429e2d3f823e35ede9e78ba9b09bed5158e7a7b8c9c",
+          "destination_multiset_sha256": "7035beee018a6919509e8429e2d3f823e35ede9e78ba9b09bed5158e7a7b8c9c",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        },
+        "territories": {
+          "source_origin": "data/raw/northwind/instnwnd.sql::Territories",
+          "source_rows": 53,
+          "destination_rows": 53,
+          "source_multiset_sha256": "a2e87a97dc265518d8617463b04187c9862d618cc327a7d6e59e0dd5851221b8",
+          "destination_multiset_sha256": "a2e87a97dc265518d8617463b04187c9862d618cc327a7d6e59e0dd5851221b8",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value() (float %.10g, Decimal stripped, bytes 0xhex, ISO datetime)",
+          "status": "PASS"
+        }
+      }
+    },
+    "tpch_sf001": {
+      "database": "tpch_sf001",
+      "status": "PASS",
+      "tables": {
+        "customer": {
+          "source_origin": "data/raw/tpch/sf001/customer.csv",
+          "source_rows": 1500,
+          "destination_rows": 1500,
+          "source_multiset_sha256": "7f32a897d687a85e46c72049d5bcc7167cda39e62776422f95c103944d3bb28e",
+          "destination_multiset_sha256": "7f32a897d687a85e46c72049d5bcc7167cda39e62776422f95c103944d3bb28e",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "lineitem": {
+          "source_origin": "data/raw/tpch/sf001/lineitem.csv",
+          "source_rows": 60175,
+          "destination_rows": 60175,
+          "source_multiset_sha256": "5d5d63da36c6912f62f9a996cc028f93cdb91ce5794f1a096b2b715f10d03aae",
+          "destination_multiset_sha256": "5d5d63da36c6912f62f9a996cc028f93cdb91ce5794f1a096b2b715f10d03aae",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "nation": {
+          "source_origin": "data/raw/tpch/sf001/nation.csv",
+          "source_rows": 25,
+          "destination_rows": 25,
+          "source_multiset_sha256": "517f2e906258a723ea346cb264c7ea64bfd05449590a2ad5151d263cdca16b6c",
+          "destination_multiset_sha256": "517f2e906258a723ea346cb264c7ea64bfd05449590a2ad5151d263cdca16b6c",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "orders": {
+          "source_origin": "data/raw/tpch/sf001/orders.csv",
+          "source_rows": 15000,
+          "destination_rows": 15000,
+          "source_multiset_sha256": "526d29033804c1b7d9a3768799d8d80db64aaebbdcfd37fd0a4d8d521f63c88b",
+          "destination_multiset_sha256": "526d29033804c1b7d9a3768799d8d80db64aaebbdcfd37fd0a4d8d521f63c88b",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "part": {
+          "source_origin": "data/raw/tpch/sf001/part.csv",
+          "source_rows": 2000,
+          "destination_rows": 2000,
+          "source_multiset_sha256": "6169f7b31e3ec5e5d1a196d46fb27e122742930493dcba903c78cf37ff796301",
+          "destination_multiset_sha256": "6169f7b31e3ec5e5d1a196d46fb27e122742930493dcba903c78cf37ff796301",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "partsupp": {
+          "source_origin": "data/raw/tpch/sf001/partsupp.csv",
+          "source_rows": 8000,
+          "destination_rows": 8000,
+          "source_multiset_sha256": "2f72c1e5bc5ec27209e90b26354c84e15120ab0fd4d912a71b98611733e81576",
+          "destination_multiset_sha256": "2f72c1e5bc5ec27209e90b26354c84e15120ab0fd4d912a71b98611733e81576",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "region": {
+          "source_origin": "data/raw/tpch/sf001/region.csv",
+          "source_rows": 5,
+          "destination_rows": 5,
+          "source_multiset_sha256": "3b535174d4a674780caf916bf17ca1be0632e7a18125ca221cfc91237760b118",
+          "destination_multiset_sha256": "3b535174d4a674780caf916bf17ca1be0632e7a18125ca221cfc91237760b118",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "supplier": {
+          "source_origin": "data/raw/tpch/sf001/supplier.csv",
+          "source_rows": 100,
+          "destination_rows": 100,
+          "source_multiset_sha256": "9a958c8a682cc83f46896fbdbc6a0e3e1955ac21b4cc22c4b5bb19f0d6433050",
+          "destination_multiset_sha256": "9a958c8a682cc83f46896fbdbc6a0e3e1955ac21b4cc22c4b5bb19f0d6433050",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        }
+      }
+    },
+    "tpch_sf01": {
+      "database": "tpch_sf01",
+      "status": "PASS",
+      "tables": {
+        "customer": {
+          "source_origin": "data/raw/tpch/sf01/customer.csv",
+          "source_rows": 15000,
+          "destination_rows": 15000,
+          "source_multiset_sha256": "65100604d17a33afdb8cfd4c9c2747e47dd17e562592f0809665f5ec837219f5",
+          "destination_multiset_sha256": "65100604d17a33afdb8cfd4c9c2747e47dd17e562592f0809665f5ec837219f5",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "lineitem": {
+          "source_origin": "data/raw/tpch/sf01/lineitem.csv",
+          "source_rows": 600572,
+          "destination_rows": 600572,
+          "source_multiset_sha256": "3ebed538fb0cc73b99f8cf6988b1e50eb8d449f897b164465b08072046f4b378",
+          "destination_multiset_sha256": "3ebed538fb0cc73b99f8cf6988b1e50eb8d449f897b164465b08072046f4b378",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "nation": {
+          "source_origin": "data/raw/tpch/sf01/nation.csv",
+          "source_rows": 25,
+          "destination_rows": 25,
+          "source_multiset_sha256": "517f2e906258a723ea346cb264c7ea64bfd05449590a2ad5151d263cdca16b6c",
+          "destination_multiset_sha256": "517f2e906258a723ea346cb264c7ea64bfd05449590a2ad5151d263cdca16b6c",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "orders": {
+          "source_origin": "data/raw/tpch/sf01/orders.csv",
+          "source_rows": 150000,
+          "destination_rows": 150000,
+          "source_multiset_sha256": "ff163d39f5c1f1a1570c1b80257baac10377062512fad2912512ac8a11105f02",
+          "destination_multiset_sha256": "ff163d39f5c1f1a1570c1b80257baac10377062512fad2912512ac8a11105f02",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "part": {
+          "source_origin": "data/raw/tpch/sf01/part.csv",
+          "source_rows": 20000,
+          "destination_rows": 20000,
+          "source_multiset_sha256": "f6de26883870f519b3342553c3dd32b654c1d61fc7338e5b8dce41bf464532a0",
+          "destination_multiset_sha256": "f6de26883870f519b3342553c3dd32b654c1d61fc7338e5b8dce41bf464532a0",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "partsupp": {
+          "source_origin": "data/raw/tpch/sf01/partsupp.csv",
+          "source_rows": 80000,
+          "destination_rows": 80000,
+          "source_multiset_sha256": "675889fd9b509ad0e0f273c2cfc3650a6d20a9048ac35927e1cb556020c072f4",
+          "destination_multiset_sha256": "675889fd9b509ad0e0f273c2cfc3650a6d20a9048ac35927e1cb556020c072f4",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "region": {
+          "source_origin": "data/raw/tpch/sf01/region.csv",
+          "source_rows": 5,
+          "destination_rows": 5,
+          "source_multiset_sha256": "3b535174d4a674780caf916bf17ca1be0632e7a18125ca221cfc91237760b118",
+          "destination_multiset_sha256": "3b535174d4a674780caf916bf17ca1be0632e7a18125ca221cfc91237760b118",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        },
+        "supplier": {
+          "source_origin": "data/raw/tpch/sf01/supplier.csv",
+          "source_rows": 1000,
+          "destination_rows": 1000,
+          "source_multiset_sha256": "2e87fad19b1dbcf99e67c87e9b1038720c7cc7f43ac58416a40e6b1a1e611e28",
+          "destination_multiset_sha256": "2e87fad19b1dbcf99e67c87e9b1038720c7cc7f43ac58416a40e6b1a1e611e28",
+          "canonicalization": "O(1) commutative SHA-256 multiset sum mod 2^256; canonicalize_value()",
+          "status": "PASS"
+        }
+      }
+    }
+  }
+}

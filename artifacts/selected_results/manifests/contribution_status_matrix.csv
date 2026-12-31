@@ -1,0 +1,6 @@
+contribution_id,title,modules,primary_artifacts,verified_evidence,final_status
+N1,Spark SQL Log Mining,src/schema_mig/miner/,parsing_audit.json; spark_window_profiles.json,0 dead letters (20 batch + 6 adaptive windows),COMPLETE_VERIFIED
+N2,Multi-Objective Cost & Beam Search,src/schema_mig/cost/; optimizer/,calibration_coefficients.json; exhaustive_oracle_comparison.json,0.0 gap across 9/9 oracle fixtures,COMPLETE_VERIFIED
+N3,Hard BSON 16 MiB & Growth Filter,src/schema_mig/bson_feasibility/,b5_exact_feasibility_summary.csv; b5_growth_verification.json,"16/16 feasible <= 16,777,216 B; 4/4 stress blocked",COMPLETE_VERIFIED
+N4,Differential SQL vs. Hand-Written MQL,queries/mql/; src/schema_mig/verification/,dataset_equivalence_summary.csv; strategy_equivalence_summary.csv,"100.0% RE on 6,175 executed cases (7 collab probes unsupported)",COMPLETE_VERIFIED
+N5,Workload Drift & Break-Even Re-Decision,src/schema_mig/adaptive/,drift_detection_results.json; breakeven_results.json; schema_transition_timings.json,Live NW causal W2 drift; BE=18 projected (<=20); 6-w end-to-end higher,VERIFIED_MINIMUM_SCOPE

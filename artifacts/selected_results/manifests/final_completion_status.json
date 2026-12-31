@@ -1,0 +1,57 @@
+{
+  "generated_at_utc": "2026-12-30T20:03:55.872693+00:00",
+  "project": "Workload-Driven Embed/Reference Schema Design",
+  "elapsed_monotonic_minutes_from_session_start": 212.72,
+  "phases_completed": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8_V1_1_ERRATA",
+    "9_MINIMUM_SCOPE",
+    "10_PACKAGING"
+  ],
+  "test_summary": {
+    "generated_at_utc": "2026-12-30T17:02:10+00:00",
+    "ruff_phase9_check": {
+      "command": ".venv\\Scripts\\ruff.exe check src/schema_mig/adaptive scripts/adaptive tests/unit/test_phase9_unit.py tests/integration/test_phase9_integration.py",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "unit_suite": {
+      "command": ".venv\\Scripts\\python.exe -m pytest tests/unit -q",
+      "passed": 113,
+      "failed": 0,
+      "skipped": 0,
+      "duration_sec": 13.33,
+      "exit_code": 0
+    },
+    "mysql_integration_suite": {
+      "command": "REQUIRE_MYSQL_INTEGRATION=1 .venv\\Scripts\\python.exe -m pytest tests/integration -k \"not mongo\" -v",
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "deselected_mongo_only": 7,
+      "duration_sec": 240.31,
+      "exit_code": 0
+    },
+    "mongodb_integration_suite": {
+      "command": "REQUIRE_MONGO_INTEGRATION=1 .venv\\Scripts\\python.exe -m pytest tests/integration -k \"mongo\" -v",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "deselected_non_mongo": 29,
+      "duration_sec": 86.85,
+      "exit_code": 0
+    },
+    "total_executed_tests_passed": 149,
+    "total_executed_tests_failed": 0
+  },
+  "phase8_status": "PASS",
+  "phase9_status": "PHASE9_VERIFIED_MINIMUM_SCOPE",
+  "local_only_verified": true
+}
