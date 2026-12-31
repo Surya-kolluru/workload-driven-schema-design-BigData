@@ -1,0 +1,13 @@
+{
+  "generated_at_utc": "2026-12-29T08:35:10.340492+00:00",
+  "manual_authoring_confirmed": true,
+  "auto_sql_to_mql_translation": false,
+  "files": {
+    "queries/mql/northwind/reads.py": "f5edc4a03c4c1fe45bc17687f167f7175361b9c73f361c18ca59020d95483393",
+    "queries/mql/northwind/writes.py": "da59590bb82a3d07096d84a9190f42627e407837444eeeeca5d3241710a745d1",
+    "queries/mql/sakila/reads.py": "7143e5a52e91243ae77603f3d6e9d8aa1a5fc1b19eb4362e4563e2fe76477cd8",
+    "queries/mql/sakila/writes.py": "4acd17ab4a416b7a62c10cacdcb681f1f68f5a5ec11f9fba72c86142bc7af69f",
+    "queries/mql/tpch/reads.py": "1221a264e4e529e78f2a25bc66d0d10e2fbf5d8faa75446274629385dc930a1b",
+    "queries/mql/tpch/writes.py": "1d8c97bf456324ac7dd4b66bdd4fa740eb3c70d1b31e7d5bc9d0e084c50cac11"
+  }
+}

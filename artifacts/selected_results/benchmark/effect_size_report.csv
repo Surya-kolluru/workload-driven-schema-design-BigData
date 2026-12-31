@@ -1,0 +1,9 @@
+comparison_family,dataset,workload_id,reference_strategy,candidate_strategy,rank_biserial_r,practical_magnitude,direction,statistically_significant,raw_p_value,holm_adjusted_p_value
+primary_heldout_northwind,northwind,northwind_read_heavy_heldout,B1,B5,-1.0,LARGE,B1_FASTER,True,0.00195312,0.00390624
+primary_heldout_northwind,northwind,northwind_read_heavy_heldout,B2,B5,-1.0,LARGE,B2_FASTER,True,0.00195312,0.00390624
+primary_heldout_sakila,sakila,sakila_read_heavy_heldout,B1,B5,0.6364,LARGE,B5_FASTER,False,0.08398438,0.16796876
+primary_heldout_sakila,sakila,sakila_read_heavy_heldout,B2,B5,0.6364,LARGE,B5_FASTER,False,0.08398438,0.16796876
+primary_heldout_tpch_sf001,tpch_sf001,tpch_sf001_read_heavy_heldout,B1,B5,0.9636,LARGE,B5_FASTER,True,0.00390625,0.0078125
+primary_heldout_tpch_sf001,tpch_sf001,tpch_sf001_read_heavy_heldout,B2,B5,0.8182,LARGE,B5_FASTER,True,0.01953125,0.01953125
+primary_heldout_tpch_sf01,tpch_sf01,tpch_sf01_read_heavy_heldout,B1,B5,0.6727,LARGE,B5_FASTER,False,0.06445312,0.12890624
+primary_heldout_tpch_sf01,tpch_sf01,tpch_sf01_read_heavy_heldout,B2,B5,-0.1636,SMALL,B2_FASTER,False,0.6953125,0.6953125

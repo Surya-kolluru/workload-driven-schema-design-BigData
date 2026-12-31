@@ -1,0 +1,6 @@
+strategy_id,planned_eligible_cases,executed_cases,infeasible_excluded_cases,equivalent_cases,non_equivalent_cases,unsupported_cases,coverage_pct,result_equivalence_pct,supported_result_equivalence_pct
+B1,1345,1345,0,1345,0,0,100.0,100.0,100.0
+B2,1345,1345,0,1345,0,0,100.0,100.0,100.0
+B3,0,0,215,0,0,0,0.0,0.0,0.0
+B4,1345,1345,0,1345,0,0,100.0,100.0,100.0
+B5,2140,2140,0,2140,0,0,100.0,100.0,100.0

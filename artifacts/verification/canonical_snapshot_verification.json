@@ -1,0 +1,288 @@
+{
+  "generated_at_utc": "2026-12-29T07:57:06.290957+00:00",
+  "readonly_checks": {
+    "northwind": {
+      "dataset": "northwind",
+      "ro_user": "catalog_ro",
+      "mysql_version": "8.4.13",
+      "general_log": "OFF",
+      "grants": [
+        "GRANT USAGE ON *.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `northwind`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `sakila`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `tpch_sf001`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `tpch_sf01`.* TO `catalog_ro`@`127.0.0.1`"
+      ],
+      "readonly_enforced": true
+    },
+    "sakila": {
+      "dataset": "sakila",
+      "ro_user": "catalog_ro",
+      "mysql_version": "8.4.13",
+      "general_log": "OFF",
+      "grants": [
+        "GRANT USAGE ON *.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `northwind`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `sakila`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `tpch_sf001`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `tpch_sf01`.* TO `catalog_ro`@`127.0.0.1`"
+      ],
+      "readonly_enforced": true
+    },
+    "tpch_sf001": {
+      "dataset": "tpch_sf001",
+      "ro_user": "catalog_ro",
+      "mysql_version": "8.4.13",
+      "general_log": "OFF",
+      "grants": [
+        "GRANT USAGE ON *.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `northwind`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `sakila`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `tpch_sf001`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `tpch_sf01`.* TO `catalog_ro`@`127.0.0.1`"
+      ],
+      "readonly_enforced": true
+    },
+    "tpch_sf01": {
+      "dataset": "tpch_sf01",
+      "ro_user": "catalog_ro",
+      "mysql_version": "8.4.13",
+      "general_log": "OFF",
+      "grants": [
+        "GRANT USAGE ON *.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `northwind`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `sakila`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `tpch_sf001`.* TO `catalog_ro`@`127.0.0.1`",
+        "GRANT SELECT, SHOW VIEW ON `tpch_sf01`.* TO `catalog_ro`@`127.0.0.1`"
+      ],
+      "readonly_enforced": true
+    }
+  },
+  "snapshots": {
+    "northwind": {
+      "dataset": "northwind",
+      "expected_snapshot_sha256": "d96cde73d4a39099d92d274c6fcad09696f54054e9f82b2defdcbeec1b506800",
+      "expected_total_rows": 3308,
+      "observed_total_rows": 3308,
+      "table_multiset_hashes": {
+        "categories": {
+          "rows": 8,
+          "sha256_mod256": "437ae2b92d656e86517c94c607dcf27ae0c7b9b4e437477f3b814dea3c46828e"
+        },
+        "customercustomerdemo": {
+          "rows": 0,
+          "sha256_mod256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "customerdemographics": {
+          "rows": 0,
+          "sha256_mod256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "customers": {
+          "rows": 91,
+          "sha256_mod256": "3f7294186678652eddaa6f6de9f2da3f0eae2bb41f013c4f3fa7ab2626e39a51"
+        },
+        "employees": {
+          "rows": 9,
+          "sha256_mod256": "fb4f103255d80c5772e9a12c0298b78327bffea94f4404e09e9081eb37d28832"
+        },
+        "employeeterritories": {
+          "rows": 49,
+          "sha256_mod256": "50b4acae8ee095065d0b077ded32c1fd48e9712625f275667ec8c19b5a045b1f"
+        },
+        "order details": {
+          "rows": 2155,
+          "sha256_mod256": "9a82eff3b7052b010d38f01d851a69337f08ef5450a7e63ce549df97821a017d"
+        },
+        "orders": {
+          "rows": 830,
+          "sha256_mod256": "5a2a98f7540b7a1ec88497ca9b9396f6e5abf57cd7d9f62a2c7bfddd56cec01d"
+        },
+        "products": {
+          "rows": 77,
+          "sha256_mod256": "93c5a70cf5cff44561e7eae87f8194232ecef2c82c7b28d2bc5c003a5d7599e1"
+        },
+        "region": {
+          "rows": 4,
+          "sha256_mod256": "f35eb87eeba1834ea511ce2d71e74d09e344c193ab744557a15cebb5aebd1256"
+        },
+        "shippers": {
+          "rows": 3,
+          "sha256_mod256": "6aa6a474f4df808ca4ea87c19cc6104b1c1568925a86a5cf7c9a6267f9cd70fc"
+        },
+        "suppliers": {
+          "rows": 29,
+          "sha256_mod256": "691912e3656dda33b4370f718f2581203f8506168ccdc58d3700876de886bd0d"
+        },
+        "territories": {
+          "rows": 53,
+          "sha256_mod256": "c7b13c81554c7815a73331a995928f0ec0278331724673ed834812a77eb6fd7f"
+        }
+      },
+      "overall_multiset_sha256": "e634100314b2649cdc27b6b8b530480bf2a9e03fd27b27f13ee402793b279989",
+      "rows_match": true,
+      "matches_phase6_sha256": true
+    },
+    "sakila": {
+      "dataset": "sakila",
+      "expected_snapshot_sha256": "88d90efbbc80717be6499eaeb93c03850b9e8bf568ad27cb1bb266cb1e79694b",
+      "expected_total_rows": 47268,
+      "observed_total_rows": 47268,
+      "table_multiset_hashes": {
+        "actor": {
+          "rows": 200,
+          "sha256_mod256": "ea7945328cf2ab1f18af9a24903f9d90c89bf97e0fbb74b7c466cac218dd0630"
+        },
+        "address": {
+          "rows": 603,
+          "sha256_mod256": "b54d513ffa69e07fbc930abf4c0687f24301b45cbd026239412d080fd56c7d84"
+        },
+        "category": {
+          "rows": 16,
+          "sha256_mod256": "5ac3c0ffd40dc0080dce2b58ece7c0d05d4fe3e6825581b16bdf14f3f883faf3"
+        },
+        "city": {
+          "rows": 600,
+          "sha256_mod256": "998c59281676ce444a7596f23b17969f44cabc7c539b4dac5147b58346b4a7e7"
+        },
+        "country": {
+          "rows": 109,
+          "sha256_mod256": "60d720da1ec00e4d5ee02d7c844b95bb624c299e0f6f99d592afb6e487dbc18e"
+        },
+        "customer": {
+          "rows": 599,
+          "sha256_mod256": "ce5d4043785d792336512190582c295e28830c7fa0b8d25e6c604013d73d87c9"
+        },
+        "film": {
+          "rows": 1000,
+          "sha256_mod256": "e79561c049040cdbdb310be39d01efcbef00cb5c41a3e119e11f24cd0e8e893b"
+        },
+        "film_actor": {
+          "rows": 5462,
+          "sha256_mod256": "aeb01c184fbd3575d7bea3d280fc7276137238a3d73c1e2b0f4d6dbeecdd8392"
+        },
+        "film_category": {
+          "rows": 1000,
+          "sha256_mod256": "297964da28b92a02c14d1415fb565ca3aa37b20cf3afcef98a3d1ce6d7d520d5"
+        },
+        "film_text": {
+          "rows": 1000,
+          "sha256_mod256": "103fce90c33eac508b8a88d31f1e0fa107ed64c16eac6bfb5d640bc0d9e503e4"
+        },
+        "inventory": {
+          "rows": 4581,
+          "sha256_mod256": "06308628d0219c761a8184e976f3f5433733e34c50a4d26ce1b64dccc3ac9b8e"
+        },
+        "language": {
+          "rows": 6,
+          "sha256_mod256": "3f927f7364a65a442bf02f001804c31b0ec9a0ae37fcf33472af38a0b37aa49f"
+        },
+        "payment": {
+          "rows": 16044,
+          "sha256_mod256": "5711463c49661486ce8c02d7688b03acfe8e217e414457e79408e93a028eea8f"
+        },
+        "rental": {
+          "rows": 16044,
+          "sha256_mod256": "f10c88af08ac3d42b77f9eea68d147712214636aa0c265a84237a643c8cb3cb8"
+        },
+        "staff": {
+          "rows": 2,
+          "sha256_mod256": "eae02b413078cdf9a6b734ca663c6fb8b14035b2d58dffd2f291eecb58206036"
+        },
+        "store": {
+          "rows": 2,
+          "sha256_mod256": "5b59ac62a78128b69465913f8c9c8fda8a1dd2b5560b4c328cd0849c197edfb6"
+        }
+      },
+      "overall_multiset_sha256": "67646f26ec8bf934ca191e906c5e0da28f1db07564551bf343e0d8c7ede248cb",
+      "rows_match": true,
+      "matches_phase6_sha256": true
+    },
+    "tpch_sf001": {
+      "dataset": "tpch_sf001",
+      "expected_snapshot_sha256": "04365f8cc32a1c68c5e129622423cfe1860ba6c4f92f30ce6fe5649091f27c87",
+      "expected_total_rows": 86805,
+      "observed_total_rows": 86805,
+      "table_multiset_hashes": {
+        "customer": {
+          "rows": 1500,
+          "sha256_mod256": "73d1d2618641e3006dc571db82ab75638977632ae65f22555f73998651e8e961"
+        },
+        "lineitem": {
+          "rows": 60175,
+          "sha256_mod256": "da38879d5fd496098e096589c12b2fa21ea2160711520c43503af3d97633dfb8"
+        },
+        "nation": {
+          "rows": 25,
+          "sha256_mod256": "91718dd89c68d203751450121dff00702ec61ab067350dfcfd65076db48194a0"
+        },
+        "orders": {
+          "rows": 15000,
+          "sha256_mod256": "5d48054f60cbbae8b87048192703068e2319e9fee2627eaf26ed218a21eca70e"
+        },
+        "part": {
+          "rows": 2000,
+          "sha256_mod256": "4cc5930f666805b6c6a68f6ad6e9471498de0f0ef42287e318b16d1908417f82"
+        },
+        "partsupp": {
+          "rows": 8000,
+          "sha256_mod256": "393d0cdd3a691d4c46d2b2f9b59abf6691157e41e7b4dbb7b1e61ac6cb071987"
+        },
+        "region": {
+          "rows": 5,
+          "sha256_mod256": "7980452fcdf7252a5eca3d9a06ddbf9ea8d1b452740acea588a024b1e3c60d73"
+        },
+        "supplier": {
+          "rows": 100,
+          "sha256_mod256": "f2895ffc4c86164740e10af957af25807e6cca0525186c5fc5408f4a66b3eb99"
+        }
+      },
+      "overall_multiset_sha256": "2ed0323f9e99646ad677fa8873e9979e4b2b8989b64359e4ec78f233bc4d96dc",
+      "rows_match": true,
+      "matches_phase6_sha256": true
+    },
+    "tpch_sf01": {
+      "dataset": "tpch_sf01",
+      "expected_snapshot_sha256": "cb9f612e6a16c526b86dbdc76a5afada6bdbf41b3d60e5ab4da5a2cc3863a891",
+      "expected_total_rows": 866602,
+      "observed_total_rows": 866602,
+      "table_multiset_hashes": {
+        "customer": {
+          "rows": 15000,
+          "sha256_mod256": "097a819906849b03c0316d08dbe52337655fa329408c067686a3a52df3ad3bdd"
+        },
+        "lineitem": {
+          "rows": 600572,
+          "sha256_mod256": "6ec8265facbe9b0db7f4e9c24d98365d5c55550d281302302bad74fb33d4f8d4"
+        },
+        "nation": {
+          "rows": 25,
+          "sha256_mod256": "91718dd89c68d203751450121dff00702ec61ab067350dfcfd65076db48194a0"
+        },
+        "orders": {
+          "rows": 150000,
+          "sha256_mod256": "6309f898f3ea5c8f8c53c70bcc176beb0184e468efd12b7d7fd026d511000da0"
+        },
+        "part": {
+          "rows": 20000,
+          "sha256_mod256": "7a82662196ae60f7ab39350db026cd681e92d3d90fe04027ac6be1203cafd076"
+        },
+        "partsupp": {
+          "rows": 80000,
+          "sha256_mod256": "bfee42538b913ee8e569768715e99f446019543c648eaec17655437b83084a61"
+        },
+        "region": {
+          "rows": 5,
+          "sha256_mod256": "7980452fcdf7252a5eca3d9a06ddbf9ea8d1b452740acea588a024b1e3c60d73"
+        },
+        "supplier": {
+          "rows": 1000,
+          "sha256_mod256": "52666f49fe93ff2ed7ee9e84ed40bd631f8a9b84729535763cc217855260ac61"
+        }
+      },
+      "overall_multiset_sha256": "73158b59326128de40e9f59ccdc2af9e39086f3c1ab4352617a9a93ee2e2ab9c",
+      "rows_match": true,
+      "matches_phase6_sha256": true
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,115 @@
+# Controlled Comparative Benchmarking Protocol (Phase 8)
+# Project: Workload-Driven Embed/Reference Schema Design
+# Frozen before collecting any Phase 8 latency, storage, or migration measurements.
+# NEVER tune schemas, indexes, or weights using held-out evaluation timings.
+
+version: "1.0.0"
+phase: "phase8_controlled_benchmarking"
+objective_version_expected: "2.0.0-template-accounting"
+bson_hard_limit_bytes: 16777216
+
+seeds:
+  trial_schedule_seed: 20260801
+  bootstrap_seed: 20260802
+  ablation_a_seed: 20260803
+
+primary_experiment:
+  name: "heldout_read_heavy_comparison"
+  datasets: ["northwind", "sakila", "tpch_sf001", "tpch_sf01"]
+  strategies: ["B1", "B2", "B4", "B5_read_heavy_fitting"]
+  workload_suffix: "read_heavy_heldout"
+  measured_repetitions: 10
+  warmup_passes: 2
+  execution_mode: "single_client_sequential"
+  complete_cursor_consumption: true
+  cache_policy: "controlled_warm_cache"
+  design: "randomized_complete_blocks"
+  independent_unit: "paired_workload_trial_block"
+
+secondary_experiment:
+  name: "fitting_workload_mix_comparison"
+  datasets: ["northwind", "sakila", "tpch_sf001", "tpch_sf01"]
+  workloads: ["read_heavy_fitting", "balanced_fitting", "write_heavy_fitting", "analytical_fitting"]
+  measured_repetitions: 5
+  warmup_passes: 2
+  execution_mode: "single_client_sequential"
+  cache_policy: "controlled_warm_cache"
+  design: "randomized_complete_blocks"
+  role: "secondary_exploratory"
+
+mysql_reference:
+  enabled: true
+  label: "MYSQL_RELATIONAL_REFERENCE"
+  primary_repetitions: 10
+  secondary_repetitions: 5
+  warmup_passes: 2
+  general_log: "OFF"
+  isolation_note: "Runs strictly against *_exp scratch copies with MongoDB stopped; separate from B1-B5."
+
+migration_experiment:
+  mode: "STAGED_BSON_SPOOL_SEQUENTIAL"
+  fresh_repetitions_per_primary_target: 3
+  include_validator_and_index_provisioning: true
+  include_destination_integrity_verification: true
+  scratch_db_prefix: "smig_bench_mig_"
+  spool_root: "runtime/tmp/bench_mig_spool"
+  preserve_canonical_20_targets: true
+
+cache_policy:
+  primary_mode: "controlled_warm_cache"
+  cold_cache_claimed: false
+  rationale: "Windows process restarts do not guarantee clearing the OS file cache; warm-cache priming is deterministic and defensible."
+  pure_read_warmup: "two_untimed_full_passes_on_restored_snapshot"
+  mixed_workload_warmup: "untimed_scratch_codepath_warm_plus_restored_snapshot_plus_two_readonly_primer_passes"
+
+statistics:
+  alpha: 0.05
+  bootstrap_ci_level: 0.95
+  bootstrap_resamples: 10000
+  percentile_method: "linear"
+  paired_test: "wilcoxon_signed_rank_two_sided"
+  multiple_comparison_correction: "holm_bonferroni_within_family"
+  primary_effect_size: "paired_rank_biserial_correlation"
+  independent_effect_size: "cliffs_delta"
+  min_sample_for_stable_p99: 100
+  comparison_families:
+    primary_heldout_overall_per_dataset: "all distinct (B5 vs baseline) pairs per dataset"
+    primary_heldout_pooled_note: "Datasets analyzed separately; no pooling across heterogeneous schemas without explicit label."
+    secondary_fitting_exploratory: "Holm-adjusted within each (dataset, workload) exploratory family."
+
+ablation_a:
+  enabled: true
+  datasets: ["sakila", "tpch_sf001"]
+  fitting_workload: "read_heavy_fitting"
+  heldout_workload: "read_heavy_heldout"
+  frequency_replacement: "uniform_1_per_template"
+  measured_repetitions: 5
+  warmup_passes: 2
+
+ablation_b:
+  enabled: true
+  variants:
+    full: {lambda_read: 0.25, lambda_write: 0.25, lambda_duplication: 0.25, lambda_storage: 0.25}
+    no_read: {lambda_read: 0.0, lambda_write: 0.3333333333, lambda_duplication: 0.3333333333, lambda_storage: 0.3333333333}
+    no_write: {lambda_read: 0.3333333333, lambda_write: 0.0, lambda_duplication: 0.3333333333, lambda_storage: 0.3333333333}
+    no_duplication: {lambda_read: 0.3333333333, lambda_write: 0.3333333333, lambda_duplication: 0.0, lambda_storage: 0.3333333333}
+    no_storage: {lambda_read: 0.3333333333, lambda_write: 0.3333333333, lambda_duplication: 0.3333333333, lambda_storage: 0.0}
+    read_only: {lambda_read: 1.0, lambda_write: 0.0, lambda_duplication: 0.0, lambda_storage: 0.0}
+
+sensitivity:
+  calibration_perturbations: [-0.20, 0.0, 0.20]
+  growth_factors: [1.5, 2.0, 3.0]
+  bson_safety_margins_bytes: [12582912, 14680064, 16777216]
+
+resource_guardrails:
+  min_free_disk_gb: 10.0
+  min_free_ram_gb: 1.0
+  keep_spark_stopped: true
+  allow_concurrent_mysql_mongo: false
+  scratch_mongo_prefix: "smig_bench_"
+  scratch_mysql_prefix: "exp_p8_"
+  checkpoint_dir: "runtime/tmp/benchmark_checkpoints"
+  raw_cache_dir: "runtime/tmp/benchmark_cache"
+
+artifacts_dir: "artifacts/benchmark"
+plots_dir: "artifacts/benchmark/plots"
