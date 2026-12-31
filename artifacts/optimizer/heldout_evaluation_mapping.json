@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-12-29T04:42:16.002065+00:00",
+  "status": "PREDECLARED_BEFORE_PHASE7",
+  "objective_implementation_version": "2.0.0-template-accounting",
+  "anti_leakage_note": "Held-out workloads were never accessed during Phase 4 calibration/preferences or Phase 5 v2_template optimization. Each dataset's held-out evaluation workload maps deterministically to that dataset's final selected read_heavy deployment plan.",
+  "mappings": [
+    {
+      "dataset": "northwind",
+      "heldout_workload_tag": "read_heavy_heldout",
+      "selected_deployment_plan": "northwind/B5_read_heavy_fitting",
+      "nominal_plan": "northwind/B5_read_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/northwind/B5_read_heavy_fitting.json",
+      "physical_fingerprint": "c244cfcfc13b72964305e12064e8fd4dcabeca5447529313189d1f150dbadcc1",
+      "plan_sha256": "78f873a3c313205c86ede312b6f06b29a6e09e608027790e271653fd345373c2"
+    },
+    {
+      "dataset": "sakila",
+      "heldout_workload_tag": "read_heavy_heldout",
+      "selected_deployment_plan": "sakila/B5_read_heavy_fitting",
+      "nominal_plan": "sakila/B5_read_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/sakila/B5_read_heavy_fitting.json",
+      "physical_fingerprint": "5ad9834038a41db993c967a50d507e1002bb27042febd6231e19e3aa703cde54",
+      "plan_sha256": "bd506792b93b2aa70d5c06d28226a28d051628f7d5deba7a3f58bb47a07648f4"
+    },
+    {
+      "dataset": "tpch_sf001",
+      "heldout_workload_tag": "read_heavy_heldout",
+      "selected_deployment_plan": "tpch_sf001/B5_read_heavy_fitting",
+      "nominal_plan": "tpch_sf001/B5_read_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/tpch_sf001/B5_read_heavy_fitting.json",
+      "physical_fingerprint": "ffaf1001f231be4073a59d44c904be3cf5f747992ae9c4df4fe136dafd74a3c8",
+      "plan_sha256": "1cbddbb91d24fbdb08a7d761d4e468951cea30a0575f487d27d9526527133e4b"
+    },
+    {
+      "dataset": "tpch_sf01",
+      "heldout_workload_tag": "read_heavy_heldout",
+      "selected_deployment_plan": "tpch_sf01/B5_read_heavy_fitting",
+      "nominal_plan": "tpch_sf01/B5_read_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/tpch_sf01/B5_read_heavy_fitting.json",
+      "physical_fingerprint": "f9c8c08040cc5dd2ae773c2ee60a98af8310f8892f27d967e7bd0fe5fd00b8e1",
+      "plan_sha256": "4921a1fe03c97ce3f549edce22355150ba7a1b904ea341593dc0ee8fa23b5a17"
+    }
+  ]
+}

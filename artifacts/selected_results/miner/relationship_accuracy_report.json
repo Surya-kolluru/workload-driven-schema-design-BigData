@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-12-28T18:57:21.398426+00:00",
+  "status": "PASS",
+  "denominator_definition": "Each unit is a (operation, relationship_id, role_or_read, fk_column_modified) tuple across all 12,760 executed operations.",
+  "total_operations_evaluated": 12760,
+  "exact_operation_matches": 12760,
+  "exact_operation_accuracy": 1.0,
+  "confusion_matrix": {
+    "true_positives": 26143,
+    "false_positives": 0,
+    "false_negatives": 0
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "per_relationship_frequency_errors": []
+}

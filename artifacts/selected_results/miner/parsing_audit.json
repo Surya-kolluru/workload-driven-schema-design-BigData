@@ -1,0 +1,529 @@
+{
+  "generated_at_utc": "2026-12-28T18:56:33.004373+00:00",
+  "status": "PASS",
+  "total_runs": 20,
+  "runs": [
+    {
+      "run_id": "sakila_read_heavy_fitting",
+      "dataset": "sakila",
+      "workload_tag": "read_heavy_fitting",
+      "status": "PASS",
+      "total_raw_events": 1004,
+      "category_counts": {
+        "workload": 1000,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 1000,
+      "spark_parsed_count": 1000,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "sakila_balanced_fitting",
+      "dataset": "sakila",
+      "workload_tag": "balanced_fitting",
+      "status": "PASS",
+      "total_raw_events": 1004,
+      "category_counts": {
+        "workload": 1000,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 1000,
+      "spark_parsed_count": 1000,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "sakila_write_heavy_fitting",
+      "dataset": "sakila",
+      "workload_tag": "write_heavy_fitting",
+      "status": "PASS",
+      "total_raw_events": 1004,
+      "category_counts": {
+        "workload": 1000,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 1000,
+      "spark_parsed_count": 1000,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "sakila_analytical_fitting",
+      "dataset": "sakila",
+      "workload_tag": "analytical_fitting",
+      "status": "PASS",
+      "total_raw_events": 304,
+      "category_counts": {
+        "workload": 300,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 300,
+      "spark_parsed_count": 300,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "sakila_read_heavy_heldout",
+      "dataset": "sakila",
+      "workload_tag": "read_heavy_heldout",
+      "status": "PASS",
+      "total_raw_events": 304,
+      "category_counts": {
+        "workload": 300,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 300,
+      "spark_parsed_count": 300,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "northwind_read_heavy_fitting",
+      "dataset": "northwind",
+      "workload_tag": "read_heavy_fitting",
+      "status": "PASS",
+      "total_raw_events": 1004,
+      "category_counts": {
+        "workload": 1000,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 1000,
+      "spark_parsed_count": 1000,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "northwind_balanced_fitting",
+      "dataset": "northwind",
+      "workload_tag": "balanced_fitting",
+      "status": "PASS",
+      "total_raw_events": 1004,
+      "category_counts": {
+        "workload": 1000,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 1000,
+      "spark_parsed_count": 1000,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "northwind_write_heavy_fitting",
+      "dataset": "northwind",
+      "workload_tag": "write_heavy_fitting",
+      "status": "PASS",
+      "total_raw_events": 1004,
+      "category_counts": {
+        "workload": 1000,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 1000,
+      "spark_parsed_count": 1000,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "northwind_analytical_fitting",
+      "dataset": "northwind",
+      "workload_tag": "analytical_fitting",
+      "status": "PASS",
+      "total_raw_events": 304,
+      "category_counts": {
+        "workload": 300,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 300,
+      "spark_parsed_count": 300,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "northwind_read_heavy_heldout",
+      "dataset": "northwind",
+      "workload_tag": "read_heavy_heldout",
+      "status": "PASS",
+      "total_raw_events": 304,
+      "category_counts": {
+        "workload": 300,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 300,
+      "spark_parsed_count": 300,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "tpch_sf001_read_heavy_fitting",
+      "dataset": "tpch_sf001",
+      "workload_tag": "read_heavy_fitting",
+      "status": "PASS",
+      "total_raw_events": 1004,
+      "category_counts": {
+        "workload": 1000,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 1000,
+      "spark_parsed_count": 1000,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "tpch_sf001_balanced_fitting",
+      "dataset": "tpch_sf001",
+      "workload_tag": "balanced_fitting",
+      "status": "PASS",
+      "total_raw_events": 1004,
+      "category_counts": {
+        "workload": 1000,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 1000,
+      "spark_parsed_count": 1000,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "tpch_sf001_write_heavy_fitting",
+      "dataset": "tpch_sf001",
+      "workload_tag": "write_heavy_fitting",
+      "status": "PASS",
+      "total_raw_events": 1004,
+      "category_counts": {
+        "workload": 1000,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 1000,
+      "spark_parsed_count": 1000,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "tpch_sf001_analytical_fitting",
+      "dataset": "tpch_sf001",
+      "workload_tag": "analytical_fitting",
+      "status": "PASS",
+      "total_raw_events": 204,
+      "category_counts": {
+        "workload": 200,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 200,
+      "spark_parsed_count": 200,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "tpch_sf001_read_heavy_heldout",
+      "dataset": "tpch_sf001",
+      "workload_tag": "read_heavy_heldout",
+      "status": "PASS",
+      "total_raw_events": 304,
+      "category_counts": {
+        "workload": 300,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 300,
+      "spark_parsed_count": 300,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "tpch_sf01_read_heavy_fitting",
+      "dataset": "tpch_sf01",
+      "workload_tag": "read_heavy_fitting",
+      "status": "PASS",
+      "total_raw_events": 604,
+      "category_counts": {
+        "workload": 600,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 600,
+      "spark_parsed_count": 600,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "tpch_sf01_balanced_fitting",
+      "dataset": "tpch_sf01",
+      "workload_tag": "balanced_fitting",
+      "status": "PASS",
+      "total_raw_events": 604,
+      "category_counts": {
+        "workload": 600,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 600,
+      "spark_parsed_count": 600,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "tpch_sf01_write_heavy_fitting",
+      "dataset": "tpch_sf01",
+      "workload_tag": "write_heavy_fitting",
+      "status": "PASS",
+      "total_raw_events": 604,
+      "category_counts": {
+        "workload": 600,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 600,
+      "spark_parsed_count": 600,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "tpch_sf01_analytical_fitting",
+      "dataset": "tpch_sf01",
+      "workload_tag": "analytical_fitting",
+      "status": "PASS",
+      "total_raw_events": 84,
+      "category_counts": {
+        "workload": 80,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 80,
+      "spark_parsed_count": 80,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    },
+    {
+      "run_id": "tpch_sf01_read_heavy_heldout",
+      "dataset": "tpch_sf01",
+      "workload_tag": "read_heavy_heldout",
+      "status": "PASS",
+      "total_raw_events": 184,
+      "category_counts": {
+        "workload": 180,
+        "transaction_control": 0,
+        "admin": 2,
+        "connection": 2,
+        "ignored": 0,
+        "unclassified": 0
+      },
+      "spark_input_workload_count": 180,
+      "spark_parsed_count": 180,
+      "spark_dead_letter_count": 0,
+      "dead_letter_rate": 0.0,
+      "dead_letter_fail_threshold": 0.02,
+      "checks": {
+        "total_raw_sum_exact": true,
+        "spark_input_equals_workload": true,
+        "workload_equals_parsed_plus_dead_letter": true,
+        "dead_letter_within_threshold": true
+      }
+    }
+  ],
+  "total_dead_letters": 0,
+  "total_unresolved_joins": 0
+}

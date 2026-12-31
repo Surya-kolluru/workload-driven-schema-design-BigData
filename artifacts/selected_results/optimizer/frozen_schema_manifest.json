@@ -1,0 +1,769 @@
+{
+  "generated_at_utc": "2026-12-29T04:42:15.999993+00:00",
+  "objective_implementation_version": "2.0.0-template-accounting",
+  "frozen_count": 16,
+  "all_exact_verified": true,
+  "status": "FROZEN_VERIFIED",
+  "plans": [
+    {
+      "dataset": "northwind",
+      "fitting_workload": "analytical_fitting",
+      "nominal_plan": "northwind/B5_analytical_fitting",
+      "selected_deployment_plan": "northwind/B5_analytical_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/northwind/B5_analytical_fitting.json",
+      "plan_sha256": "eefef48a94334b833997955b7677cb441e4c023866a81f416fd7166d1601176f",
+      "snapshot_fingerprint": "d96cde73d4a39099d92d274c6fcad09696f54054e9f82b2defdcbeec1b506800",
+      "physical_fingerprint": "0185e09dc4fd394935575df467c28eb661dd8cc500be90d619fb891e372d24da",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_northwind_analytical_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "DIRECT_FULL_EXACT_SCAN_V2",
+        "actual_root_docs": 3308,
+        "total_bson_bytes": 1327352,
+        "max_doc_bytes": 22544,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 22544,
+        "primary_2x_max_upper_bytes": 22544,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.025005,
+        "uncertainty_envelope": [
+          0.303414,
+          0.454252
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.025005 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "tpch_sf001",
+      "fitting_workload": "balanced_fitting",
+      "nominal_plan": "tpch_sf001/B5_balanced_fitting",
+      "selected_deployment_plan": "tpch_sf001/B5_balanced_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/tpch_sf001/B5_balanced_fitting.json",
+      "plan_sha256": "16d5d22a4f671ef0a43a5103b20adbb5c03de4be6cc5177336b1d036c3e531be",
+      "snapshot_fingerprint": "04365f8cc32a1c68c5e129622423cfe1860ba6c4f92f30ce6fe5649091f27c87",
+      "physical_fingerprint": "1e5f0efa95d13682f6727c1f1aaada9c355693014fffcb1968b551a518ed1ee2",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_tpch_sf001_balanced_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "REUSED_VERIFIED_V1_SCAN(tpch_sf001/B5_analytical_fitting)",
+        "actual_root_docs": 86805,
+        "total_bson_bytes": 47567128,
+        "max_doc_bytes": 24341,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 24341,
+        "primary_2x_max_upper_bytes": 57031,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.051751,
+        "uncertainty_envelope": [
+          0.239024,
+          0.511016
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.051751 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "tpch_sf001",
+      "fitting_workload": "write_heavy_fitting",
+      "nominal_plan": "tpch_sf001/B5_write_heavy_fitting",
+      "selected_deployment_plan": "tpch_sf001/B5_write_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/tpch_sf001/B5_write_heavy_fitting.json",
+      "plan_sha256": "0903d5ca25f220a96987df328b3f161baa8f60aa66e8e380bf7352e5a7ae4840",
+      "snapshot_fingerprint": "04365f8cc32a1c68c5e129622423cfe1860ba6c4f92f30ce6fe5649091f27c87",
+      "physical_fingerprint": "1e5f0efa95d13682f6727c1f1aaada9c355693014fffcb1968b551a518ed1ee2",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_tpch_sf001_write_heavy_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "REUSED_VERIFIED_V1_SCAN(tpch_sf001/B5_analytical_fitting)",
+        "actual_root_docs": 86805,
+        "total_bson_bytes": 47567128,
+        "max_doc_bytes": 24341,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 24341,
+        "primary_2x_max_upper_bytes": 57031,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.055961,
+        "uncertainty_envelope": [
+          0.235446,
+          0.508268
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.055961 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "tpch_sf001",
+      "fitting_workload": "analytical_fitting",
+      "nominal_plan": "tpch_sf001/B5_analytical_fitting",
+      "selected_deployment_plan": "tpch_sf001/B5_analytical_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/tpch_sf001/B5_analytical_fitting.json",
+      "plan_sha256": "9f4622c5b8e66abde574c5bc4036f82fbe3faebd65c417b652fbefcda3a0a649",
+      "snapshot_fingerprint": "04365f8cc32a1c68c5e129622423cfe1860ba6c4f92f30ce6fe5649091f27c87",
+      "physical_fingerprint": "30b0d61565e18771bb090bed3d3a23a054cc988e461603f859d8fdf87cea782a",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_tpch_sf001_analytical_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "DIRECT_FULL_EXACT_SCAN_V2",
+        "actual_root_docs": 86805,
+        "total_bson_bytes": 52285755,
+        "max_doc_bytes": 24341,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 24341,
+        "primary_2x_max_upper_bytes": 57031,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.070801,
+        "uncertainty_envelope": [
+          0.241167,
+          0.337565
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.070801 >= 0.005 under predeclared policy; ov_b4=False)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "northwind",
+      "fitting_workload": "balanced_fitting",
+      "nominal_plan": "northwind/B5_balanced_fitting",
+      "selected_deployment_plan": "northwind/B5_balanced_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/northwind/B5_balanced_fitting.json",
+      "plan_sha256": "e7100b270a3a7df4a982320a91aa37ca889cc42a21afe6196e72550b87cb73af",
+      "snapshot_fingerprint": "d96cde73d4a39099d92d274c6fcad09696f54054e9f82b2defdcbeec1b506800",
+      "physical_fingerprint": "33176d6a8ed9b836ea464e759ad4b2d82085d5088b647040a6b7c3d88a6faf50",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_northwind_balanced_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "REUSED_VERIFIED_V1_SCAN(northwind/B5_balanced_fitting)",
+        "actual_root_docs": 3308,
+        "total_bson_bytes": 1293486,
+        "max_doc_bytes": 22544,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 22544,
+        "primary_2x_max_upper_bytes": 22544,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.00603,
+        "uncertainty_envelope": [
+          0.315645,
+          0.616217
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.006030 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "northwind",
+      "fitting_workload": "write_heavy_fitting",
+      "nominal_plan": "northwind/B5_write_heavy_fitting",
+      "selected_deployment_plan": "northwind/B5_write_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/northwind/B5_write_heavy_fitting.json",
+      "plan_sha256": "3fac6142f21751b8334890a01e667afee30b907eed434974e2c2483864b841ec",
+      "snapshot_fingerprint": "d96cde73d4a39099d92d274c6fcad09696f54054e9f82b2defdcbeec1b506800",
+      "physical_fingerprint": "33176d6a8ed9b836ea464e759ad4b2d82085d5088b647040a6b7c3d88a6faf50",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_northwind_write_heavy_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "REUSED_VERIFIED_V1_SCAN(northwind/B5_balanced_fitting)",
+        "actual_root_docs": 3308,
+        "total_bson_bytes": 1293486,
+        "max_doc_bytes": 22544,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 22544,
+        "primary_2x_max_upper_bytes": 22544,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.010046,
+        "uncertainty_envelope": [
+          0.313037,
+          0.610227
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.010046 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "sakila",
+      "fitting_workload": "analytical_fitting",
+      "nominal_plan": "sakila/B5_analytical_fitting",
+      "selected_deployment_plan": "sakila/B5_analytical_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/sakila/B5_analytical_fitting.json",
+      "plan_sha256": "2ffb0175d5f609b3c0f54fc820c61a454ca375f08f1d07f9915eb9ece27016a5",
+      "snapshot_fingerprint": "88d90efbbc80717be6499eaeb93c03850b9e8bf568ad27cb1bb266cb1e79694b",
+      "physical_fingerprint": "5872859301c7265d8bada3ec4bed1ea8d32a11de1788965b6efe370563f39b57",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_sakila_analytical_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "REUSED_VERIFIED_V1_SCAN(sakila/B5_analytical_fitting)",
+        "actual_root_docs": 47268,
+        "total_bson_bytes": 15816233,
+        "max_doc_bytes": 1428984,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 1428984,
+        "primary_2x_max_upper_bytes": 3255296,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.152366,
+        "uncertainty_envelope": [
+          0.191831,
+          0.225041
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.152366 >= 0.005 under predeclared policy; ov_b4=False)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": [
+        "VIEWS_DEFERRED:7 (MongoDB createView / aggregation pipelines in Phase 6)"
+      ]
+    },
+    {
+      "dataset": "sakila",
+      "fitting_workload": "read_heavy_fitting",
+      "nominal_plan": "sakila/B5_read_heavy_fitting",
+      "selected_deployment_plan": "sakila/B5_read_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/sakila/B5_read_heavy_fitting.json",
+      "plan_sha256": "bd506792b93b2aa70d5c06d28226a28d051628f7d5deba7a3f58bb47a07648f4",
+      "snapshot_fingerprint": "88d90efbbc80717be6499eaeb93c03850b9e8bf568ad27cb1bb266cb1e79694b",
+      "physical_fingerprint": "5ad9834038a41db993c967a50d507e1002bb27042febd6231e19e3aa703cde54",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_sakila_read_heavy_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "DIRECT_FULL_EXACT_SCAN_V2",
+        "actual_root_docs": 47268,
+        "total_bson_bytes": 16444685,
+        "max_doc_bytes": 1428984,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 1428984,
+        "primary_2x_max_upper_bytes": 3255296,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.02512,
+        "uncertainty_envelope": [
+          0.263081,
+          0.483961
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.025120 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": [
+        "VIEWS_DEFERRED:7 (MongoDB createView / aggregation pipelines in Phase 6)"
+      ]
+    },
+    {
+      "dataset": "sakila",
+      "fitting_workload": "write_heavy_fitting",
+      "nominal_plan": "sakila/B5_write_heavy_fitting",
+      "selected_deployment_plan": "sakila/B5_write_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/sakila/B5_write_heavy_fitting.json",
+      "plan_sha256": "444db00cccfa314d7b56a63ea688a47de8fa822ee08c2c08838363eb96629a95",
+      "snapshot_fingerprint": "88d90efbbc80717be6499eaeb93c03850b9e8bf568ad27cb1bb266cb1e79694b",
+      "physical_fingerprint": "5ad9834038a41db993c967a50d507e1002bb27042febd6231e19e3aa703cde54",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_sakila_write_heavy_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "REUSED_VERIFIED_V2_SCAN(sakila/B5_read_heavy_fitting)",
+        "actual_root_docs": 47268,
+        "total_bson_bytes": 16444685,
+        "max_doc_bytes": 1428984,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 1428984,
+        "primary_2x_max_upper_bytes": 3255296,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.028141,
+        "uncertainty_envelope": [
+          0.259415,
+          0.480903
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.028141 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": [
+        "VIEWS_DEFERRED:7 (MongoDB createView / aggregation pipelines in Phase 6)"
+      ]
+    },
+    {
+      "dataset": "sakila",
+      "fitting_workload": "balanced_fitting",
+      "nominal_plan": "sakila/B5_balanced_fitting",
+      "selected_deployment_plan": "sakila/B5_balanced_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/sakila/B5_balanced_fitting.json",
+      "plan_sha256": "96a5d18d005eb4ad41be356c677b9f811ed07917069460a7577c45528a48b2fa",
+      "snapshot_fingerprint": "88d90efbbc80717be6499eaeb93c03850b9e8bf568ad27cb1bb266cb1e79694b",
+      "physical_fingerprint": "630a7a64039e81820417160d1465763e7b25acf86dee2f74e0abdaddfe73fe18",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_sakila_balanced_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "DIRECT_FULL_EXACT_SCAN_V2",
+        "actual_root_docs": 47268,
+        "total_bson_bytes": 13627139,
+        "max_doc_bytes": 257943,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 257943,
+        "primary_2x_max_upper_bytes": 747875,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.014272,
+        "uncertainty_envelope": [
+          0.268433,
+          0.498943
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.014272 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": [
+        "VIEWS_DEFERRED:7 (MongoDB createView / aggregation pipelines in Phase 6)"
+      ]
+    },
+    {
+      "dataset": "northwind",
+      "fitting_workload": "read_heavy_fitting",
+      "nominal_plan": "northwind/B5_read_heavy_fitting",
+      "selected_deployment_plan": "northwind/B5_read_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/northwind/B5_read_heavy_fitting.json",
+      "plan_sha256": "78f873a3c313205c86ede312b6f06b29a6e09e608027790e271653fd345373c2",
+      "snapshot_fingerprint": "d96cde73d4a39099d92d274c6fcad09696f54054e9f82b2defdcbeec1b506800",
+      "physical_fingerprint": "c244cfcfc13b72964305e12064e8fd4dcabeca5447529313189d1f150dbadcc1",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_northwind_read_heavy_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "DIRECT_FULL_EXACT_SCAN_V2",
+        "actual_root_docs": 3308,
+        "total_bson_bytes": 1313585,
+        "max_doc_bytes": 22544,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 22544,
+        "primary_2x_max_upper_bytes": 22544,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.006992,
+        "uncertainty_envelope": [
+          0.309828,
+          0.608208
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.006992 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "tpch_sf01",
+      "fitting_workload": "analytical_fitting",
+      "nominal_plan": "tpch_sf01/B5_analytical_fitting",
+      "selected_deployment_plan": "tpch_sf01/B5_analytical_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/tpch_sf01/B5_analytical_fitting.json",
+      "plan_sha256": "d3a5f73b7df5c244af795e09ad4852dc68357405341086a50d6e986e46acd8e1",
+      "snapshot_fingerprint": "cb9f612e6a16c526b86dbdc76a5afada6bdbf41b3d60e5ab4da5a2cc3863a891",
+      "physical_fingerprint": "f9c8c08040cc5dd2ae773c2ee60a98af8310f8892f27d967e7bd0fe5fd00b8e1",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_tpch_sf01_analytical_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "DIRECT_FULL_EXACT_SCAN_V2",
+        "actual_root_docs": 866602,
+        "total_bson_bytes": 474766799,
+        "max_doc_bytes": 214976,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 214976,
+        "primary_2x_max_upper_bytes": 496396,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.096013,
+        "uncertainty_envelope": [
+          0.211703,
+          0.316619
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.096013 >= 0.005 under predeclared policy; ov_b4=False)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "tpch_sf01",
+      "fitting_workload": "balanced_fitting",
+      "nominal_plan": "tpch_sf01/B5_balanced_fitting",
+      "selected_deployment_plan": "tpch_sf01/B5_balanced_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/tpch_sf01/B5_balanced_fitting.json",
+      "plan_sha256": "eff09c5c7604fd6461d8a8c15cc6276c1e91496749a94ed8c84c4ec12e548a50",
+      "snapshot_fingerprint": "cb9f612e6a16c526b86dbdc76a5afada6bdbf41b3d60e5ab4da5a2cc3863a891",
+      "physical_fingerprint": "f9c8c08040cc5dd2ae773c2ee60a98af8310f8892f27d967e7bd0fe5fd00b8e1",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_tpch_sf01_balanced_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "REUSED_VERIFIED_V2_SCAN(tpch_sf01/B5_analytical_fitting)",
+        "actual_root_docs": 866602,
+        "total_bson_bytes": 474766799,
+        "max_doc_bytes": 214976,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 214976,
+        "primary_2x_max_upper_bytes": 496396,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.092532,
+        "uncertainty_envelope": [
+          0.213264,
+          0.45625
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.092532 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "tpch_sf01",
+      "fitting_workload": "read_heavy_fitting",
+      "nominal_plan": "tpch_sf01/B5_read_heavy_fitting",
+      "selected_deployment_plan": "tpch_sf01/B5_read_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/tpch_sf01/B5_read_heavy_fitting.json",
+      "plan_sha256": "4921a1fe03c97ce3f549edce22355150ba7a1b904ea341593dc0ee8fa23b5a17",
+      "snapshot_fingerprint": "cb9f612e6a16c526b86dbdc76a5afada6bdbf41b3d60e5ab4da5a2cc3863a891",
+      "physical_fingerprint": "f9c8c08040cc5dd2ae773c2ee60a98af8310f8892f27d967e7bd0fe5fd00b8e1",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_tpch_sf01_read_heavy_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "REUSED_VERIFIED_V2_SCAN(tpch_sf01/B5_analytical_fitting)",
+        "actual_root_docs": 866602,
+        "total_bson_bytes": 474766799,
+        "max_doc_bytes": 214976,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 214976,
+        "primary_2x_max_upper_bytes": 496396,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.059848,
+        "uncertainty_envelope": [
+          0.2379,
+          0.49803
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.059848 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "tpch_sf01",
+      "fitting_workload": "write_heavy_fitting",
+      "nominal_plan": "tpch_sf01/B5_write_heavy_fitting",
+      "selected_deployment_plan": "tpch_sf01/B5_write_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/tpch_sf01/B5_write_heavy_fitting.json",
+      "plan_sha256": "6cd04ca36ed679193458c92be97c603dbc21ed1b43613caa068d0f3b7b632ad8",
+      "snapshot_fingerprint": "cb9f612e6a16c526b86dbdc76a5afada6bdbf41b3d60e5ab4da5a2cc3863a891",
+      "physical_fingerprint": "f9c8c08040cc5dd2ae773c2ee60a98af8310f8892f27d967e7bd0fe5fd00b8e1",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_tpch_sf01_write_heavy_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "REUSED_VERIFIED_V2_SCAN(tpch_sf01/B5_analytical_fitting)",
+        "actual_root_docs": 866602,
+        "total_bson_bytes": 474766799,
+        "max_doc_bytes": 214976,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 214976,
+        "primary_2x_max_upper_bytes": 496396,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.100383,
+        "uncertainty_envelope": [
+          0.206776,
+          0.44704
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.100383 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    },
+    {
+      "dataset": "tpch_sf001",
+      "fitting_workload": "read_heavy_fitting",
+      "nominal_plan": "tpch_sf001/B5_read_heavy_fitting",
+      "selected_deployment_plan": "tpch_sf001/B5_read_heavy_fitting",
+      "plan_file": "artifacts/optimizer/schema_plans/tpch_sf001/B5_read_heavy_fitting.json",
+      "plan_sha256": "1cbddbb91d24fbdb08a7d761d4e468951cea30a0575f487d27d9526527133e4b",
+      "snapshot_fingerprint": "04365f8cc32a1c68c5e129622423cfe1860ba6c4f92f30ce6fe5649091f27c87",
+      "physical_fingerprint": "ffaf1001f231be4073a59d44c904be3cf5f747992ae9c4df4fe136dafd74a3c8",
+      "objective_implementation_version": "2.0.0-template-accounting",
+      "normalization_context": "schema_global_fitting_tpch_sf001_read_heavy_fitting_v2_template",
+      "objective_config_sha256": "470912c3001b445da37c64132f47079967b7d808c9ce1b9bf16b4f96b3908a20",
+      "calibration_version": "2026-12-28T19:12:33.636719+00:00",
+      "type_mapping_sha256": "1373459363cfa11583ca3fd30741914b70773dd8c4177cc639135cf6c498f7e7",
+      "document_builder_sha256": "0118ebeb1deb7dfa92a88a6beb5816ffa13c36a6e51202f2d86476da1fa998f5",
+      "codec_options": "CodecOptions(tz_aware=True,tzinfo=UTC)",
+      "exact_bson_verification": {
+        "status": "CURRENT_EXACT_FEASIBLE",
+        "verification_method": "REUSED_VERIFIED_V1_SCAN(tpch_sf001/B5_balanced_fitting)",
+        "actual_root_docs": 86805,
+        "total_bson_bytes": 47087148,
+        "max_doc_bytes": 2485,
+        "max_nesting_depth": 4,
+        "oversized_docs": 0
+      },
+      "growth_feasibility": {
+        "primary_growth_policy": "child_2x",
+        "current_max_bytes": 2485,
+        "primary_2x_max_upper_bytes": 5539,
+        "advisory_threshold_bytes": 13421772,
+        "hard_limit_bytes": 16777216,
+        "primary_2x_status": "GROWTH_SCENARIO_FEASIBLE"
+      },
+      "uncertainty_policy": {
+        "policy_id": "PREDECLARED_NEAR_TIE_POLICY_V1",
+        "near_tie_flagged": false,
+        "nominal_improvement_vs_b4": 0.036787,
+        "uncertainty_envelope": [
+          0.252053,
+          0.541227
+        ],
+        "confidence": "LOW_EXTRAPOLATED",
+        "selection_reason": "SELECTED_NOMINAL_B5 (gain=0.036787 >= 0.005 under predeclared policy; ov_b4=True)."
+      },
+      "deployment_eligible": true,
+      "required_semantic_enforcement": []
+    }
+  ]
+}

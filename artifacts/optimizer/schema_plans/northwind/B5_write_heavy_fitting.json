@@ -1,0 +1,1645 @@
+{
+  "dataset": "northwind",
+  "snapshot_fingerprint": null,
+  "strategy_id": "B5",
+  "strategy_name": "Proposed Workload-Driven Hybrid (write_heavy_fitting)",
+  "strategy_version": "1.0.0-phase5",
+  "uses_workload": true,
+  "deployable": true,
+  "production_ready": false,
+  "plan_validation_status": "PLAN_VALIDATION_PASS",
+  "structural_feasibility_status": "FEASIBLE_STRUCTURALLY",
+  "bson_feasibility_status": "EXACT_BSON_CHECK_PENDING",
+  "semantic_status": "SEMANTIC_TRANSFORMATION_PENDING",
+  "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+  "collections": [
+    {
+      "collection_name": "categories",
+      "root_table": "categories",
+      "source_tables": [
+        "categories"
+      ],
+      "primary_key_fields": [
+        "CategoryID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "CategoryID",
+        "CategoryName"
+      ],
+      "nullable_fields": [
+        "Description",
+        "Picture"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_categories",
+          "keys": [
+            [
+              "CategoryID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_CategoryName",
+          "keys": [
+            [
+              "CategoryName",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 8
+    },
+    {
+      "collection_name": "customercustomerdemo",
+      "root_table": "customercustomerdemo",
+      "source_tables": [
+        "customercustomerdemo"
+      ],
+      "primary_key_fields": [
+        "CustomerID",
+        "CustomerTypeID"
+      ],
+      "composite_pk": true,
+      "embedded_paths": [],
+      "reference_fields": [
+        "CustomerTypeID",
+        "CustomerID"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "CustomerID",
+        "CustomerTypeID"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_customercustomerdemo",
+          "keys": [
+            [
+              "CustomerID",
+              1
+            ],
+            [
+              "CustomerTypeID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_CustomerTypeID",
+          "keys": [
+            [
+              "CustomerTypeID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_customercustomerdemo_CustomerTypeID",
+          "keys": [
+            [
+              "CustomerTypeID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'customercustomerdemo' to 'customerdemographics'"
+        },
+        {
+          "name": "ix_fk_customercustomerdemo_CustomerID",
+          "keys": [
+            [
+              "CustomerID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'customercustomerdemo' to 'customers'"
+        }
+      ],
+      "estimated_doc_count": 0
+    },
+    {
+      "collection_name": "customerdemographics",
+      "root_table": "customerdemographics",
+      "source_tables": [
+        "customerdemographics"
+      ],
+      "primary_key_fields": [
+        "CustomerTypeID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "CustomerTypeID"
+      ],
+      "nullable_fields": [
+        "CustomerDesc"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_customerdemographics",
+          "keys": [
+            [
+              "CustomerTypeID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 0
+    },
+    {
+      "collection_name": "customers",
+      "root_table": "customers",
+      "source_tables": [
+        "customers"
+      ],
+      "primary_key_fields": [
+        "CustomerID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "CustomerID",
+        "CompanyName"
+      ],
+      "nullable_fields": [
+        "ContactName",
+        "ContactTitle",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "Phone",
+        "Fax"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_customers",
+          "keys": [
+            [
+              "CustomerID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_City",
+          "keys": [
+            [
+              "City",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_CompanyName",
+          "keys": [
+            [
+              "CompanyName",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_PostalCode",
+          "keys": [
+            [
+              "PostalCode",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_Region",
+          "keys": [
+            [
+              "Region",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 91
+    },
+    {
+      "collection_name": "employees",
+      "root_table": "employees",
+      "source_tables": [
+        "employees"
+      ],
+      "primary_key_fields": [
+        "EmployeeID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [
+        "ReportsTo"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "EmployeeID",
+        "LastName",
+        "FirstName"
+      ],
+      "nullable_fields": [
+        "Title",
+        "TitleOfCourtesy",
+        "BirthDate",
+        "HireDate",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "HomePhone",
+        "Extension",
+        "Photo",
+        "Notes",
+        "ReportsTo",
+        "PhotoPath"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_employees",
+          "keys": [
+            [
+              "EmployeeID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_LastName",
+          "keys": [
+            [
+              "LastName",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_PostalCode",
+          "keys": [
+            [
+              "PostalCode",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ReportsTo",
+          "keys": [
+            [
+              "ReportsTo",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_employees_ReportsTo",
+          "keys": [
+            [
+              "ReportsTo",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'employees' to 'employees'"
+        }
+      ],
+      "estimated_doc_count": 9
+    },
+    {
+      "collection_name": "employeeterritories",
+      "root_table": "employeeterritories",
+      "source_tables": [
+        "employeeterritories"
+      ],
+      "primary_key_fields": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "composite_pk": true,
+      "embedded_paths": [],
+      "reference_fields": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_employeeterritories",
+          "keys": [
+            [
+              "EmployeeID",
+              1
+            ],
+            [
+              "TerritoryID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_TerritoryID",
+          "keys": [
+            [
+              "TerritoryID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_employeeterritories_EmployeeID",
+          "keys": [
+            [
+              "EmployeeID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'employeeterritories' to 'employees'"
+        },
+        {
+          "name": "ix_fk_employeeterritories_TerritoryID",
+          "keys": [
+            [
+              "TerritoryID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'employeeterritories' to 'territories'"
+        }
+      ],
+      "estimated_doc_count": 49
+    },
+    {
+      "collection_name": "order details",
+      "root_table": "order details",
+      "source_tables": [
+        "order details"
+      ],
+      "primary_key_fields": [
+        "OrderID",
+        "ProductID"
+      ],
+      "composite_pk": true,
+      "embedded_paths": [],
+      "reference_fields": [
+        "OrderID",
+        "ProductID"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "OrderID",
+        "ProductID",
+        "UnitPrice",
+        "Quantity",
+        "Discount"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_order_details",
+          "keys": [
+            [
+              "OrderID",
+              1
+            ],
+            [
+              "ProductID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_OrderID",
+          "keys": [
+            [
+              "OrderID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ProductID",
+          "keys": [
+            [
+              "ProductID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_order_details_OrderID",
+          "keys": [
+            [
+              "OrderID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'order details' to 'orders'"
+        },
+        {
+          "name": "ix_fk_order_details_ProductID",
+          "keys": [
+            [
+              "ProductID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'order details' to 'products'"
+        }
+      ],
+      "estimated_doc_count": 2155
+    },
+    {
+      "collection_name": "orders",
+      "root_table": "orders",
+      "source_tables": [
+        "orders"
+      ],
+      "primary_key_fields": [
+        "OrderID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [
+        "CustomerID",
+        "EmployeeID",
+        "ShipVia"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "OrderID"
+      ],
+      "nullable_fields": [
+        "CustomerID",
+        "EmployeeID",
+        "OrderDate",
+        "RequiredDate",
+        "ShippedDate",
+        "ShipVia",
+        "Freight",
+        "ShipName",
+        "ShipAddress",
+        "ShipCity",
+        "ShipRegion",
+        "ShipPostalCode",
+        "ShipCountry"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_orders",
+          "keys": [
+            [
+              "OrderID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_CustomerID",
+          "keys": [
+            [
+              "CustomerID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_EmployeeID",
+          "keys": [
+            [
+              "EmployeeID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_OrderDate",
+          "keys": [
+            [
+              "OrderDate",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ShippedDate",
+          "keys": [
+            [
+              "ShippedDate",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ShipPostalCode",
+          "keys": [
+            [
+              "ShipPostalCode",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ShipVia",
+          "keys": [
+            [
+              "ShipVia",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_orders_CustomerID",
+          "keys": [
+            [
+              "CustomerID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'orders' to 'customers'"
+        },
+        {
+          "name": "ix_fk_orders_EmployeeID",
+          "keys": [
+            [
+              "EmployeeID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'orders' to 'employees'"
+        },
+        {
+          "name": "ix_fk_orders_ShipVia",
+          "keys": [
+            [
+              "ShipVia",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'orders' to 'shippers'"
+        }
+      ],
+      "estimated_doc_count": 830
+    },
+    {
+      "collection_name": "products",
+      "root_table": "products",
+      "source_tables": [
+        "products"
+      ],
+      "primary_key_fields": [
+        "ProductID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [
+        "CategoryID",
+        "SupplierID"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "ProductID",
+        "ProductName",
+        "Discontinued"
+      ],
+      "nullable_fields": [
+        "SupplierID",
+        "CategoryID",
+        "QuantityPerUnit",
+        "UnitPrice",
+        "UnitsInStock",
+        "UnitsOnOrder",
+        "ReorderLevel"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_products",
+          "keys": [
+            [
+              "ProductID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_CategoryID",
+          "keys": [
+            [
+              "CategoryID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ProductName",
+          "keys": [
+            [
+              "ProductName",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_SupplierID",
+          "keys": [
+            [
+              "SupplierID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_products_CategoryID",
+          "keys": [
+            [
+              "CategoryID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'products' to 'categories'"
+        },
+        {
+          "name": "ix_fk_products_SupplierID",
+          "keys": [
+            [
+              "SupplierID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'products' to 'suppliers'"
+        }
+      ],
+      "estimated_doc_count": 77
+    },
+    {
+      "collection_name": "region",
+      "root_table": "region",
+      "source_tables": [
+        "region"
+      ],
+      "primary_key_fields": [
+        "RegionID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "region.territories[]"
+      ],
+      "reference_fields": [],
+      "duplicated_fields": [
+        "territories.TerritoryID",
+        "territories.TerritoryDescription",
+        "territories.RegionID"
+      ],
+      "required_fields": [
+        "RegionID",
+        "RegionDescription"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_region",
+          "keys": [
+            [
+              "RegionID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 4
+    },
+    {
+      "collection_name": "shippers",
+      "root_table": "shippers",
+      "source_tables": [
+        "shippers"
+      ],
+      "primary_key_fields": [
+        "ShipperID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "ShipperID",
+        "CompanyName"
+      ],
+      "nullable_fields": [
+        "Phone"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_shippers",
+          "keys": [
+            [
+              "ShipperID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 3
+    },
+    {
+      "collection_name": "suppliers",
+      "root_table": "suppliers",
+      "source_tables": [
+        "suppliers"
+      ],
+      "primary_key_fields": [
+        "SupplierID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "SupplierID",
+        "CompanyName"
+      ],
+      "nullable_fields": [
+        "ContactName",
+        "ContactTitle",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "Phone",
+        "Fax",
+        "HomePage"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_suppliers",
+          "keys": [
+            [
+              "SupplierID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_CompanyName",
+          "keys": [
+            [
+              "CompanyName",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_PostalCode",
+          "keys": [
+            [
+              "PostalCode",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 29
+    },
+    {
+      "collection_name": "territories",
+      "root_table": "territories",
+      "source_tables": [
+        "territories"
+      ],
+      "primary_key_fields": [
+        "TerritoryID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [
+        "RegionID"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "TerritoryID",
+        "TerritoryDescription",
+        "RegionID"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_territories",
+          "keys": [
+            [
+              "TerritoryID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_RegionID",
+          "keys": [
+            [
+              "RegionID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 53
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "rel_customercustomerdemo_to_customerdemographics_8953f25f45",
+      "parent_table": "customerdemographics",
+      "child_table": "customercustomerdemo",
+      "fk_columns": [
+        "CustomerTypeID"
+      ],
+      "referenced_columns": [
+        "CustomerTypeID"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'customercustomerdemo' stores FK field(s) ['CustomerTypeID'] referencing 'customerdemographics'",
+      "target_collection": "customercustomerdemo",
+      "target_field_path": "customercustomerdemo.CustomerTypeID",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "OPT_ASSOCIATION_COLLECTION",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (ASSOCIATION_COLLECTION)"
+    },
+    {
+      "relationship_id": "rel_customercustomerdemo_to_customers_7328d4399b",
+      "parent_table": "customers",
+      "child_table": "customercustomerdemo",
+      "fk_columns": [
+        "CustomerID"
+      ],
+      "referenced_columns": [
+        "CustomerID"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'customercustomerdemo' stores FK field(s) ['CustomerID'] referencing 'customers'",
+      "target_collection": "customercustomerdemo",
+      "target_field_path": "customercustomerdemo.CustomerID",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "OPT_ASSOCIATION_COLLECTION",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (ASSOCIATION_COLLECTION)"
+    },
+    {
+      "relationship_id": "rel_employees_to_employees_9f15155780",
+      "parent_table": "employees",
+      "child_table": "employees",
+      "fk_columns": [
+        "ReportsTo"
+      ],
+      "referenced_columns": [
+        "EmployeeID"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'employees' stores FK field(s) ['ReportsTo'] referencing 'employees'",
+      "target_collection": "employees",
+      "target_field_path": "employees.ReportsTo",
+      "duplicated_source_fields": [],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": true,
+      "is_junction_edge": false,
+      "rule_id": "OPT_REFERENCE",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (REFERENCE)"
+    },
+    {
+      "relationship_id": "rel_employeeterritories_to_employees_1382f448ad",
+      "parent_table": "employees",
+      "child_table": "employeeterritories",
+      "fk_columns": [
+        "EmployeeID"
+      ],
+      "referenced_columns": [
+        "EmployeeID"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'employeeterritories' stores FK field(s) ['EmployeeID'] referencing 'employees'",
+      "target_collection": "employeeterritories",
+      "target_field_path": "employeeterritories.EmployeeID",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "OPT_ASSOCIATION_COLLECTION",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (ASSOCIATION_COLLECTION)"
+    },
+    {
+      "relationship_id": "rel_employeeterritories_to_territories_476745932a",
+      "parent_table": "territories",
+      "child_table": "employeeterritories",
+      "fk_columns": [
+        "TerritoryID"
+      ],
+      "referenced_columns": [
+        "TerritoryID"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'employeeterritories' stores FK field(s) ['TerritoryID'] referencing 'territories'",
+      "target_collection": "employeeterritories",
+      "target_field_path": "employeeterritories.TerritoryID",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "OPT_ASSOCIATION_COLLECTION",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (ASSOCIATION_COLLECTION)"
+    },
+    {
+      "relationship_id": "rel_order details_to_orders_292fecb86f",
+      "parent_table": "orders",
+      "child_table": "order details",
+      "fk_columns": [
+        "OrderID"
+      ],
+      "referenced_columns": [
+        "OrderID"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'order details' stores FK field(s) ['OrderID'] referencing 'orders'",
+      "target_collection": "order details",
+      "target_field_path": "order details.OrderID",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "OPT_ASSOCIATION_COLLECTION",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (ASSOCIATION_COLLECTION)"
+    },
+    {
+      "relationship_id": "rel_order details_to_products_659a352353",
+      "parent_table": "products",
+      "child_table": "order details",
+      "fk_columns": [
+        "ProductID"
+      ],
+      "referenced_columns": [
+        "ProductID"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'order details' stores FK field(s) ['ProductID'] referencing 'products'",
+      "target_collection": "order details",
+      "target_field_path": "order details.ProductID",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "OPT_ASSOCIATION_COLLECTION",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (ASSOCIATION_COLLECTION)"
+    },
+    {
+      "relationship_id": "rel_orders_to_customers_6fe8fee636",
+      "parent_table": "customers",
+      "child_table": "orders",
+      "fk_columns": [
+        "CustomerID"
+      ],
+      "referenced_columns": [
+        "CustomerID"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'orders' stores FK field(s) ['CustomerID'] referencing 'customers'",
+      "target_collection": "customers",
+      "target_field_path": "orders.CustomerID",
+      "duplicated_source_fields": [],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "OPT_REFERENCE",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (REFERENCE)"
+    },
+    {
+      "relationship_id": "rel_orders_to_employees_9a43159742",
+      "parent_table": "employees",
+      "child_table": "orders",
+      "fk_columns": [
+        "EmployeeID"
+      ],
+      "referenced_columns": [
+        "EmployeeID"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'orders' stores FK field(s) ['EmployeeID'] referencing 'employees'",
+      "target_collection": "employees",
+      "target_field_path": "orders.EmployeeID",
+      "duplicated_source_fields": [],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "OPT_REFERENCE",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (REFERENCE)"
+    },
+    {
+      "relationship_id": "rel_orders_to_shippers_59ec81eb27",
+      "parent_table": "shippers",
+      "child_table": "orders",
+      "fk_columns": [
+        "ShipVia"
+      ],
+      "referenced_columns": [
+        "ShipperID"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'orders' stores FK field(s) ['ShipVia'] referencing 'shippers'",
+      "target_collection": "shippers",
+      "target_field_path": "orders.ShipVia",
+      "duplicated_source_fields": [],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "OPT_REFERENCE",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (REFERENCE)"
+    },
+    {
+      "relationship_id": "rel_products_to_categories_0f03149029",
+      "parent_table": "categories",
+      "child_table": "products",
+      "fk_columns": [
+        "CategoryID"
+      ],
+      "referenced_columns": [
+        "CategoryID"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'products' stores FK field(s) ['CategoryID'] referencing 'categories'",
+      "target_collection": "categories",
+      "target_field_path": "products.CategoryID",
+      "duplicated_source_fields": [],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "OPT_REFERENCE",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (REFERENCE)"
+    },
+    {
+      "relationship_id": "rel_products_to_suppliers_8efdfb2f28",
+      "parent_table": "suppliers",
+      "child_table": "products",
+      "fk_columns": [
+        "SupplierID"
+      ],
+      "referenced_columns": [
+        "SupplierID"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'products' stores FK field(s) ['SupplierID'] referencing 'suppliers'",
+      "target_collection": "suppliers",
+      "target_field_path": "products.SupplierID",
+      "duplicated_source_fields": [],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "OPT_REFERENCE",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Selected by global optimizer (REFERENCE)"
+    },
+    {
+      "relationship_id": "rel_territories_to_region_2a45b631bc",
+      "parent_table": "region",
+      "child_table": "territories",
+      "fk_columns": [
+        "RegionID"
+      ],
+      "referenced_columns": [
+        "RegionID"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "'region' embeds 'territories[]' AND 'territories' references 'region'",
+      "target_collection": "region",
+      "target_field_path": "region.territories[]",
+      "duplicated_source_fields": [
+        "TerritoryID",
+        "TerritoryDescription",
+        "RegionID"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "OPT_DUPLICATED_EMBEDDING",
+      "rule_classification": "GLOBAL_WORKLOAD_OPTIMIZATION",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "Selected by global optimizer (DUPLICATED_EMBEDDING)"
+    }
+  ],
+  "lineage": [
+    {
+      "source_table": "categories",
+      "source_columns": [
+        "CategoryID",
+        "CategoryName",
+        "Description",
+        "Picture"
+      ],
+      "target_collections": [
+        "categories"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "customercustomerdemo",
+      "source_columns": [
+        "CustomerID",
+        "CustomerTypeID"
+      ],
+      "target_collections": [
+        "customercustomerdemo"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "customerdemographics",
+      "source_columns": [
+        "CustomerTypeID",
+        "CustomerDesc"
+      ],
+      "target_collections": [
+        "customerdemographics"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "customers",
+      "source_columns": [
+        "CustomerID",
+        "CompanyName",
+        "ContactName",
+        "ContactTitle",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "Phone",
+        "Fax"
+      ],
+      "target_collections": [
+        "customers"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "employees",
+      "source_columns": [
+        "EmployeeID",
+        "LastName",
+        "FirstName",
+        "Title",
+        "TitleOfCourtesy",
+        "BirthDate",
+        "HireDate",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "HomePhone",
+        "Extension",
+        "Photo",
+        "Notes",
+        "ReportsTo",
+        "PhotoPath"
+      ],
+      "target_collections": [
+        "employees"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "employeeterritories",
+      "source_columns": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "target_collections": [
+        "employeeterritories"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "order details",
+      "source_columns": [
+        "OrderID",
+        "ProductID",
+        "UnitPrice",
+        "Quantity",
+        "Discount"
+      ],
+      "target_collections": [
+        "order details"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "orders",
+      "source_columns": [
+        "OrderID",
+        "CustomerID",
+        "EmployeeID",
+        "OrderDate",
+        "RequiredDate",
+        "ShippedDate",
+        "ShipVia",
+        "Freight",
+        "ShipName",
+        "ShipAddress",
+        "ShipCity",
+        "ShipRegion",
+        "ShipPostalCode",
+        "ShipCountry"
+      ],
+      "target_collections": [
+        "orders"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "products",
+      "source_columns": [
+        "ProductID",
+        "ProductName",
+        "SupplierID",
+        "CategoryID",
+        "QuantityPerUnit",
+        "UnitPrice",
+        "UnitsInStock",
+        "UnitsOnOrder",
+        "ReorderLevel",
+        "Discontinued"
+      ],
+      "target_collections": [
+        "products"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "region",
+      "source_columns": [
+        "RegionID",
+        "RegionDescription"
+      ],
+      "target_collections": [
+        "region"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "shippers",
+      "source_columns": [
+        "ShipperID",
+        "CompanyName",
+        "Phone"
+      ],
+      "target_collections": [
+        "shippers"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "suppliers",
+      "source_columns": [
+        "SupplierID",
+        "CompanyName",
+        "ContactName",
+        "ContactTitle",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "Phone",
+        "Fax",
+        "HomePage"
+      ],
+      "target_collections": [
+        "suppliers"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "territories",
+      "source_columns": [
+        "TerritoryID",
+        "TerritoryDescription",
+        "RegionID"
+      ],
+      "target_collections": [
+        "region",
+        "territories"
+      ],
+      "represented": true,
+      "notes": ""
+    }
+  ],
+  "special_type_notes": [
+    {
+      "table": "categories",
+      "column": "Description",
+      "source_type": "longtext",
+      "flags": [
+        "TEXT"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    },
+    {
+      "table": "categories",
+      "column": "Picture",
+      "source_type": "longblob",
+      "flags": [
+        "BINARY_OR_BLOB"
+      ],
+      "handling_note": "Map BLOB to BSON BinData; verify 16,777,216 B limit in Phase 5"
+    },
+    {
+      "table": "customerdemographics",
+      "column": "CustomerDesc",
+      "source_type": "longtext",
+      "flags": [
+        "TEXT"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    },
+    {
+      "table": "employees",
+      "column": "Photo",
+      "source_type": "longblob",
+      "flags": [
+        "BINARY_OR_BLOB"
+      ],
+      "handling_note": "Map BLOB to BSON BinData; verify 16,777,216 B limit in Phase 5"
+    },
+    {
+      "table": "employees",
+      "column": "Notes",
+      "source_type": "longtext",
+      "flags": [
+        "TEXT"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    },
+    {
+      "table": "order details",
+      "column": "UnitPrice",
+      "source_type": "decimal(19,4)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "orders",
+      "column": "Freight",
+      "source_type": "decimal(19,4)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "products",
+      "column": "UnitPrice",
+      "source_type": "decimal(19,4)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "suppliers",
+      "column": "HomePage",
+      "source_type": "longtext",
+      "flags": [
+        "TEXT"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    }
+  ],
+  "deferred_semantic_requirements": [],
+  "unsupported_features": [],
+  "infeasibility_diagnostics": [],
+  "decision_notes": [
+    "Context: northwind/write_heavy_fitting (fitting-only; SHA-256 verified).",
+    "Method: GLOBAL_SCHEMA_OPTIMIZATION_HEURISTIC_BEAM_SEARCH (beam=12, evaluated=194, stop=CONVERGED).",
+    "Growth policy: hard 16,777,216 B + primary 2.0x child growth enforced."
+  ]
+}

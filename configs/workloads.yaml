@@ -1,0 +1,91 @@
+# Workload generation, capture, and Spark mining configuration
+# Project: Workload-Driven Embed/Reference Schema Design
+#
+# All captured logs represent ACTUAL MySQL 8.4 executions of CONTROLLED
+# SYNTHETIC WORKLOADS — never represented as production database traffic.
+
+version: "1.0"
+seed_base: 20261228
+
+paths:
+  queries_dir: "queries/sql"
+  schedules_dir: "data/workloads/schedules"
+  raw_logs_dir: "data/workloads/raw_logs"
+  processed_dir: "data/workloads/processed"
+  workloads_artifacts_dir: "artifacts/workloads"
+  miner_artifacts_dir: "artifacts/miner"
+
+datasets:
+  sakila:
+    family: "sakila"
+    canonical_db: "sakila"
+    experimental_db: "sakila_exp"
+    primary_ops: 1000
+    analytical_ops: 300
+    smoke_ops: 60
+  northwind:
+    family: "northwind"
+    canonical_db: "northwind"
+    experimental_db: "northwind_exp"
+    primary_ops: 1000
+    analytical_ops: 300
+    smoke_ops: 60
+  tpch_sf001:
+    family: "tpch"
+    canonical_db: "tpch_sf001"
+    experimental_db: "tpch_sf001_exp"
+    primary_ops: 1000
+    analytical_ops: 200
+    smoke_ops: 60
+  tpch_sf01:
+    family: "tpch"
+    canonical_db: "tpch_sf01"
+    experimental_db: "tpch_sf01_exp"
+    primary_ops: 600
+    analytical_ops: 80
+    smoke_ops: 40
+
+workload_mixes:
+  read_heavy:
+    read_ratio: 0.90
+    write_ratio: 0.10
+    description: "90% reads / 10% writes (OLTP read-dominated workload)"
+  balanced:
+    read_ratio: 0.50
+    write_ratio: 0.50
+    description: "50% reads / 50% writes (balanced transactional workload)"
+  write_heavy:
+    read_ratio: 0.20
+    write_ratio: 0.80
+    description: "20% reads / 80% writes (write-amplification stress workload)"
+  analytical:
+    read_ratio: 1.00
+    write_ratio: 0.00
+    description: "100% read-only analytical/aggregation/multi-table join workload"
+
+splits:
+  fitting_seed_offset: 100
+  heldout_seed_offset: 200
+  heldout_scale_factor: 0.30
+  drift_phase_seeds:
+    phase_a_read_heavy: 301
+    phase_b_write_heavy: 302
+    phase_c_analytical: 303
+
+spark:
+  master: "local[2]"
+  driver_memory: "1024m"
+  shuffle_partitions: 4
+  ui_enabled: false
+  worker_reuse: true
+  preferred_free_ram_gb: 4.0
+  min_free_ram_gb_hard_stop: 1.25
+  min_free_disk_gb: 10.0
+  dead_letter_fail_threshold: 0.02
+
+scalability:
+  replay_targets:
+    - 1000
+    - 10000
+    - 100000
+  provenance_label: "REPLAY_EXPANDED_SYNTHETIC_LOG"

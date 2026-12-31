@@ -1,0 +1,45 @@
+# Exact BSON Feasibility & Document Growth Projection Configuration (Phase 5 — N3)
+# Project: Workload-Driven Embed/Reference Schema Design
+#
+# Hard limit is imposed by MongoDB 8. Advisory threshold and growth scenarios are
+# pre-registered, configurable research assumptions — NOT MongoDB-imposed limits.
+
+version: "1.0"
+
+bson_limits:
+  hard_max_bytes: 16777216          # 16 MiB = 16 * 1024 * 1024 (MongoDB 8 hard limit)
+  max_nesting_depth: 100            # MongoDB 8 documented BSON nesting limit
+  advisory_safety_ratio: 0.80       # 80% = 13,421,772 bytes (configurable assumption)
+  advisory_safety_bytes: 13421772
+
+streaming:
+  parent_batch_size: 500
+  reservoir_sample_size: 4096
+  max_synthetic_doc_bytes_for_exact_build: 20971520  # 20 MiB cap for isolated boundary/stress builds
+
+growth_policy:
+  seed: 20261229
+  primary_enforced_scenario: "child_2x"
+  enforce_primary_in_b5: true
+  stress_scenario: "child_5x"
+  child_growth_factors:
+    current: 1.0
+    child_1_25x: 1.25
+    child_1_5x: 1.5
+    child_2x: 2.0
+    child_5x: 5.0
+  payload_growth_factors:
+    payload_1_25x: 1.25
+    payload_1_5x: 1.5
+  combined_nested_factor: 2.0
+  fitting_dml_repetitions: [10, 100, 1000]
+  alternative_safety_ratios: [0.70, 0.80, 0.90]
+  provenance_note: "Growth factors are explicit synthetic/scenario assumptions; workload op counts are NOT real calendar time rates."
+
+type_policy:
+  null_policy: "EXPLICIT_NULL"
+  decimal_target: "Decimal128"
+  binary_target: "Binary"
+  geometry_target: "WKB_WITH_SRID_ENVELOPE"
+  temporal_tz: "UTC"
+  preserve_sub_ms_metadata: true
