@@ -1,0 +1,46 @@
+# Multi-Objective Cost Model Configuration (Phase 4 — N2)
+# Project: Workload-Driven Embed/Reference Schema Design
+#
+# All weights represent explicit policy preferences — NOT statistically optimal values.
+# Never tune weights using held-out evaluation workloads.
+
+version: "1.0"
+
+weight_profiles:
+  balanced:
+    lambda_read: 0.25
+    lambda_write: 0.25
+    lambda_duplication: 0.25
+    lambda_storage: 0.25
+    description: "Equal policy preference across all four objectives (default)"
+  read_prioritized:
+    lambda_read: 0.55
+    lambda_write: 0.15
+    lambda_duplication: 0.15
+    lambda_storage: 0.15
+    description: "Prioritizes read-latency proxy benefit"
+  write_prioritized:
+    lambda_read: 0.15
+    lambda_write: 0.55
+    lambda_duplication: 0.15
+    lambda_storage: 0.15
+    description: "Prioritizes minimizing write amplification"
+  storage_prioritized:
+    lambda_read: 0.15
+    lambda_write: 0.15
+    lambda_duplication: 0.15
+    lambda_storage: 0.55
+    description: "Prioritizes minimizing estimated logical storage"
+  duplication_sensitive:
+    lambda_read: 0.15
+    lambda_write: 0.20
+    lambda_duplication: 0.50
+    lambda_storage: 0.15
+    description: "Strongly penalizes replicated source data (consistency risk)"
+
+normalization:
+  method: "max_across_fitting_candidates_per_dataset_workload"
+  note: "Reference scales computed strictly from authorized FITTING workload candidates; frozen before scoring."
+  zero_denominator_policy: "return_0.0_with_flag"
+
+near_tie_margin: 0.03

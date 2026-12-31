@@ -1,0 +1,205 @@
+{
+  "generated_at_utc": "2026-12-28T19:32:36.177724+00:00",
+  "fit_val_fixtures_disjoint": true,
+  "previous_validation_gap_resolved": "Original script reported only val cell seed=201; audit now includes BOTH val cells (seed=201 and seed=202) with MAE/RMSE.",
+  "calibrated_ranges": {
+    "fanout": [
+      2,
+      200
+    ],
+    "bson_doc_bytes": [
+      360,
+      208560
+    ]
+  },
+  "extrapolation_summary": {
+    "total_fitting_records": 204,
+    "mean_fanout_above_200": 24,
+    "max_fanout_above_200": 28,
+    "est_doc_kb_above_range": 8,
+    "any_extrapolation_risk": 80
+  },
+  "operations": {
+    "read_embedded": {
+      "operation": "read_parent_plus_children_embedded",
+      "x_unit": "bson_doc_kb",
+      "n_fit_cells": 6,
+      "n_val_cells": 2,
+      "fit_x_min": 0.3516,
+      "fit_x_max": 203.6719,
+      "fit_y_median_ms": 0.6749,
+      "fit_y_min_ms": 0.4997,
+      "fit_y_max_ms": 1.6019,
+      "intercept_ms": 0.610194,
+      "slope_ms_per_unit": 0.004781,
+      "approx_coef_se": [
+        0.070887,
+        0.000845
+      ],
+      "train_r2": 0.889,
+      "residual_norm": 0.3038,
+      "reliable": true,
+      "policy_applied": "LINEAR_NNLS_VALIDATED_WITHIN_CALIBRATED_RANGE",
+      "val_mae_ms": 0.0318,
+      "val_rmse_ms": 0.042,
+      "validation_cells": [
+        {
+          "seed": 201,
+          "fanout": 25,
+          "payload_bytes": 256,
+          "bson_doc_bytes": 6910,
+          "observed_ms": 0.5832,
+          "predicted_ms": 0.6425,
+          "abs_err_ms": 0.0593,
+          "rel_err_pct": 10.16
+        },
+        {
+          "seed": 202,
+          "fanout": 100,
+          "payload_bytes": 512,
+          "bson_doc_bytes": 53060,
+          "observed_ms": 0.8622,
+          "predicted_ms": 0.8579,
+          "abs_err_ms": 0.0043,
+          "rel_err_pct": 0.5
+        }
+      ]
+    },
+    "read_lookup": {
+      "operation": "read_parent_plus_children_referenced_lookup",
+      "x_unit": "fanout",
+      "n_fit_cells": 6,
+      "n_val_cells": 2,
+      "fit_x_min": 2.0,
+      "fit_x_max": 200.0,
+      "fit_y_median_ms": 1.1045,
+      "fit_y_min_ms": 0.7099,
+      "fit_y_max_ms": 2.4405,
+      "intercept_ms": 0.808879,
+      "slope_ms_per_unit": 0.008161,
+      "approx_coef_se": [
+        0.084512,
+        0.000974
+      ],
+      "train_r2": 0.9461,
+      "residual_norm": 0.3254,
+      "reliable": true,
+      "policy_applied": "LINEAR_NNLS_VALIDATED_WITHIN_CALIBRATED_RANGE",
+      "val_mae_ms": 0.2164,
+      "val_rmse_ms": 0.2218,
+      "validation_cells": [
+        {
+          "seed": 201,
+          "fanout": 25,
+          "payload_bytes": 256,
+          "bson_doc_bytes": 7180,
+          "observed_ms": 0.7479,
+          "predicted_ms": 1.0129,
+          "abs_err_ms": 0.265,
+          "rel_err_pct": 35.43
+        },
+        {
+          "seed": 202,
+          "fanout": 100,
+          "payload_bytes": 512,
+          "bson_doc_bytes": 54155,
+          "observed_ms": 1.7927,
+          "predicted_ms": 1.625,
+          "abs_err_ms": 0.1677,
+          "rel_err_pct": 9.36
+        }
+      ]
+    },
+    "write_dup_update": {
+      "operation": "update_duplicated_label_across_children",
+      "x_unit": "fanout",
+      "n_fit_cells": 6,
+      "n_val_cells": 2,
+      "fit_x_min": 2.0,
+      "fit_x_max": 200.0,
+      "fit_y_median_ms": 1.0603,
+      "fit_y_min_ms": 0.3012,
+      "fit_y_max_ms": 3.1409,
+      "intercept_ms": 0.594172,
+      "slope_ms_per_unit": 0.012857,
+      "approx_coef_se": [
+        0.208088,
+        0.002397
+      ],
+      "train_r2": 0.8779,
+      "residual_norm": 0.8012,
+      "reliable": true,
+      "policy_applied": "LINEAR_NNLS_VALIDATED_WITHIN_CALIBRATED_RANGE",
+      "val_mae_ms": 0.5618,
+      "val_rmse_ms": 0.5739,
+      "validation_cells": [
+        {
+          "seed": 201,
+          "fanout": 25,
+          "payload_bytes": 256,
+          "bson_doc_bytes": 7125,
+          "observed_ms": 0.4709,
+          "predicted_ms": 0.9156,
+          "abs_err_ms": 0.4447,
+          "rel_err_pct": 94.43
+        },
+        {
+          "seed": 202,
+          "fanout": 100,
+          "payload_bytes": 512,
+          "bson_doc_bytes": 54100,
+          "observed_ms": 1.2009,
+          "predicted_ms": 1.8798,
+          "abs_err_ms": 0.6789,
+          "rel_err_pct": 56.54
+        }
+      ]
+    },
+    "write_emb_child_update": {
+      "operation": "update_embedded_child_element",
+      "x_unit": "bson_doc_kb",
+      "n_fit_cells": 6,
+      "n_val_cells": 2,
+      "fit_x_min": 0.3516,
+      "fit_x_max": 203.6719,
+      "fit_y_median_ms": 0.7444,
+      "fit_y_min_ms": 0.3082,
+      "fit_y_max_ms": 1.1096,
+      "intercept_ms": 0.672521,
+      "slope_ms_per_unit": 0.001025,
+      "approx_coef_se": [
+        0.144079,
+        0.001717
+      ],
+      "train_r2": 0.0818,
+      "residual_norm": 0.6175,
+      "reliable": false,
+      "policy_applied": "FLAT_MEDIAN_FALLBACK (0.7444 ms; linear slope unreliable)",
+      "val_mae_ms": 0.3819,
+      "val_rmse_ms": 0.382,
+      "validation_cells": [
+        {
+          "seed": 201,
+          "fanout": 25,
+          "payload_bytes": 256,
+          "bson_doc_bytes": 6910,
+          "observed_ms": 0.289,
+          "predicted_ms": 0.6794,
+          "abs_err_ms": 0.3904,
+          "rel_err_pct": 135.1
+        },
+        {
+          "seed": 202,
+          "fanout": 100,
+          "payload_bytes": 512,
+          "bson_doc_bytes": 53060,
+          "observed_ms": 0.3522,
+          "predicted_ms": 0.7256,
+          "abs_err_ms": 0.3734,
+          "rel_err_pct": 106.03
+        }
+      ]
+    }
+  },
+  "status": "PASS"
+}

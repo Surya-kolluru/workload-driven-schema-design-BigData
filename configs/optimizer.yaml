@@ -1,0 +1,48 @@
+# Global Hybrid Schema Optimizer Configuration (Phase 5 — N2 + N3)
+# Project: Workload-Driven Embed/Reference Schema Design
+#
+# All weights and search budgets are frozen before evaluating final B5 plans.
+# Never tune using held-out evaluation workloads.
+
+version: "1.0"
+
+objective:
+  default_profile: "balanced"
+  weights:
+    lambda_read: 0.25
+    lambda_write: 0.25
+    lambda_duplication: 0.25
+    lambda_storage: 0.25
+  normalization_anchor: "B4_PLUS_FITTING_CONTEXTS"
+  normalization_context_template: "schema_global_fitting_{dataset}_{workload_tag}_v2_template"
+  zero_denominator_policy: "return_0.0_with_flag"
+
+search:
+  algorithm: "deterministic_beam_search_with_exact_repair"
+  seed: 20261229
+  beam_width: 12
+  max_iterations: 30
+  max_evaluated_states: 800
+  time_limit_seconds: 60.0
+  max_exact_finalists: 8
+  tie_breaking: "total_weighted_score_asc, collections_count_asc, canonical_actions_lexical"
+  allow_duplicated_embedding: true
+  allow_embed_one: true
+  allow_embed_many: true
+
+uncertainty:
+  use_median_fallback_for_unreliable_emb_child_update: true
+  emb_child_update_fallback_ms: 0.7444
+  dup_update_rel_error_envelope: 0.9443   # Max observed val rel err from Phase 4 audit (seed=201)
+  read_lookup_rel_error_envelope: 0.3543  # Max observed val rel err from Phase 4 audit (seed=201)
+  read_embedded_rel_error_envelope: 0.1016
+  calibrated_fanout_range: [2, 200]
+  calibrated_doc_kb_range: [0.3516, 203.6719]
+  robust_penalty_mode: "reported_envelope_not_hidden_bias"
+
+hard_constraints:
+  bson_hard_limit_bytes: 16777216
+  max_nesting_depth: 100
+  enforce_primary_growth_scenario: "child_2x"
+  require_complete_lineage: true
+  require_fitting_only_inputs: true
