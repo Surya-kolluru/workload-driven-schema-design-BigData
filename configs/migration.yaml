@@ -1,0 +1,50 @@
+# Phase 6 Migration Engine Configuration
+# Project: Workload-Driven Embed/Reference Schema Design
+#
+# Execution mode: STAGED_BSON_SPOOL_SEQUENTIAL (safe for ~15.7 GB host RAM)
+# Source: MySQL 8.4.13 (catalog_ro read-only) -> D: atomic BSON spool -> Target: MongoDB 8.0.40 (mig_writer scoped)
+
+version: "1.0"
+execution_mode: "STAGED_BSON_SPOOL_SEQUENTIAL"
+
+paths:
+  spool_root: "runtime/tmp/bson_spool"
+  source_digests_root: "runtime/tmp/source_digests"
+  checkpoints_root: "runtime/tmp/migration_checkpoints"
+  artifacts_root: "artifacts/migration"
+
+resource_guardrails:
+  min_free_disk_gb: 10.0
+  min_free_ram_gb_warning: 1.5
+  cleanup_spool_after_verify: true
+  keep_spark_stopped: true
+  keep_general_log_off: true
+
+extraction:
+  parent_batch_size: 500
+  consistent_snapshot_read: true
+
+spool:
+  max_docs_per_batch: 500
+  max_bytes_per_batch: 8388608
+  hard_bson_limit_bytes: 16777216
+  max_nesting_depth: 100
+
+bulk_load:
+  write_concern_w: 1
+  write_concern_j: false
+  ordered: true
+  max_retries_per_batch: 2
+
+indexing:
+  policy_id: "UNIFORM_STRUCTURAL_AND_FK_POLICY_V1"
+  provision_workload_heldout_indexes: false
+
+validation:
+  level: "strict"
+  action: "error"
+
+target_naming:
+  prefix: "smig"
+  ownership_collection: "_smig_ownership"
+  scoped_app_user: "mig_writer"

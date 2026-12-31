@@ -1,0 +1,2340 @@
+{
+  "dataset": "sakila",
+  "snapshot_fingerprint": "88d90efbbc80717be6499eaeb93c03850b9e8bf568ad27cb1bb266cb1e79694b",
+  "strategy_id": "B1",
+  "strategy_name": "Integral Base-Paper Migration (TMSDRDND reconstruction)",
+  "strategy_version": "1.0.0-pdf-verified",
+  "uses_workload": false,
+  "deployable": true,
+  "production_ready": false,
+  "plan_validation_status": "PLAN_VALIDATION_PASS",
+  "structural_feasibility_status": "FEASIBLE_STRUCTURALLY",
+  "bson_feasibility_status": "EXACT_BSON_CHECK_PENDING",
+  "semantic_status": "SEMANTIC_TRANSFORMATION_PENDING",
+  "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+  "collections": [
+    {
+      "collection_name": "actor",
+      "root_table": "actor",
+      "source_tables": [
+        "actor"
+      ],
+      "primary_key_fields": [
+        "actor_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "actor_id",
+        "first_name",
+        "last_name",
+        "last_update"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_actor",
+          "keys": [
+            [
+              "actor_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_actor_last_name",
+          "keys": [
+            [
+              "last_name",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 200
+    },
+    {
+      "collection_name": "address",
+      "root_table": "address",
+      "source_tables": [
+        "address"
+      ],
+      "primary_key_fields": [
+        "address_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "address.customer[]",
+        "address.staff[]",
+        "address.store[]"
+      ],
+      "reference_fields": [
+        "city_id"
+      ],
+      "duplicated_fields": [
+        "customer.customer_id",
+        "customer.store_id",
+        "customer.first_name",
+        "customer.last_name",
+        "customer.email",
+        "customer.address_id",
+        "customer.active",
+        "customer.create_date",
+        "customer.last_update",
+        "staff.staff_id",
+        "staff.first_name",
+        "staff.last_name",
+        "staff.address_id",
+        "staff.picture",
+        "staff.email",
+        "staff.store_id",
+        "staff.active",
+        "staff.username",
+        "staff.password",
+        "staff.last_update",
+        "store.store_id",
+        "store.manager_staff_id",
+        "store.address_id",
+        "store.last_update"
+      ],
+      "required_fields": [
+        "address_id",
+        "address",
+        "district",
+        "city_id",
+        "phone",
+        "location",
+        "last_update"
+      ],
+      "nullable_fields": [
+        "address2",
+        "postal_code"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_address",
+          "keys": [
+            [
+              "address_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_fk_city_id",
+          "keys": [
+            [
+              "city_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_location",
+          "keys": [
+            [
+              "location",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 603
+    },
+    {
+      "collection_name": "category",
+      "root_table": "category",
+      "source_tables": [
+        "category"
+      ],
+      "primary_key_fields": [
+        "category_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "category_id",
+        "name",
+        "last_update"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_category",
+          "keys": [
+            [
+              "category_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 16
+    },
+    {
+      "collection_name": "city",
+      "root_table": "city",
+      "source_tables": [
+        "city"
+      ],
+      "primary_key_fields": [
+        "city_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "city.address[]"
+      ],
+      "reference_fields": [],
+      "duplicated_fields": [
+        "address.address_id",
+        "address.address",
+        "address.address2",
+        "address.district",
+        "address.city_id",
+        "address.postal_code",
+        "address.phone",
+        "address.location",
+        "address.last_update"
+      ],
+      "required_fields": [
+        "city_id",
+        "city",
+        "country_id",
+        "last_update"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_city",
+          "keys": [
+            [
+              "city_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_fk_country_id",
+          "keys": [
+            [
+              "country_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 600
+    },
+    {
+      "collection_name": "country",
+      "root_table": "country",
+      "source_tables": [
+        "city",
+        "country"
+      ],
+      "primary_key_fields": [
+        "country_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "country.city[]"
+      ],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "country_id",
+        "country",
+        "last_update"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_country",
+          "keys": [
+            [
+              "country_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 109
+    },
+    {
+      "collection_name": "customer",
+      "root_table": "customer",
+      "source_tables": [
+        "customer"
+      ],
+      "primary_key_fields": [
+        "customer_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "customer.payment[]",
+        "customer.rental[]"
+      ],
+      "reference_fields": [
+        "address_id",
+        "store_id"
+      ],
+      "duplicated_fields": [
+        "payment.payment_id",
+        "payment.customer_id",
+        "payment.staff_id",
+        "payment.rental_id",
+        "payment.amount",
+        "payment.payment_date",
+        "payment.last_update",
+        "rental.rental_id",
+        "rental.rental_date",
+        "rental.inventory_id",
+        "rental.customer_id",
+        "rental.return_date",
+        "rental.staff_id",
+        "rental.last_update"
+      ],
+      "required_fields": [
+        "customer_id",
+        "store_id",
+        "first_name",
+        "last_name",
+        "address_id",
+        "active",
+        "create_date"
+      ],
+      "nullable_fields": [
+        "email",
+        "last_update"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_customer",
+          "keys": [
+            [
+              "customer_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_fk_address_id",
+          "keys": [
+            [
+              "address_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_fk_store_id",
+          "keys": [
+            [
+              "store_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_last_name",
+          "keys": [
+            [
+              "last_name",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 599
+    },
+    {
+      "collection_name": "film",
+      "root_table": "film",
+      "source_tables": [
+        "film"
+      ],
+      "primary_key_fields": [
+        "film_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "film.inventory[]"
+      ],
+      "reference_fields": [
+        "language_id",
+        "original_language_id"
+      ],
+      "duplicated_fields": [
+        "inventory.inventory_id",
+        "inventory.film_id",
+        "inventory.store_id",
+        "inventory.last_update"
+      ],
+      "required_fields": [
+        "film_id",
+        "title",
+        "language_id",
+        "rental_duration",
+        "rental_rate",
+        "replacement_cost",
+        "last_update"
+      ],
+      "nullable_fields": [
+        "description",
+        "release_year",
+        "original_language_id",
+        "length",
+        "rating",
+        "special_features"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_film",
+          "keys": [
+            [
+              "film_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_fk_language_id",
+          "keys": [
+            [
+              "language_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_fk_original_language_id",
+          "keys": [
+            [
+              "original_language_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_title",
+          "keys": [
+            [
+              "title",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 1000
+    },
+    {
+      "collection_name": "film_actor",
+      "root_table": "film_actor",
+      "source_tables": [
+        "film_actor"
+      ],
+      "primary_key_fields": [
+        "actor_id",
+        "film_id"
+      ],
+      "composite_pk": true,
+      "embedded_paths": [],
+      "reference_fields": [
+        "actor_id",
+        "film_id"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "actor_id",
+        "film_id",
+        "last_update"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_film_actor",
+          "keys": [
+            [
+              "actor_id",
+              1
+            ],
+            [
+              "film_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_fk_film_id",
+          "keys": [
+            [
+              "film_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 5462
+    },
+    {
+      "collection_name": "film_category",
+      "root_table": "film_category",
+      "source_tables": [
+        "film_category"
+      ],
+      "primary_key_fields": [
+        "film_id",
+        "category_id"
+      ],
+      "composite_pk": true,
+      "embedded_paths": [],
+      "reference_fields": [
+        "category_id",
+        "film_id"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "film_id",
+        "category_id",
+        "last_update"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_film_category",
+          "keys": [
+            [
+              "film_id",
+              1
+            ],
+            [
+              "category_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "fk_film_category_category",
+          "keys": [
+            [
+              "category_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 1000
+    },
+    {
+      "collection_name": "film_text",
+      "root_table": "film_text",
+      "source_tables": [
+        "film_text"
+      ],
+      "primary_key_fields": [
+        "film_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "film_id",
+        "title"
+      ],
+      "nullable_fields": [
+        "description"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_film_text",
+          "keys": [
+            [
+              "film_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_title_description",
+          "keys": [
+            [
+              "title",
+              1
+            ],
+            [
+              "description",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 1000
+    },
+    {
+      "collection_name": "inventory",
+      "root_table": "inventory",
+      "source_tables": [
+        "inventory"
+      ],
+      "primary_key_fields": [
+        "inventory_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "inventory.rental[]"
+      ],
+      "reference_fields": [
+        "film_id",
+        "store_id"
+      ],
+      "duplicated_fields": [
+        "rental.rental_id",
+        "rental.rental_date",
+        "rental.inventory_id",
+        "rental.customer_id",
+        "rental.return_date",
+        "rental.staff_id",
+        "rental.last_update"
+      ],
+      "required_fields": [
+        "inventory_id",
+        "film_id",
+        "store_id",
+        "last_update"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_inventory",
+          "keys": [
+            [
+              "inventory_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_fk_film_id",
+          "keys": [
+            [
+              "film_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_store_id_film_id",
+          "keys": [
+            [
+              "store_id",
+              1
+            ],
+            [
+              "film_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 4581
+    },
+    {
+      "collection_name": "language",
+      "root_table": "language",
+      "source_tables": [
+        "language"
+      ],
+      "primary_key_fields": [
+        "language_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "language.film_by_language_id[]",
+        "language.film_by_original_language_id[]"
+      ],
+      "reference_fields": [],
+      "duplicated_fields": [
+        "film_by_language_id.film_id",
+        "film_by_language_id.title",
+        "film_by_language_id.description",
+        "film_by_language_id.release_year",
+        "film_by_language_id.language_id",
+        "film_by_language_id.original_language_id",
+        "film_by_language_id.rental_duration",
+        "film_by_language_id.rental_rate",
+        "film_by_language_id.length",
+        "film_by_language_id.replacement_cost",
+        "film_by_language_id.rating",
+        "film_by_language_id.special_features",
+        "film_by_language_id.last_update",
+        "film_by_original_language_id.film_id",
+        "film_by_original_language_id.title",
+        "film_by_original_language_id.description",
+        "film_by_original_language_id.release_year",
+        "film_by_original_language_id.language_id",
+        "film_by_original_language_id.original_language_id",
+        "film_by_original_language_id.rental_duration",
+        "film_by_original_language_id.rental_rate",
+        "film_by_original_language_id.length",
+        "film_by_original_language_id.replacement_cost",
+        "film_by_original_language_id.rating",
+        "film_by_original_language_id.special_features",
+        "film_by_original_language_id.last_update"
+      ],
+      "required_fields": [
+        "language_id",
+        "name",
+        "last_update"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_language",
+          "keys": [
+            [
+              "language_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 6
+    },
+    {
+      "collection_name": "payment",
+      "root_table": "payment",
+      "source_tables": [
+        "payment"
+      ],
+      "primary_key_fields": [
+        "payment_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [
+        "customer_id",
+        "rental_id",
+        "staff_id"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "payment_id",
+        "customer_id",
+        "staff_id",
+        "amount",
+        "payment_date"
+      ],
+      "nullable_fields": [
+        "rental_id",
+        "last_update"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_payment",
+          "keys": [
+            [
+              "payment_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "fk_payment_rental",
+          "keys": [
+            [
+              "rental_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_fk_customer_id",
+          "keys": [
+            [
+              "customer_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_fk_staff_id",
+          "keys": [
+            [
+              "staff_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 16044
+    },
+    {
+      "collection_name": "rental",
+      "root_table": "rental",
+      "source_tables": [
+        "rental"
+      ],
+      "primary_key_fields": [
+        "rental_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "rental.payment[]"
+      ],
+      "reference_fields": [
+        "customer_id",
+        "inventory_id",
+        "staff_id"
+      ],
+      "duplicated_fields": [
+        "payment.payment_id",
+        "payment.customer_id",
+        "payment.staff_id",
+        "payment.rental_id",
+        "payment.amount",
+        "payment.payment_date",
+        "payment.last_update"
+      ],
+      "required_fields": [
+        "rental_id",
+        "rental_date",
+        "inventory_id",
+        "customer_id",
+        "staff_id",
+        "last_update"
+      ],
+      "nullable_fields": [
+        "return_date"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_rental",
+          "keys": [
+            [
+              "rental_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_fk_customer_id",
+          "keys": [
+            [
+              "customer_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_fk_inventory_id",
+          "keys": [
+            [
+              "inventory_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_fk_staff_id",
+          "keys": [
+            [
+              "staff_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "rental_date",
+          "keys": [
+            [
+              "rental_date",
+              1
+            ],
+            [
+              "inventory_id",
+              1
+            ],
+            [
+              "customer_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 16044
+    },
+    {
+      "collection_name": "staff",
+      "root_table": "staff",
+      "source_tables": [
+        "staff"
+      ],
+      "primary_key_fields": [
+        "staff_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "staff.payment[]",
+        "staff.rental[]"
+      ],
+      "reference_fields": [
+        "address_id",
+        "store_id"
+      ],
+      "duplicated_fields": [
+        "payment.payment_id",
+        "payment.customer_id",
+        "payment.staff_id",
+        "payment.rental_id",
+        "payment.amount",
+        "payment.payment_date",
+        "payment.last_update",
+        "rental.rental_id",
+        "rental.rental_date",
+        "rental.inventory_id",
+        "rental.customer_id",
+        "rental.return_date",
+        "rental.staff_id",
+        "rental.last_update"
+      ],
+      "required_fields": [
+        "staff_id",
+        "first_name",
+        "last_name",
+        "address_id",
+        "store_id",
+        "active",
+        "username",
+        "last_update"
+      ],
+      "nullable_fields": [
+        "picture",
+        "email",
+        "password"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_staff",
+          "keys": [
+            [
+              "staff_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_fk_address_id",
+          "keys": [
+            [
+              "address_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_fk_store_id",
+          "keys": [
+            [
+              "store_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 2
+    },
+    {
+      "collection_name": "store",
+      "root_table": "store",
+      "source_tables": [
+        "store"
+      ],
+      "primary_key_fields": [
+        "store_id"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "store.customer[]",
+        "store.inventory[]"
+      ],
+      "reference_fields": [
+        "address_id",
+        "manager_staff_id"
+      ],
+      "duplicated_fields": [
+        "customer.customer_id",
+        "customer.store_id",
+        "customer.first_name",
+        "customer.last_name",
+        "customer.email",
+        "customer.address_id",
+        "customer.active",
+        "customer.create_date",
+        "customer.last_update",
+        "inventory.inventory_id",
+        "inventory.film_id",
+        "inventory.store_id",
+        "inventory.last_update"
+      ],
+      "required_fields": [
+        "store_id",
+        "manager_staff_id",
+        "address_id",
+        "last_update"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_store",
+          "keys": [
+            [
+              "store_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_fk_address_id",
+          "keys": [
+            [
+              "address_id",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_unique_manager",
+          "keys": [
+            [
+              "manager_staff_id",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 2
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "rel_address_to_city_9e4e624714",
+      "parent_table": "city",
+      "child_table": "address",
+      "fk_columns": [
+        "city_id"
+      ],
+      "referenced_columns": [
+        "city_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'city' embeds 'address[]' AND 'address' collection references 'city'",
+      "target_collection": "city",
+      "target_field_path": "city.address[]",
+      "duplicated_source_fields": [
+        "address_id",
+        "address",
+        "address2",
+        "district",
+        "city_id",
+        "postal_code",
+        "phone",
+        "location",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=2 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_city_to_country_47cd5fd9e7",
+      "parent_table": "country",
+      "child_table": "city",
+      "fk_columns": [
+        "country_id"
+      ],
+      "referenced_columns": [
+        "country_id"
+      ],
+      "mapping_type": "EMBED_MANY",
+      "ownership_direction": "parent_embeds_child_array",
+      "physical_representation": "'country' embeds array of 'city' documents (1 collection)",
+      "target_collection": "country",
+      "target_field_path": "country.city[]",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R3",
+      "rule_classification": "DIRECTLY_SPECIFIED",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R3 (Fig. 26, p. 17): 1:N with isolated 'one' side (degree=1) -> EMBED_MANY."
+    },
+    {
+      "relationship_id": "rel_customer_to_address_71a7e5d7c4",
+      "parent_table": "address",
+      "child_table": "customer",
+      "fk_columns": [
+        "address_id"
+      ],
+      "referenced_columns": [
+        "address_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'address' embeds 'customer[]' AND 'customer' collection references 'address'",
+      "target_collection": "address",
+      "target_field_path": "address.customer[]",
+      "duplicated_source_fields": [
+        "customer_id",
+        "store_id",
+        "first_name",
+        "last_name",
+        "email",
+        "address_id",
+        "active",
+        "create_date",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=4 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_customer_to_store_2029254fd2",
+      "parent_table": "store",
+      "child_table": "customer",
+      "fk_columns": [
+        "store_id"
+      ],
+      "referenced_columns": [
+        "store_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'store' embeds 'customer[]' AND 'customer' collection references 'store'",
+      "target_collection": "store",
+      "target_field_path": "store.customer[]",
+      "duplicated_source_fields": [
+        "customer_id",
+        "store_id",
+        "first_name",
+        "last_name",
+        "email",
+        "address_id",
+        "active",
+        "create_date",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=5 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_film_actor_to_actor_97bef0df17",
+      "parent_table": "actor",
+      "child_table": "film_actor",
+      "fk_columns": [
+        "actor_id"
+      ],
+      "referenced_columns": [
+        "actor_id"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'film_actor' preserved (has non-FK attributes omitted by Fig. 24)",
+      "target_collection": "film_actor",
+      "target_field_path": "film_actor.actor_id",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "BP_REL_R1",
+      "rule_classification": "IMPLEMENTATION_ADAPTATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "R1 (Fig. 24, p. 16) specifies bidirectional reference arrays omitting junction attributes; adapted to ASSOCIATION_COLLECTION to preserve non-key attributes on 'film_actor'."
+    },
+    {
+      "relationship_id": "rel_film_actor_to_film_8a832e1634",
+      "parent_table": "film",
+      "child_table": "film_actor",
+      "fk_columns": [
+        "film_id"
+      ],
+      "referenced_columns": [
+        "film_id"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'film_actor' preserved (has non-FK attributes omitted by Fig. 24)",
+      "target_collection": "film_actor",
+      "target_field_path": "film_actor.film_id",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "BP_REL_R1",
+      "rule_classification": "IMPLEMENTATION_ADAPTATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "R1 (Fig. 24, p. 16) specifies bidirectional reference arrays omitting junction attributes; adapted to ASSOCIATION_COLLECTION to preserve non-key attributes on 'film_actor'."
+    },
+    {
+      "relationship_id": "rel_film_category_to_category_4a0dcdf81c",
+      "parent_table": "category",
+      "child_table": "film_category",
+      "fk_columns": [
+        "category_id"
+      ],
+      "referenced_columns": [
+        "category_id"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'film_category' preserved (has non-FK attributes omitted by Fig. 24)",
+      "target_collection": "film_category",
+      "target_field_path": "film_category.category_id",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "BP_REL_R1",
+      "rule_classification": "IMPLEMENTATION_ADAPTATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "R1 (Fig. 24, p. 16) specifies bidirectional reference arrays omitting junction attributes; adapted to ASSOCIATION_COLLECTION to preserve non-key attributes on 'film_category'."
+    },
+    {
+      "relationship_id": "rel_film_category_to_film_b58e69002a",
+      "parent_table": "film",
+      "child_table": "film_category",
+      "fk_columns": [
+        "film_id"
+      ],
+      "referenced_columns": [
+        "film_id"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'film_category' preserved (has non-FK attributes omitted by Fig. 24)",
+      "target_collection": "film_category",
+      "target_field_path": "film_category.film_id",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "BP_REL_R1",
+      "rule_classification": "IMPLEMENTATION_ADAPTATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "R1 (Fig. 24, p. 16) specifies bidirectional reference arrays omitting junction attributes; adapted to ASSOCIATION_COLLECTION to preserve non-key attributes on 'film_category'."
+    },
+    {
+      "relationship_id": "rel_film_to_language_2ec042875c",
+      "parent_table": "language",
+      "child_table": "film",
+      "fk_columns": [
+        "language_id"
+      ],
+      "referenced_columns": [
+        "language_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'language' embeds 'film_by_language_id[]' AND 'film' collection references 'language'",
+      "target_collection": "language",
+      "target_field_path": "language.film_by_language_id[]",
+      "duplicated_source_fields": [
+        "film_id",
+        "title",
+        "description",
+        "release_year",
+        "language_id",
+        "original_language_id",
+        "rental_duration",
+        "rental_rate",
+        "length",
+        "replacement_cost",
+        "rating",
+        "special_features",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=2 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_film_to_language_6e567b689c",
+      "parent_table": "language",
+      "child_table": "film",
+      "fk_columns": [
+        "original_language_id"
+      ],
+      "referenced_columns": [
+        "language_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'language' embeds 'film_by_original_language_id[]' AND 'film' collection references 'language'",
+      "target_collection": "language",
+      "target_field_path": "language.film_by_original_language_id[]",
+      "duplicated_source_fields": [
+        "film_id",
+        "title",
+        "description",
+        "release_year",
+        "language_id",
+        "original_language_id",
+        "rental_duration",
+        "rental_rate",
+        "length",
+        "replacement_cost",
+        "rating",
+        "special_features",
+        "last_update"
+      ],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=2 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_inventory_to_film_35c9ca8405",
+      "parent_table": "film",
+      "child_table": "inventory",
+      "fk_columns": [
+        "film_id"
+      ],
+      "referenced_columns": [
+        "film_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'film' embeds 'inventory[]' AND 'inventory' collection references 'film'",
+      "target_collection": "film",
+      "target_field_path": "film.inventory[]",
+      "duplicated_source_fields": [
+        "inventory_id",
+        "film_id",
+        "store_id",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=5 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_inventory_to_store_5230b6afe1",
+      "parent_table": "store",
+      "child_table": "inventory",
+      "fk_columns": [
+        "store_id"
+      ],
+      "referenced_columns": [
+        "store_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'store' embeds 'inventory[]' AND 'inventory' collection references 'store'",
+      "target_collection": "store",
+      "target_field_path": "store.inventory[]",
+      "duplicated_source_fields": [
+        "inventory_id",
+        "film_id",
+        "store_id",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=5 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_payment_to_customer_078ae1d5ea",
+      "parent_table": "customer",
+      "child_table": "payment",
+      "fk_columns": [
+        "customer_id"
+      ],
+      "referenced_columns": [
+        "customer_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'customer' embeds 'payment[]' AND 'payment' collection references 'customer'",
+      "target_collection": "customer",
+      "target_field_path": "customer.payment[]",
+      "duplicated_source_fields": [
+        "payment_id",
+        "customer_id",
+        "staff_id",
+        "rental_id",
+        "amount",
+        "payment_date",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=4 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_payment_to_rental_a84a5b74f4",
+      "parent_table": "rental",
+      "child_table": "payment",
+      "fk_columns": [
+        "rental_id"
+      ],
+      "referenced_columns": [
+        "rental_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'rental' embeds 'payment[]' AND 'payment' collection references 'rental'",
+      "target_collection": "rental",
+      "target_field_path": "rental.payment[]",
+      "duplicated_source_fields": [
+        "payment_id",
+        "customer_id",
+        "staff_id",
+        "rental_id",
+        "amount",
+        "payment_date",
+        "last_update"
+      ],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=4 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_payment_to_staff_4ac0016aff",
+      "parent_table": "staff",
+      "child_table": "payment",
+      "fk_columns": [
+        "staff_id"
+      ],
+      "referenced_columns": [
+        "staff_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'staff' embeds 'payment[]' AND 'payment' collection references 'staff'",
+      "target_collection": "staff",
+      "target_field_path": "staff.payment[]",
+      "duplicated_source_fields": [
+        "payment_id",
+        "customer_id",
+        "staff_id",
+        "rental_id",
+        "amount",
+        "payment_date",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=5 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_rental_to_customer_7101a074f7",
+      "parent_table": "customer",
+      "child_table": "rental",
+      "fk_columns": [
+        "customer_id"
+      ],
+      "referenced_columns": [
+        "customer_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'customer' embeds 'rental[]' AND 'rental' collection references 'customer'",
+      "target_collection": "customer",
+      "target_field_path": "customer.rental[]",
+      "duplicated_source_fields": [
+        "rental_id",
+        "rental_date",
+        "inventory_id",
+        "customer_id",
+        "return_date",
+        "staff_id",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=4 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_rental_to_inventory_e2c422d220",
+      "parent_table": "inventory",
+      "child_table": "rental",
+      "fk_columns": [
+        "inventory_id"
+      ],
+      "referenced_columns": [
+        "inventory_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'inventory' embeds 'rental[]' AND 'rental' collection references 'inventory'",
+      "target_collection": "inventory",
+      "target_field_path": "inventory.rental[]",
+      "duplicated_source_fields": [
+        "rental_id",
+        "rental_date",
+        "inventory_id",
+        "customer_id",
+        "return_date",
+        "staff_id",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=3 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_rental_to_staff_cdd6940cee",
+      "parent_table": "staff",
+      "child_table": "rental",
+      "fk_columns": [
+        "staff_id"
+      ],
+      "referenced_columns": [
+        "staff_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'staff' embeds 'rental[]' AND 'rental' collection references 'staff'",
+      "target_collection": "staff",
+      "target_field_path": "staff.rental[]",
+      "duplicated_source_fields": [
+        "rental_id",
+        "rental_date",
+        "inventory_id",
+        "customer_id",
+        "return_date",
+        "staff_id",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=5 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_staff_to_address_951c3c6e73",
+      "parent_table": "address",
+      "child_table": "staff",
+      "fk_columns": [
+        "address_id"
+      ],
+      "referenced_columns": [
+        "address_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'address' embeds 'staff[]' AND 'staff' collection references 'address'",
+      "target_collection": "address",
+      "target_field_path": "address.staff[]",
+      "duplicated_source_fields": [
+        "staff_id",
+        "first_name",
+        "last_name",
+        "address_id",
+        "picture",
+        "email",
+        "store_id",
+        "active",
+        "username",
+        "password",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=4 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_staff_to_store_d111cf3e11",
+      "parent_table": "store",
+      "child_table": "staff",
+      "fk_columns": [
+        "store_id"
+      ],
+      "referenced_columns": [
+        "store_id"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "cycle break: 'staff' references 'store'",
+      "target_collection": "store",
+      "target_field_path": "staff.store_id",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "IMPLEMENTATION_ADAPTATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "R4 (Fig. 27, p. 17) duplicates embedding, but cyclic FK requires REFERENCE cycle break."
+    },
+    {
+      "relationship_id": "rel_store_to_address_1cdf485a37",
+      "parent_table": "address",
+      "child_table": "store",
+      "fk_columns": [
+        "address_id"
+      ],
+      "referenced_columns": [
+        "address_id"
+      ],
+      "mapping_type": "DUPLICATED_EMBEDDING",
+      "ownership_direction": "parent_embeds_child_array_plus_child_collection_ref",
+      "physical_representation": "2 collections (Fig. 27): 'address' embeds 'store[]' AND 'store' collection references 'address'",
+      "target_collection": "address",
+      "target_field_path": "address.store[]",
+      "duplicated_source_fields": [
+        "store_id",
+        "manager_staff_id",
+        "address_id",
+        "last_update"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R4",
+      "rule_classification": "INTERPRETED_FROM_EXAMPLE",
+      "feasibility_status": "EXACT_BSON_CHECK_PENDING",
+      "rationale": "R4 (Fig. 27, p. 17): connected 'one' side (degree=4 > 1) -> DUPLICATED_EMBEDDING (parent embeds child array + separate child collection referencing parent)."
+    },
+    {
+      "relationship_id": "rel_store_to_staff_ded9b395d6",
+      "parent_table": "staff",
+      "child_table": "store",
+      "fk_columns": [
+        "manager_staff_id"
+      ],
+      "referenced_columns": [
+        "staff_id"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "cycle break: 'store' references 'staff'",
+      "target_collection": "staff",
+      "target_field_path": "store.manager_staff_id",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "BP_REL_R2",
+      "rule_classification": "IMPLEMENTATION_ADAPTATION",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "R2 (Fig. 25, p. 16) embeds 1:1, but mutual cycle requires REFERENCE adaptation."
+    }
+  ],
+  "lineage": [
+    {
+      "source_table": "actor",
+      "source_columns": [
+        "actor_id",
+        "first_name",
+        "last_name",
+        "last_update"
+      ],
+      "target_collections": [
+        "actor"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "address",
+      "source_columns": [
+        "address_id",
+        "address",
+        "address2",
+        "district",
+        "city_id",
+        "postal_code",
+        "phone",
+        "location",
+        "last_update"
+      ],
+      "target_collections": [
+        "address",
+        "city"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "category",
+      "source_columns": [
+        "category_id",
+        "name",
+        "last_update"
+      ],
+      "target_collections": [
+        "category"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "city",
+      "source_columns": [
+        "city_id",
+        "city",
+        "country_id",
+        "last_update"
+      ],
+      "target_collections": [
+        "city",
+        "country"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "country",
+      "source_columns": [
+        "country_id",
+        "country",
+        "last_update"
+      ],
+      "target_collections": [
+        "country"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "customer",
+      "source_columns": [
+        "customer_id",
+        "store_id",
+        "first_name",
+        "last_name",
+        "email",
+        "address_id",
+        "active",
+        "create_date",
+        "last_update"
+      ],
+      "target_collections": [
+        "address",
+        "customer",
+        "store"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "film",
+      "source_columns": [
+        "film_id",
+        "title",
+        "description",
+        "release_year",
+        "language_id",
+        "original_language_id",
+        "rental_duration",
+        "rental_rate",
+        "length",
+        "replacement_cost",
+        "rating",
+        "special_features",
+        "last_update"
+      ],
+      "target_collections": [
+        "film",
+        "language"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "film_actor",
+      "source_columns": [
+        "actor_id",
+        "film_id",
+        "last_update"
+      ],
+      "target_collections": [
+        "film_actor"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "film_category",
+      "source_columns": [
+        "film_id",
+        "category_id",
+        "last_update"
+      ],
+      "target_collections": [
+        "film_category"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "film_text",
+      "source_columns": [
+        "film_id",
+        "title",
+        "description"
+      ],
+      "target_collections": [
+        "film_text"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "inventory",
+      "source_columns": [
+        "inventory_id",
+        "film_id",
+        "store_id",
+        "last_update"
+      ],
+      "target_collections": [
+        "film",
+        "inventory",
+        "store"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "language",
+      "source_columns": [
+        "language_id",
+        "name",
+        "last_update"
+      ],
+      "target_collections": [
+        "language"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "payment",
+      "source_columns": [
+        "payment_id",
+        "customer_id",
+        "staff_id",
+        "rental_id",
+        "amount",
+        "payment_date",
+        "last_update"
+      ],
+      "target_collections": [
+        "customer",
+        "payment",
+        "rental",
+        "staff"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "rental",
+      "source_columns": [
+        "rental_id",
+        "rental_date",
+        "inventory_id",
+        "customer_id",
+        "return_date",
+        "staff_id",
+        "last_update"
+      ],
+      "target_collections": [
+        "customer",
+        "inventory",
+        "rental",
+        "staff"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "staff",
+      "source_columns": [
+        "staff_id",
+        "first_name",
+        "last_name",
+        "address_id",
+        "picture",
+        "email",
+        "store_id",
+        "active",
+        "username",
+        "password",
+        "last_update"
+      ],
+      "target_collections": [
+        "address",
+        "staff"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "store",
+      "source_columns": [
+        "store_id",
+        "manager_staff_id",
+        "address_id",
+        "last_update"
+      ],
+      "target_collections": [
+        "address",
+        "store"
+      ],
+      "represented": true,
+      "notes": ""
+    }
+  ],
+  "special_type_notes": [
+    {
+      "table": "actor",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "address",
+      "column": "location",
+      "source_type": "geometry",
+      "flags": [
+        "SPATIAL"
+      ],
+      "handling_note": "Map GEOMETRY to GeoJSON Point/Geometry (Phase 6)"
+    },
+    {
+      "table": "address",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "category",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "city",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "country",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "customer",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "film",
+      "column": "description",
+      "source_type": "text",
+      "flags": [
+        "TEXT"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    },
+    {
+      "table": "film",
+      "column": "release_year",
+      "source_type": "year",
+      "flags": [
+        "YEAR"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    },
+    {
+      "table": "film",
+      "column": "rental_rate",
+      "source_type": "decimal(4,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "film",
+      "column": "replacement_cost",
+      "source_type": "decimal(5,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "film",
+      "column": "rating",
+      "source_type": "enum('G','PG','PG-13','R','NC-17')",
+      "flags": [
+        "ENUM"
+      ],
+      "handling_note": "Map ENUM/SET to string / string array with $jsonSchema enum validator"
+    },
+    {
+      "table": "film",
+      "column": "special_features",
+      "source_type": "set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')",
+      "flags": [
+        "SET"
+      ],
+      "handling_note": "Map ENUM/SET to string / string array with $jsonSchema enum validator"
+    },
+    {
+      "table": "film",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "film_actor",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "film_category",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "film_text",
+      "column": "description",
+      "source_type": "text",
+      "flags": [
+        "TEXT"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    },
+    {
+      "table": "inventory",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "language",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "payment",
+      "column": "amount",
+      "source_type": "decimal(5,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "payment",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "rental",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "staff",
+      "column": "picture",
+      "source_type": "blob",
+      "flags": [
+        "BINARY_OR_BLOB"
+      ],
+      "handling_note": "Map BLOB to BSON BinData; verify 16,777,216 B limit in Phase 5"
+    },
+    {
+      "table": "staff",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    },
+    {
+      "table": "store",
+      "column": "last_update",
+      "source_type": "timestamp",
+      "flags": [
+        "AUTO_UPDATED_TIMESTAMP"
+      ],
+      "handling_note": "Store UTC BSON Date; update-time trigger is application-managed"
+    }
+  ],
+  "deferred_semantic_requirements": [
+    "VIEWS_DEFERRED:7 (MongoDB createView / aggregation pipelines in Phase 6)",
+    "BP_STRUCT_NULL: Table 2 (p. 10) suggests omitting NULL fields; Phase 6/7 tracks explicit NULL vs omitted semantics.",
+    "BP_STRUCT_CONSTR: Mongoose validators approximated via MongoDB $jsonSchema, unique indexes, and Python app-layer checks.",
+    "BP_SEM_JOIN: Iterative restriction JS join script (p. 21) superseded by hand-written MQL $lookup evaluation (Phase 7)."
+  ],
+  "unsupported_features": [],
+  "infeasibility_diagnostics": [],
+  "decision_notes": [
+    "Reconstructed directly from Erraji, Maizate & Ouzzif (2023), DOI 10.46481/jnsps.2023.1089 (PDF verified).",
+    "Paper conclusion (p. 23) leaves executable implementation as future work; B1 records every adaptation explicitly."
+  ]
+}

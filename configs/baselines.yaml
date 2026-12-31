@@ -1,0 +1,41 @@
+# Baseline schema strategy configuration (workload-blind)
+# Project: Workload-Driven Embed/Reference Schema Design
+
+version: "1.0"
+
+b1_integral:
+  strategy_id: "B1"
+  name: "Integral Base-Paper Migration (TMSDRDND reconstruction)"
+  paper_doi: "10.46481/jnsps.2023.1089"
+  version: "1.0.0-pdf-verified"
+  preserve_junction_payload_via_assoc: true
+  null_policy: "PRESERVE_EXPLICIT_NULL_WITH_PAPER_OMIT_NOTE"
+  uses_workload: false
+
+b2_structure_driven:
+  strategy_id: "B2"
+  name: "Structure-Driven FK-Topology Heuristic"
+  version: "1.0.0"
+  # Frozen structural thresholds (independent of held-out evaluation)
+  embed_max_fanout: 10
+  embed_max_child_avg_payload_bytes: 512.0
+  embed_1to1_acyclic: true
+  junction_strategy: "ASSOCIATION_COLLECTION"
+  shared_entity_strategy: "REFERENCE"
+  self_reference_strategy: "REFERENCE"
+  cycle_strategy: "REFERENCE"
+  uses_workload: false
+
+b3_all_embedded:
+  strategy_id: "B3"
+  name: "All-Embedded (strict; explicit infeasibility reporting)"
+  version: "1.0.0"
+  allow_silent_reference_fallback: false
+  uses_workload: false
+
+b4_all_referenced:
+  strategy_id: "B4"
+  name: "All-Referenced (normalized 1-table -> 1-collection)"
+  version: "1.0.0"
+  null_policy: "EXPLICIT_NULL_FIELD"
+  uses_workload: false
