@@ -31,7 +31,9 @@ data/*
 !data/workloads/
 !data/workloads/schedules/
 checkpoints/
-*bson_spool*
+*bson_spool*/
+**/bson_spool/
+*.bsonbatch
 *.zip
 *.tar.gz
 *.msi
