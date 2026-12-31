@@ -1,0 +1,83 @@
+{
+  "generated_at_utc": "2026-12-29T06:08:39.319470+00:00",
+  "status": "READY_FOR_PHASE7",
+  "eligible_logical_targets_count": 28,
+  "infeasible_b3_excluded": [
+    "northwind/B3",
+    "sakila/B3",
+    "tpch_sf001/B3",
+    "tpch_sf01/B3"
+  ],
+  "heldout_b5_mappings": [
+    {
+      "dataset": "northwind",
+      "heldout_workload_tag": "read_heavy_heldout",
+      "selected_deployment_plan": "northwind/B5_read_heavy_fitting",
+      "physical_target_id": "northwind_b5_read_c244cf",
+      "target_db_name": "smig_nw_b5_read_c244cf_d96cde",
+      "plan_sha256": "78f873a3c313205c86ede312b6f06b29a6e09e608027790e271653fd345373c2",
+      "physical_fingerprint": "c244cfcfc13b72964305e12064e8fd4dcabeca5447529313189d1f150dbadcc1",
+      "ready_for_phase7": true
+    },
+    {
+      "dataset": "sakila",
+      "heldout_workload_tag": "read_heavy_heldout",
+      "selected_deployment_plan": "sakila/B5_read_heavy_fitting",
+      "physical_target_id": "sakila_b5_read_5ad983",
+      "target_db_name": "smig_sak_b5_read_5ad983_88d90e",
+      "plan_sha256": "bd506792b93b2aa70d5c06d28226a28d051628f7d5deba7a3f58bb47a07648f4",
+      "physical_fingerprint": "5ad9834038a41db993c967a50d507e1002bb27042febd6231e19e3aa703cde54",
+      "ready_for_phase7": true
+    },
+    {
+      "dataset": "tpch_sf001",
+      "heldout_workload_tag": "read_heavy_heldout",
+      "selected_deployment_plan": "tpch_sf001/B5_read_heavy_fitting",
+      "physical_target_id": "tpch_sf001_b5_read_ffaf10",
+      "target_db_name": "smig_t001_b5_read_ffaf10_04365f",
+      "plan_sha256": "1cbddbb91d24fbdb08a7d761d4e468951cea30a0575f487d27d9526527133e4b",
+      "physical_fingerprint": "ffaf1001f231be4073a59d44c904be3cf5f747992ae9c4df4fe136dafd74a3c8",
+      "ready_for_phase7": true
+    },
+    {
+      "dataset": "tpch_sf01",
+      "heldout_workload_tag": "read_heavy_heldout",
+      "selected_deployment_plan": "tpch_sf01/B5_read_heavy_fitting",
+      "physical_target_id": "tpch_sf01_b5_anal_f9c8c0",
+      "target_db_name": "smig_t01_b5_anal_f9c8c0_cb9f61",
+      "plan_sha256": "4921a1fe03c97ce3f549edce22355150ba7a1b904ea341593dc0ee8fa23b5a17",
+      "physical_fingerprint": "f9c8c08040cc5dd2ae773c2ee60a98af8310f8892f27d967e7bd0fe5fd00b8e1",
+      "ready_for_phase7": true
+    }
+  ],
+  "logical_to_target_db": {
+    "northwind/B1": "smig_nw_b1_2de52b_d96cde",
+    "northwind/B2": "smig_nw_b2_5a35d7_d96cde",
+    "northwind/B4": "smig_nw_b4_5a35d7_d96cde",
+    "northwind/B5_analytical_fitting": "smig_nw_b5_anal_0185e0_d96cde",
+    "northwind/B5_balanced_fitting": "smig_nw_b5_bala_33176d_d96cde",
+    "northwind/B5_read_heavy_fitting": "smig_nw_b5_read_c244cf_d96cde",
+    "northwind/B5_write_heavy_fitting": "smig_nw_b5_bala_33176d_d96cde",
+    "sakila/B1": "smig_sak_b1_101fd0_88d90e",
+    "sakila/B2": "smig_sak_b2_ca85fb_88d90e",
+    "sakila/B4": "smig_sak_b4_ca85fb_88d90e",
+    "sakila/B5_analytical_fitting": "smig_sak_b5_anal_587285_88d90e",
+    "sakila/B5_balanced_fitting": "smig_sak_b5_bala_630a7a_88d90e",
+    "sakila/B5_read_heavy_fitting": "smig_sak_b5_read_5ad983_88d90e",
+    "sakila/B5_write_heavy_fitting": "smig_sak_b5_read_5ad983_88d90e",
+    "tpch_sf001/B1": "smig_t001_b1_f13ad8_04365f",
+    "tpch_sf001/B2": "smig_t001_b24_52cb68_04365f",
+    "tpch_sf001/B4": "smig_t001_b24_52cb68_04365f",
+    "tpch_sf001/B5_analytical_fitting": "smig_t001_b5_anal_30b0d6_04365f",
+    "tpch_sf001/B5_balanced_fitting": "smig_t001_b5_bala_1e5f0e_04365f",
+    "tpch_sf001/B5_read_heavy_fitting": "smig_t001_b5_read_ffaf10_04365f",
+    "tpch_sf001/B5_write_heavy_fitting": "smig_t001_b5_bala_1e5f0e_04365f",
+    "tpch_sf01/B1": "smig_t01_b1_0cb3a1_cb9f61",
+    "tpch_sf01/B2": "smig_t01_b24_46176e_cb9f61",
+    "tpch_sf01/B4": "smig_t01_b24_46176e_cb9f61",
+    "tpch_sf01/B5_analytical_fitting": "smig_t01_b5_anal_f9c8c0_cb9f61",
+    "tpch_sf01/B5_balanced_fitting": "smig_t01_b5_anal_f9c8c0_cb9f61",
+    "tpch_sf01/B5_read_heavy_fitting": "smig_t01_b5_anal_f9c8c0_cb9f61",
+    "tpch_sf01/B5_write_heavy_fitting": "smig_t01_b5_anal_f9c8c0_cb9f61"
+  }
+}

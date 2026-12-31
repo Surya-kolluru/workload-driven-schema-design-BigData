@@ -1,0 +1,997 @@
+{
+  "dataset": "tpch_sf01",
+  "snapshot_fingerprint": "cb9f612e6a16c526b86dbdc76a5afada6bdbf41b3d60e5ab4da5a2cc3863a891",
+  "strategy_id": "B4",
+  "strategy_name": "All-Referenced (normalized 1-table -> 1-collection)",
+  "strategy_version": "1.0.0",
+  "uses_workload": false,
+  "deployable": true,
+  "production_ready": false,
+  "plan_validation_status": "PLAN_VALIDATION_PASS",
+  "structural_feasibility_status": "FEASIBLE_STRUCTURALLY",
+  "bson_feasibility_status": "EXACT_BSON_CHECK_PENDING",
+  "semantic_status": "SEMANTIC_TRANSFORMATION_PENDING",
+  "feasibility_status": "FEASIBLE_STRUCTURALLY",
+  "collections": [
+    {
+      "collection_name": "customer",
+      "root_table": "customer",
+      "source_tables": [
+        "customer"
+      ],
+      "primary_key_fields": [
+        "c_custkey"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [
+        "c_nationkey"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "c_custkey",
+        "c_name",
+        "c_address",
+        "c_nationkey",
+        "c_phone",
+        "c_acctbal",
+        "c_mktsegment",
+        "c_comment"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_customer",
+          "keys": [
+            [
+              "c_custkey",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_c_nationkey",
+          "keys": [
+            [
+              "c_nationkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_customer_c_nationkey",
+          "keys": [
+            [
+              "c_nationkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'customer' to 'nation'"
+        }
+      ],
+      "estimated_doc_count": 15000
+    },
+    {
+      "collection_name": "lineitem",
+      "root_table": "lineitem",
+      "source_tables": [
+        "lineitem"
+      ],
+      "primary_key_fields": [
+        "l_orderkey",
+        "l_linenumber"
+      ],
+      "composite_pk": true,
+      "embedded_paths": [],
+      "reference_fields": [
+        "l_orderkey",
+        "l_partkey,l_suppkey"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "l_orderkey",
+        "l_partkey",
+        "l_suppkey",
+        "l_linenumber",
+        "l_quantity",
+        "l_extendedprice",
+        "l_discount",
+        "l_tax",
+        "l_returnflag",
+        "l_linestatus",
+        "l_shipdate",
+        "l_commitdate",
+        "l_receiptdate",
+        "l_shipinstruct",
+        "l_shipmode",
+        "l_comment"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_lineitem",
+          "keys": [
+            [
+              "l_orderkey",
+              1
+            ],
+            [
+              "l_linenumber",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_l_partsupp",
+          "keys": [
+            [
+              "l_partkey",
+              1
+            ],
+            [
+              "l_suppkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_l_shipdate",
+          "keys": [
+            [
+              "l_shipdate",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_lineitem_l_orderkey",
+          "keys": [
+            [
+              "l_orderkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'lineitem' to 'orders'"
+        },
+        {
+          "name": "ix_fk_lineitem_l_partkey_l_suppkey",
+          "keys": [
+            [
+              "l_partkey",
+              1
+            ],
+            [
+              "l_suppkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'lineitem' to 'partsupp'"
+        }
+      ],
+      "estimated_doc_count": 600572
+    },
+    {
+      "collection_name": "nation",
+      "root_table": "nation",
+      "source_tables": [
+        "nation"
+      ],
+      "primary_key_fields": [
+        "n_nationkey"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [
+        "n_regionkey"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "n_nationkey",
+        "n_name",
+        "n_regionkey"
+      ],
+      "nullable_fields": [
+        "n_comment"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_nation",
+          "keys": [
+            [
+              "n_nationkey",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_n_regionkey",
+          "keys": [
+            [
+              "n_regionkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_nation_n_regionkey",
+          "keys": [
+            [
+              "n_regionkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'nation' to 'region'"
+        }
+      ],
+      "estimated_doc_count": 25
+    },
+    {
+      "collection_name": "orders",
+      "root_table": "orders",
+      "source_tables": [
+        "orders"
+      ],
+      "primary_key_fields": [
+        "o_orderkey"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [
+        "o_custkey"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "o_orderkey",
+        "o_custkey",
+        "o_orderstatus",
+        "o_totalprice",
+        "o_orderdate",
+        "o_orderpriority",
+        "o_clerk",
+        "o_shippriority",
+        "o_comment"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_orders",
+          "keys": [
+            [
+              "o_orderkey",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_o_custkey",
+          "keys": [
+            [
+              "o_custkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_o_orderdate",
+          "keys": [
+            [
+              "o_orderdate",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_orders_o_custkey",
+          "keys": [
+            [
+              "o_custkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'orders' to 'customer'"
+        }
+      ],
+      "estimated_doc_count": 150000
+    },
+    {
+      "collection_name": "part",
+      "root_table": "part",
+      "source_tables": [
+        "part"
+      ],
+      "primary_key_fields": [
+        "p_partkey"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "p_partkey",
+        "p_name",
+        "p_mfgr",
+        "p_brand",
+        "p_type",
+        "p_size",
+        "p_container",
+        "p_retailprice",
+        "p_comment"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_part",
+          "keys": [
+            [
+              "p_partkey",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 20000
+    },
+    {
+      "collection_name": "partsupp",
+      "root_table": "partsupp",
+      "source_tables": [
+        "partsupp"
+      ],
+      "primary_key_fields": [
+        "ps_partkey",
+        "ps_suppkey"
+      ],
+      "composite_pk": true,
+      "embedded_paths": [],
+      "reference_fields": [
+        "ps_partkey",
+        "ps_suppkey"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "ps_partkey",
+        "ps_suppkey",
+        "ps_availqty",
+        "ps_supplycost",
+        "ps_comment"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_partsupp",
+          "keys": [
+            [
+              "ps_partkey",
+              1
+            ],
+            [
+              "ps_suppkey",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_ps_suppkey",
+          "keys": [
+            [
+              "ps_suppkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_partsupp_ps_partkey",
+          "keys": [
+            [
+              "ps_partkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'partsupp' to 'part'"
+        },
+        {
+          "name": "ix_fk_partsupp_ps_suppkey",
+          "keys": [
+            [
+              "ps_suppkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'partsupp' to 'supplier'"
+        }
+      ],
+      "estimated_doc_count": 80000
+    },
+    {
+      "collection_name": "region",
+      "root_table": "region",
+      "source_tables": [
+        "region"
+      ],
+      "primary_key_fields": [
+        "r_regionkey"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "r_regionkey",
+        "r_name"
+      ],
+      "nullable_fields": [
+        "r_comment"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_region",
+          "keys": [
+            [
+              "r_regionkey",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 5
+    },
+    {
+      "collection_name": "supplier",
+      "root_table": "supplier",
+      "source_tables": [
+        "supplier"
+      ],
+      "primary_key_fields": [
+        "s_suppkey"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [
+        "s_nationkey"
+      ],
+      "duplicated_fields": [],
+      "required_fields": [
+        "s_suppkey",
+        "s_name",
+        "s_address",
+        "s_nationkey",
+        "s_phone",
+        "s_acctbal",
+        "s_comment"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_supplier",
+          "keys": [
+            [
+              "s_suppkey",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_s_nationkey",
+          "keys": [
+            [
+              "s_nationkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "ix_fk_supplier_s_nationkey",
+          "keys": [
+            [
+              "s_nationkey",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Support reference lookup from 'supplier' to 'nation'"
+        }
+      ],
+      "estimated_doc_count": 1000
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "rel_customer_to_nation_9c528f4e2b",
+      "parent_table": "nation",
+      "child_table": "customer",
+      "fk_columns": [
+        "c_nationkey"
+      ],
+      "referenced_columns": [
+        "n_nationkey"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'customer' stores FK field(s) ['c_nationkey'] referencing 'nation'",
+      "target_collection": "nation",
+      "target_field_path": "customer.c_nationkey",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B4_REF",
+      "rule_classification": "NORMALIZED_REFERENCE",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Normalized 1-table -> 1-collection mapping; preserves all PKs, composite keys, nulls, cycles & payloads."
+    },
+    {
+      "relationship_id": "rel_lineitem_to_orders_a5d3e3f132",
+      "parent_table": "orders",
+      "child_table": "lineitem",
+      "fk_columns": [
+        "l_orderkey"
+      ],
+      "referenced_columns": [
+        "o_orderkey"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'lineitem' stores FK field(s) ['l_orderkey'] referencing 'orders'",
+      "target_collection": "orders",
+      "target_field_path": "lineitem.l_orderkey",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B4_REF",
+      "rule_classification": "NORMALIZED_REFERENCE",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Normalized 1-table -> 1-collection mapping; preserves all PKs, composite keys, nulls, cycles & payloads."
+    },
+    {
+      "relationship_id": "rel_lineitem_to_partsupp_f66201d8c5",
+      "parent_table": "partsupp",
+      "child_table": "lineitem",
+      "fk_columns": [
+        "l_partkey",
+        "l_suppkey"
+      ],
+      "referenced_columns": [
+        "ps_partkey",
+        "ps_suppkey"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'lineitem' stores FK field(s) ['l_partkey', 'l_suppkey'] referencing 'partsupp'",
+      "target_collection": "partsupp",
+      "target_field_path": "lineitem.l_partkey,l_suppkey",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": true,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B4_REF",
+      "rule_classification": "NORMALIZED_REFERENCE",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Normalized 1-table -> 1-collection mapping; preserves all PKs, composite keys, nulls, cycles & payloads."
+    },
+    {
+      "relationship_id": "rel_nation_to_region_f3667f3367",
+      "parent_table": "region",
+      "child_table": "nation",
+      "fk_columns": [
+        "n_regionkey"
+      ],
+      "referenced_columns": [
+        "r_regionkey"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'nation' stores FK field(s) ['n_regionkey'] referencing 'region'",
+      "target_collection": "region",
+      "target_field_path": "nation.n_regionkey",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B4_REF",
+      "rule_classification": "NORMALIZED_REFERENCE",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Normalized 1-table -> 1-collection mapping; preserves all PKs, composite keys, nulls, cycles & payloads."
+    },
+    {
+      "relationship_id": "rel_orders_to_customer_d1731eeff0",
+      "parent_table": "customer",
+      "child_table": "orders",
+      "fk_columns": [
+        "o_custkey"
+      ],
+      "referenced_columns": [
+        "c_custkey"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'orders' stores FK field(s) ['o_custkey'] referencing 'customer'",
+      "target_collection": "customer",
+      "target_field_path": "orders.o_custkey",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B4_REF",
+      "rule_classification": "NORMALIZED_REFERENCE",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Normalized 1-table -> 1-collection mapping; preserves all PKs, composite keys, nulls, cycles & payloads."
+    },
+    {
+      "relationship_id": "rel_partsupp_to_part_8621b1b413",
+      "parent_table": "part",
+      "child_table": "partsupp",
+      "fk_columns": [
+        "ps_partkey"
+      ],
+      "referenced_columns": [
+        "p_partkey"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'partsupp' stores FK field(s) ['ps_partkey'] referencing 'part'",
+      "target_collection": "partsupp",
+      "target_field_path": "partsupp.ps_partkey",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "B4_ASSOC",
+      "rule_classification": "NORMALIZED_REFERENCE",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Normalized 1-table -> 1-collection mapping; preserves all PKs, composite keys, nulls, cycles & payloads."
+    },
+    {
+      "relationship_id": "rel_partsupp_to_supplier_15ae7c73a7",
+      "parent_table": "supplier",
+      "child_table": "partsupp",
+      "fk_columns": [
+        "ps_suppkey"
+      ],
+      "referenced_columns": [
+        "s_suppkey"
+      ],
+      "mapping_type": "ASSOCIATION_COLLECTION",
+      "ownership_direction": "association_references_parent",
+      "physical_representation": "collection 'partsupp' stores FK field(s) ['ps_suppkey'] referencing 'supplier'",
+      "target_collection": "partsupp",
+      "target_field_path": "partsupp.ps_suppkey",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "B4_ASSOC",
+      "rule_classification": "NORMALIZED_REFERENCE",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Normalized 1-table -> 1-collection mapping; preserves all PKs, composite keys, nulls, cycles & payloads."
+    },
+    {
+      "relationship_id": "rel_supplier_to_nation_ff1f164c65",
+      "parent_table": "nation",
+      "child_table": "supplier",
+      "fk_columns": [
+        "s_nationkey"
+      ],
+      "referenced_columns": [
+        "n_nationkey"
+      ],
+      "mapping_type": "REFERENCE",
+      "ownership_direction": "child_references_parent",
+      "physical_representation": "collection 'supplier' stores FK field(s) ['s_nationkey'] referencing 'nation'",
+      "target_collection": "nation",
+      "target_field_path": "supplier.s_nationkey",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B4_REF",
+      "rule_classification": "NORMALIZED_REFERENCE",
+      "feasibility_status": "FEASIBLE_STRUCTURALLY",
+      "rationale": "Normalized 1-table -> 1-collection mapping; preserves all PKs, composite keys, nulls, cycles & payloads."
+    }
+  ],
+  "lineage": [
+    {
+      "source_table": "customer",
+      "source_columns": [
+        "c_custkey",
+        "c_name",
+        "c_address",
+        "c_nationkey",
+        "c_phone",
+        "c_acctbal",
+        "c_mktsegment",
+        "c_comment"
+      ],
+      "target_collections": [
+        "customer"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "lineitem",
+      "source_columns": [
+        "l_orderkey",
+        "l_partkey",
+        "l_suppkey",
+        "l_linenumber",
+        "l_quantity",
+        "l_extendedprice",
+        "l_discount",
+        "l_tax",
+        "l_returnflag",
+        "l_linestatus",
+        "l_shipdate",
+        "l_commitdate",
+        "l_receiptdate",
+        "l_shipinstruct",
+        "l_shipmode",
+        "l_comment"
+      ],
+      "target_collections": [
+        "lineitem"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "nation",
+      "source_columns": [
+        "n_nationkey",
+        "n_name",
+        "n_regionkey",
+        "n_comment"
+      ],
+      "target_collections": [
+        "nation"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "orders",
+      "source_columns": [
+        "o_orderkey",
+        "o_custkey",
+        "o_orderstatus",
+        "o_totalprice",
+        "o_orderdate",
+        "o_orderpriority",
+        "o_clerk",
+        "o_shippriority",
+        "o_comment"
+      ],
+      "target_collections": [
+        "orders"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "part",
+      "source_columns": [
+        "p_partkey",
+        "p_name",
+        "p_mfgr",
+        "p_brand",
+        "p_type",
+        "p_size",
+        "p_container",
+        "p_retailprice",
+        "p_comment"
+      ],
+      "target_collections": [
+        "part"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "partsupp",
+      "source_columns": [
+        "ps_partkey",
+        "ps_suppkey",
+        "ps_availqty",
+        "ps_supplycost",
+        "ps_comment"
+      ],
+      "target_collections": [
+        "partsupp"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "region",
+      "source_columns": [
+        "r_regionkey",
+        "r_name",
+        "r_comment"
+      ],
+      "target_collections": [
+        "region"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "supplier",
+      "source_columns": [
+        "s_suppkey",
+        "s_name",
+        "s_address",
+        "s_nationkey",
+        "s_phone",
+        "s_acctbal",
+        "s_comment"
+      ],
+      "target_collections": [
+        "supplier"
+      ],
+      "represented": true,
+      "notes": ""
+    }
+  ],
+  "special_type_notes": [
+    {
+      "table": "customer",
+      "column": "c_acctbal",
+      "source_type": "decimal(15,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "lineitem",
+      "column": "l_quantity",
+      "source_type": "decimal(15,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "lineitem",
+      "column": "l_extendedprice",
+      "source_type": "decimal(15,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "lineitem",
+      "column": "l_discount",
+      "source_type": "decimal(15,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "lineitem",
+      "column": "l_tax",
+      "source_type": "decimal(15,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "orders",
+      "column": "o_totalprice",
+      "source_type": "decimal(15,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "part",
+      "column": "p_retailprice",
+      "source_type": "decimal(15,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "partsupp",
+      "column": "ps_supplycost",
+      "source_type": "decimal(15,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "supplier",
+      "column": "s_acctbal",
+      "source_type": "decimal(15,2)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    }
+  ],
+  "deferred_semantic_requirements": [],
+  "unsupported_features": [],
+  "infeasibility_diagnostics": [],
+  "decision_notes": [
+    "Strict normalized 1-table -> 1-collection baseline; zero hidden embedding.",
+    "Explicit null field policy preserves SQL NULL semantics."
+  ]
+}

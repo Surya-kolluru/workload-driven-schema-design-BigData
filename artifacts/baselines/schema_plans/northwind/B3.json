@@ -1,0 +1,1715 @@
+{
+  "dataset": "northwind",
+  "snapshot_fingerprint": "d96cde73d4a39099d92d274c6fcad09696f54054e9f82b2defdcbeec1b506800",
+  "strategy_id": "B3",
+  "strategy_name": "All-Embedded (strict; explicit infeasibility reporting)",
+  "strategy_version": "1.0.0",
+  "uses_workload": false,
+  "deployable": false,
+  "production_ready": false,
+  "plan_validation_status": "PLAN_VALIDATION_PASS",
+  "structural_feasibility_status": "INFEASIBLE_CYCLE",
+  "bson_feasibility_status": "NOT_APPLICABLE_INFEASIBLE",
+  "semantic_status": "SEMANTIC_TRANSFORMATION_PENDING",
+  "feasibility_status": "INFEASIBLE_CYCLE",
+  "collections": [
+    {
+      "collection_name": "categories",
+      "root_table": "categories",
+      "source_tables": [
+        "categories"
+      ],
+      "primary_key_fields": [
+        "CategoryID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "CategoryID",
+        "CategoryName"
+      ],
+      "nullable_fields": [
+        "Description",
+        "Picture"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_categories",
+          "keys": [
+            [
+              "CategoryID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_CategoryName",
+          "keys": [
+            [
+              "CategoryName",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 8
+    },
+    {
+      "collection_name": "customercustomerdemo",
+      "root_table": "customercustomerdemo",
+      "source_tables": [
+        "customercustomerdemo"
+      ],
+      "primary_key_fields": [
+        "CustomerID",
+        "CustomerTypeID"
+      ],
+      "composite_pk": true,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "CustomerID",
+        "CustomerTypeID"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_customercustomerdemo",
+          "keys": [
+            [
+              "CustomerID",
+              1
+            ],
+            [
+              "CustomerTypeID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_CustomerTypeID",
+          "keys": [
+            [
+              "CustomerTypeID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 0
+    },
+    {
+      "collection_name": "customerdemographics",
+      "root_table": "customerdemographics",
+      "source_tables": [
+        "customerdemographics"
+      ],
+      "primary_key_fields": [
+        "CustomerTypeID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "CustomerTypeID"
+      ],
+      "nullable_fields": [
+        "CustomerDesc"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_customerdemographics",
+          "keys": [
+            [
+              "CustomerTypeID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 0
+    },
+    {
+      "collection_name": "customers",
+      "root_table": "customers",
+      "source_tables": [
+        "customers"
+      ],
+      "primary_key_fields": [
+        "CustomerID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "CustomerID",
+        "CompanyName"
+      ],
+      "nullable_fields": [
+        "ContactName",
+        "ContactTitle",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "Phone",
+        "Fax"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_customers",
+          "keys": [
+            [
+              "CustomerID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_City",
+          "keys": [
+            [
+              "City",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_CompanyName",
+          "keys": [
+            [
+              "CompanyName",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_PostalCode",
+          "keys": [
+            [
+              "PostalCode",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_Region",
+          "keys": [
+            [
+              "Region",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 91
+    },
+    {
+      "collection_name": "employees",
+      "root_table": "employees",
+      "source_tables": [
+        "employees"
+      ],
+      "primary_key_fields": [
+        "EmployeeID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "EmployeeID",
+        "LastName",
+        "FirstName"
+      ],
+      "nullable_fields": [
+        "Title",
+        "TitleOfCourtesy",
+        "BirthDate",
+        "HireDate",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "HomePhone",
+        "Extension",
+        "Photo",
+        "Notes",
+        "ReportsTo",
+        "PhotoPath"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_employees",
+          "keys": [
+            [
+              "EmployeeID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_LastName",
+          "keys": [
+            [
+              "LastName",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_PostalCode",
+          "keys": [
+            [
+              "PostalCode",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ReportsTo",
+          "keys": [
+            [
+              "ReportsTo",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 9
+    },
+    {
+      "collection_name": "employeeterritories",
+      "root_table": "employeeterritories",
+      "source_tables": [
+        "employeeterritories"
+      ],
+      "primary_key_fields": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "composite_pk": true,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_employeeterritories",
+          "keys": [
+            [
+              "EmployeeID",
+              1
+            ],
+            [
+              "TerritoryID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_TerritoryID",
+          "keys": [
+            [
+              "TerritoryID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 49
+    },
+    {
+      "collection_name": "order details",
+      "root_table": "order details",
+      "source_tables": [
+        "order details"
+      ],
+      "primary_key_fields": [
+        "OrderID",
+        "ProductID"
+      ],
+      "composite_pk": true,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "OrderID",
+        "ProductID",
+        "UnitPrice",
+        "Quantity",
+        "Discount"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_order_details",
+          "keys": [
+            [
+              "OrderID",
+              1
+            ],
+            [
+              "ProductID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_OrderID",
+          "keys": [
+            [
+              "OrderID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ProductID",
+          "keys": [
+            [
+              "ProductID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 2155
+    },
+    {
+      "collection_name": "orders",
+      "root_table": "orders",
+      "source_tables": [
+        "orders"
+      ],
+      "primary_key_fields": [
+        "OrderID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "OrderID"
+      ],
+      "nullable_fields": [
+        "CustomerID",
+        "EmployeeID",
+        "OrderDate",
+        "RequiredDate",
+        "ShippedDate",
+        "ShipVia",
+        "Freight",
+        "ShipName",
+        "ShipAddress",
+        "ShipCity",
+        "ShipRegion",
+        "ShipPostalCode",
+        "ShipCountry"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_orders",
+          "keys": [
+            [
+              "OrderID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_CustomerID",
+          "keys": [
+            [
+              "CustomerID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_EmployeeID",
+          "keys": [
+            [
+              "EmployeeID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_OrderDate",
+          "keys": [
+            [
+              "OrderDate",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ShippedDate",
+          "keys": [
+            [
+              "ShippedDate",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ShipPostalCode",
+          "keys": [
+            [
+              "ShipPostalCode",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ShipVia",
+          "keys": [
+            [
+              "ShipVia",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 830
+    },
+    {
+      "collection_name": "products",
+      "root_table": "products",
+      "source_tables": [
+        "products"
+      ],
+      "primary_key_fields": [
+        "ProductID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "ProductID",
+        "ProductName",
+        "Discontinued"
+      ],
+      "nullable_fields": [
+        "SupplierID",
+        "CategoryID",
+        "QuantityPerUnit",
+        "UnitPrice",
+        "UnitsInStock",
+        "UnitsOnOrder",
+        "ReorderLevel"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_products",
+          "keys": [
+            [
+              "ProductID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_CategoryID",
+          "keys": [
+            [
+              "CategoryID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_ProductName",
+          "keys": [
+            [
+              "ProductName",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_SupplierID",
+          "keys": [
+            [
+              "SupplierID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 77
+    },
+    {
+      "collection_name": "region",
+      "root_table": "region",
+      "source_tables": [
+        "region",
+        "territories"
+      ],
+      "primary_key_fields": [
+        "RegionID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [
+        "region.territories[]"
+      ],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "RegionID",
+        "RegionDescription"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_region",
+          "keys": [
+            [
+              "RegionID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 4
+    },
+    {
+      "collection_name": "shippers",
+      "root_table": "shippers",
+      "source_tables": [
+        "shippers"
+      ],
+      "primary_key_fields": [
+        "ShipperID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "ShipperID",
+        "CompanyName"
+      ],
+      "nullable_fields": [
+        "Phone"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_shippers",
+          "keys": [
+            [
+              "ShipperID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        }
+      ],
+      "estimated_doc_count": 3
+    },
+    {
+      "collection_name": "suppliers",
+      "root_table": "suppliers",
+      "source_tables": [
+        "suppliers"
+      ],
+      "primary_key_fields": [
+        "SupplierID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "SupplierID",
+        "CompanyName"
+      ],
+      "nullable_fields": [
+        "ContactName",
+        "ContactTitle",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "Phone",
+        "Fax",
+        "HomePage"
+      ],
+      "indexes": [
+        {
+          "name": "ux_pk_suppliers",
+          "keys": [
+            [
+              "SupplierID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_CompanyName",
+          "keys": [
+            [
+              "CompanyName",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        },
+        {
+          "name": "idx_PostalCode",
+          "keys": [
+            [
+              "PostalCode",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 29
+    },
+    {
+      "collection_name": "territories",
+      "root_table": "territories",
+      "source_tables": [
+        "territories"
+      ],
+      "primary_key_fields": [
+        "TerritoryID"
+      ],
+      "composite_pk": false,
+      "embedded_paths": [],
+      "reference_fields": [],
+      "duplicated_fields": [],
+      "required_fields": [
+        "TerritoryID",
+        "TerritoryDescription",
+        "RegionID"
+      ],
+      "nullable_fields": [],
+      "indexes": [
+        {
+          "name": "ux_pk_territories",
+          "keys": [
+            [
+              "TerritoryID",
+              1
+            ]
+          ],
+          "unique": true,
+          "sparse": false,
+          "purpose": "Preserve relational primary-key uniqueness alongside MongoDB _id (Fig. 19)"
+        },
+        {
+          "name": "idx_RegionID",
+          "keys": [
+            [
+              "RegionID",
+              1
+            ]
+          ],
+          "unique": false,
+          "sparse": false,
+          "purpose": "Preserved source relational index"
+        }
+      ],
+      "estimated_doc_count": 53
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "rel_customercustomerdemo_to_customerdemographics_8953f25f45",
+      "parent_table": "customerdemographics",
+      "child_table": "customercustomerdemo",
+      "fk_columns": [
+        "CustomerTypeID"
+      ],
+      "referenced_columns": [
+        "CustomerTypeID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'customercustomerdemo' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "customerdemographics",
+      "target_field_path": "customerdemographics.customercustomerdemo[]",
+      "duplicated_source_fields": [
+        "CustomerID",
+        "CustomerTypeID"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'customercustomerdemo' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_customercustomerdemo_to_customers_7328d4399b",
+      "parent_table": "customers",
+      "child_table": "customercustomerdemo",
+      "fk_columns": [
+        "CustomerID"
+      ],
+      "referenced_columns": [
+        "CustomerID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'customercustomerdemo' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "customers",
+      "target_field_path": "customers.customercustomerdemo[]",
+      "duplicated_source_fields": [
+        "CustomerID",
+        "CustomerTypeID"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'customercustomerdemo' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_employees_to_employees_9f15155780",
+      "parent_table": "employees",
+      "child_table": "employees",
+      "fk_columns": [
+        "ReportsTo"
+      ],
+      "referenced_columns": [
+        "EmployeeID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "recursive_cycle",
+      "physical_representation": "INFEASIBLE_CYCLE: Strict embedding of 'employees <- employees' (ReportsTo) creates infinite recursion. No silent reference fallback applied.",
+      "target_collection": "employees",
+      "target_field_path": "employees.employees[]",
+      "duplicated_source_fields": [],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": true,
+      "is_junction_edge": false,
+      "rule_id": "B3_STRICT_CYCLE",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_CYCLE",
+      "rationale": "INFEASIBLE_CYCLE: Strict embedding of 'employees <- employees' (ReportsTo) creates infinite recursion. No silent reference fallback applied."
+    },
+    {
+      "relationship_id": "rel_employeeterritories_to_employees_1382f448ad",
+      "parent_table": "employees",
+      "child_table": "employeeterritories",
+      "fk_columns": [
+        "EmployeeID"
+      ],
+      "referenced_columns": [
+        "EmployeeID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'employeeterritories' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "employees",
+      "target_field_path": "employees.employeeterritories[]",
+      "duplicated_source_fields": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'employeeterritories' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_employeeterritories_to_territories_476745932a",
+      "parent_table": "territories",
+      "child_table": "employeeterritories",
+      "fk_columns": [
+        "TerritoryID"
+      ],
+      "referenced_columns": [
+        "TerritoryID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'employeeterritories' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "territories",
+      "target_field_path": "territories.employeeterritories[]",
+      "duplicated_source_fields": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'employeeterritories' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_order details_to_orders_292fecb86f",
+      "parent_table": "orders",
+      "child_table": "order details",
+      "fk_columns": [
+        "OrderID"
+      ],
+      "referenced_columns": [
+        "OrderID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'order details' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "orders",
+      "target_field_path": "orders.order details[]",
+      "duplicated_source_fields": [
+        "OrderID",
+        "ProductID",
+        "UnitPrice",
+        "Quantity",
+        "Discount"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'order details' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_order details_to_products_659a352353",
+      "parent_table": "products",
+      "child_table": "order details",
+      "fk_columns": [
+        "ProductID"
+      ],
+      "referenced_columns": [
+        "ProductID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'order details' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "products",
+      "target_field_path": "products.order details[]",
+      "duplicated_source_fields": [
+        "OrderID",
+        "ProductID",
+        "UnitPrice",
+        "Quantity",
+        "Discount"
+      ],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": true,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'order details' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_orders_to_customers_6fe8fee636",
+      "parent_table": "customers",
+      "child_table": "orders",
+      "fk_columns": [
+        "CustomerID"
+      ],
+      "referenced_columns": [
+        "CustomerID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'orders' has 3 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "customers",
+      "target_field_path": "customers.orders[]",
+      "duplicated_source_fields": [
+        "OrderID",
+        "CustomerID",
+        "EmployeeID",
+        "OrderDate",
+        "RequiredDate",
+        "ShippedDate",
+        "ShipVia",
+        "Freight",
+        "ShipName",
+        "ShipAddress",
+        "ShipCity",
+        "ShipRegion",
+        "ShipPostalCode",
+        "ShipCountry"
+      ],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'orders' has 3 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_orders_to_employees_9a43159742",
+      "parent_table": "employees",
+      "child_table": "orders",
+      "fk_columns": [
+        "EmployeeID"
+      ],
+      "referenced_columns": [
+        "EmployeeID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'orders' has 3 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "employees",
+      "target_field_path": "employees.orders[]",
+      "duplicated_source_fields": [
+        "OrderID",
+        "CustomerID",
+        "EmployeeID",
+        "OrderDate",
+        "RequiredDate",
+        "ShippedDate",
+        "ShipVia",
+        "Freight",
+        "ShipName",
+        "ShipAddress",
+        "ShipCity",
+        "ShipRegion",
+        "ShipPostalCode",
+        "ShipCountry"
+      ],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'orders' has 3 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_orders_to_shippers_59ec81eb27",
+      "parent_table": "shippers",
+      "child_table": "orders",
+      "fk_columns": [
+        "ShipVia"
+      ],
+      "referenced_columns": [
+        "ShipperID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'orders' has 3 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "shippers",
+      "target_field_path": "shippers.orders[]",
+      "duplicated_source_fields": [
+        "OrderID",
+        "CustomerID",
+        "EmployeeID",
+        "OrderDate",
+        "RequiredDate",
+        "ShippedDate",
+        "ShipVia",
+        "Freight",
+        "ShipName",
+        "ShipAddress",
+        "ShipCity",
+        "ShipRegion",
+        "ShipPostalCode",
+        "ShipCountry"
+      ],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'orders' has 3 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_products_to_categories_0f03149029",
+      "parent_table": "categories",
+      "child_table": "products",
+      "fk_columns": [
+        "CategoryID"
+      ],
+      "referenced_columns": [
+        "CategoryID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'products' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "categories",
+      "target_field_path": "categories.products[]",
+      "duplicated_source_fields": [
+        "ProductID",
+        "ProductName",
+        "SupplierID",
+        "CategoryID",
+        "QuantityPerUnit",
+        "UnitPrice",
+        "UnitsInStock",
+        "UnitsOnOrder",
+        "ReorderLevel",
+        "Discontinued"
+      ],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'products' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_products_to_suppliers_8efdfb2f28",
+      "parent_table": "suppliers",
+      "child_table": "products",
+      "fk_columns": [
+        "SupplierID"
+      ],
+      "referenced_columns": [
+        "SupplierID"
+      ],
+      "mapping_type": "INFEASIBLE",
+      "ownership_direction": "ambiguous_multiple_ownership",
+      "physical_representation": "INFEASIBLE_OWNERSHIP: 'products' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing.",
+      "target_collection": "suppliers",
+      "target_field_path": "suppliers.products[]",
+      "duplicated_source_fields": [
+        "ProductID",
+        "ProductName",
+        "SupplierID",
+        "CategoryID",
+        "QuantityPerUnit",
+        "UnitPrice",
+        "UnitsInStock",
+        "UnitsOnOrder",
+        "ReorderLevel",
+        "Discontinued"
+      ],
+      "is_nullable": true,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B3_STRICT_OWNERSHIP",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "INFEASIBLE_OWNERSHIP",
+      "rationale": "INFEASIBLE_OWNERSHIP: 'products' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "relationship_id": "rel_territories_to_region_2a45b631bc",
+      "parent_table": "region",
+      "child_table": "territories",
+      "fk_columns": [
+        "RegionID"
+      ],
+      "referenced_columns": [
+        "RegionID"
+      ],
+      "mapping_type": "EMBED_MANY",
+      "ownership_direction": "parent_embeds_child_array",
+      "physical_representation": "'region' embeds 'territories[]' (exact 16 MiB BSON check pending Phase 5)",
+      "target_collection": "region",
+      "target_field_path": "region.territories[]",
+      "duplicated_source_fields": [],
+      "is_nullable": false,
+      "is_composite": false,
+      "is_self_reference": false,
+      "is_junction_edge": false,
+      "rule_id": "B3_EMBED",
+      "rule_classification": "STRICT_ALL_EMBEDDED",
+      "feasibility_status": "SIZE_CHECK_PENDING",
+      "rationale": "Acyclic single-owner relationship embedded; BSON size check deferred to Phase 5."
+    }
+  ],
+  "lineage": [
+    {
+      "source_table": "categories",
+      "source_columns": [
+        "CategoryID",
+        "CategoryName",
+        "Description",
+        "Picture"
+      ],
+      "target_collections": [
+        "categories"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "customercustomerdemo",
+      "source_columns": [
+        "CustomerID",
+        "CustomerTypeID"
+      ],
+      "target_collections": [
+        "customercustomerdemo"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "customerdemographics",
+      "source_columns": [
+        "CustomerTypeID",
+        "CustomerDesc"
+      ],
+      "target_collections": [
+        "customerdemographics"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "customers",
+      "source_columns": [
+        "CustomerID",
+        "CompanyName",
+        "ContactName",
+        "ContactTitle",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "Phone",
+        "Fax"
+      ],
+      "target_collections": [
+        "customers"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "employees",
+      "source_columns": [
+        "EmployeeID",
+        "LastName",
+        "FirstName",
+        "Title",
+        "TitleOfCourtesy",
+        "BirthDate",
+        "HireDate",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "HomePhone",
+        "Extension",
+        "Photo",
+        "Notes",
+        "ReportsTo",
+        "PhotoPath"
+      ],
+      "target_collections": [
+        "employees"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "employeeterritories",
+      "source_columns": [
+        "EmployeeID",
+        "TerritoryID"
+      ],
+      "target_collections": [
+        "employeeterritories"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "order details",
+      "source_columns": [
+        "OrderID",
+        "ProductID",
+        "UnitPrice",
+        "Quantity",
+        "Discount"
+      ],
+      "target_collections": [
+        "order details"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "orders",
+      "source_columns": [
+        "OrderID",
+        "CustomerID",
+        "EmployeeID",
+        "OrderDate",
+        "RequiredDate",
+        "ShippedDate",
+        "ShipVia",
+        "Freight",
+        "ShipName",
+        "ShipAddress",
+        "ShipCity",
+        "ShipRegion",
+        "ShipPostalCode",
+        "ShipCountry"
+      ],
+      "target_collections": [
+        "orders"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "products",
+      "source_columns": [
+        "ProductID",
+        "ProductName",
+        "SupplierID",
+        "CategoryID",
+        "QuantityPerUnit",
+        "UnitPrice",
+        "UnitsInStock",
+        "UnitsOnOrder",
+        "ReorderLevel",
+        "Discontinued"
+      ],
+      "target_collections": [
+        "products"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "region",
+      "source_columns": [
+        "RegionID",
+        "RegionDescription"
+      ],
+      "target_collections": [
+        "region"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "shippers",
+      "source_columns": [
+        "ShipperID",
+        "CompanyName",
+        "Phone"
+      ],
+      "target_collections": [
+        "shippers"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "suppliers",
+      "source_columns": [
+        "SupplierID",
+        "CompanyName",
+        "ContactName",
+        "ContactTitle",
+        "Address",
+        "City",
+        "Region",
+        "PostalCode",
+        "Country",
+        "Phone",
+        "Fax",
+        "HomePage"
+      ],
+      "target_collections": [
+        "suppliers"
+      ],
+      "represented": true,
+      "notes": ""
+    },
+    {
+      "source_table": "territories",
+      "source_columns": [
+        "TerritoryID",
+        "TerritoryDescription",
+        "RegionID"
+      ],
+      "target_collections": [
+        "region"
+      ],
+      "represented": true,
+      "notes": ""
+    }
+  ],
+  "special_type_notes": [
+    {
+      "table": "categories",
+      "column": "Description",
+      "source_type": "longtext",
+      "flags": [
+        "TEXT"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    },
+    {
+      "table": "categories",
+      "column": "Picture",
+      "source_type": "longblob",
+      "flags": [
+        "BINARY_OR_BLOB"
+      ],
+      "handling_note": "Map BLOB to BSON BinData; verify 16,777,216 B limit in Phase 5"
+    },
+    {
+      "table": "customerdemographics",
+      "column": "CustomerDesc",
+      "source_type": "longtext",
+      "flags": [
+        "TEXT"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    },
+    {
+      "table": "employees",
+      "column": "Photo",
+      "source_type": "longblob",
+      "flags": [
+        "BINARY_OR_BLOB"
+      ],
+      "handling_note": "Map BLOB to BSON BinData; verify 16,777,216 B limit in Phase 5"
+    },
+    {
+      "table": "employees",
+      "column": "Notes",
+      "source_type": "longtext",
+      "flags": [
+        "TEXT"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    },
+    {
+      "table": "order details",
+      "column": "UnitPrice",
+      "source_type": "decimal(19,4)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "orders",
+      "column": "Freight",
+      "source_type": "decimal(19,4)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "products",
+      "column": "UnitPrice",
+      "source_type": "decimal(19,4)",
+      "flags": [
+        "DECIMAL"
+      ],
+      "handling_note": "Map DECIMAL to BSON Decimal128 (never binary float)"
+    },
+    {
+      "table": "suppliers",
+      "column": "HomePage",
+      "source_type": "longtext",
+      "flags": [
+        "TEXT"
+      ],
+      "handling_note": "Verify type fidelity during Phase 6 ETL"
+    }
+  ],
+  "deferred_semantic_requirements": [],
+  "unsupported_features": [],
+  "infeasibility_diagnostics": [
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_customercustomerdemo_to_customerdemographics_8953f25f45"
+      ],
+      "tables": [
+        "customercustomerdemo",
+        "customerdemographics"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'customercustomerdemo' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_customercustomerdemo_to_customers_7328d4399b"
+      ],
+      "tables": [
+        "customercustomerdemo",
+        "customers"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'customercustomerdemo' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_CYCLE",
+      "relationship_ids": [
+        "rel_employees_to_employees_9f15155780"
+      ],
+      "tables": [
+        "employees"
+      ],
+      "description": "INFEASIBLE_CYCLE: Strict embedding of 'employees <- employees' (ReportsTo) creates infinite recursion. No silent reference fallback applied."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_employeeterritories_to_employees_1382f448ad"
+      ],
+      "tables": [
+        "employees",
+        "employeeterritories"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'employeeterritories' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_employeeterritories_to_territories_476745932a"
+      ],
+      "tables": [
+        "employeeterritories",
+        "territories"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'employeeterritories' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_order details_to_orders_292fecb86f"
+      ],
+      "tables": [
+        "order details",
+        "orders"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'order details' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_order details_to_products_659a352353"
+      ],
+      "tables": [
+        "order details",
+        "products"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'order details' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_orders_to_customers_6fe8fee636"
+      ],
+      "tables": [
+        "customers",
+        "orders"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'orders' has 3 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_orders_to_employees_9a43159742"
+      ],
+      "tables": [
+        "employees",
+        "orders"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'orders' has 3 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_orders_to_shippers_59ec81eb27"
+      ],
+      "tables": [
+        "orders",
+        "shippers"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'orders' has 3 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_products_to_categories_0f03149029"
+      ],
+      "tables": [
+        "categories",
+        "products"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'products' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "STRUCTURAL",
+      "code": "INFEASIBLE_OWNERSHIP",
+      "relationship_ids": [
+        "rel_products_to_suppliers_8efdfb2f28"
+      ],
+      "tables": [
+        "products",
+        "suppliers"
+      ],
+      "description": "INFEASIBLE_OWNERSHIP: 'products' has 2 parent FKs; strict single-owner embedding cannot avoid conflicting ownership/duplication without explicit referencing."
+    },
+    {
+      "category": "SIZE_PENDING",
+      "code": "EXACT_BSON_CHECK_PENDING",
+      "relationship_ids": [],
+      "tables": [],
+      "description": "Exact 16,777,216-byte BSON document size & growth check deferred to Phase 5."
+    }
+  ],
+  "decision_notes": [
+    "Strict single-owner acyclic all-embedded convention: zero silent reference fallbacks.",
+    "Infeasibility is scoped to strict single-owner acyclic embedding (not a universal claim over all denormalizations).",
+    "Partial diagnostic plans marked deployable=False MUST NOT be benchmarked as valid schemas."
+  ]
+}

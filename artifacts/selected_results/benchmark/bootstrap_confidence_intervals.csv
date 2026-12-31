@@ -1,0 +1,9 @@
+comparison_family,dataset,workload_id,reference_strategy,candidate_strategy,n_independent_blocks,bootstrap_resamples,median_paired_diff_ms,ci_95_diff_low_ms,ci_95_diff_high_ms,median_paired_speedup,ci_95_speedup_low,ci_95_speedup_high
+primary_heldout_northwind,northwind,northwind_read_heavy_heldout,B1,B5,10,10000,-10776.0844,-11377.9469,-9667.3989,0.5286,0.5123,0.5605
+primary_heldout_northwind,northwind,northwind_read_heavy_heldout,B2,B5,10,10000,-2133.3156,-3378.1057,-1389.3643,0.9061,0.8545,0.9363
+primary_heldout_sakila,sakila,sakila_read_heavy_heldout,B1,B5,10,10000,3651.771,2966.5442,5898.557,1.0215,1.0175,1.0352
+primary_heldout_sakila,sakila,sakila_read_heavy_heldout,B2,B5,10,10000,14965.1773,13435.3696,15917.0305,1.0885,1.0789,1.0936
+primary_heldout_tpch_sf001,tpch_sf001,tpch_sf001_read_heavy_heldout,B1,B5,10,10000,1360.0565,967.7514,1677.9374,1.0262,1.0185,1.0324
+primary_heldout_tpch_sf001,tpch_sf001,tpch_sf001_read_heavy_heldout,B2,B5,10,10000,391.1418,19.2817,722.3414,1.0075,1.0004,1.0139
+primary_heldout_tpch_sf01,tpch_sf01,tpch_sf01_read_heavy_heldout,B1,B5,10,10000,27134.2759,18320.2027,74823.7398,1.0996,1.0753,1.2929
+primary_heldout_tpch_sf01,tpch_sf01,tpch_sf01_read_heavy_heldout,B2,B5,10,10000,-1014.7419,-53990.1955,21202.6432,0.9958,0.8161,1.0845

@@ -1,0 +1,35 @@
+phase: phase7_differential_equivalence
+objective_version_expected: 2.0.0-template-accounting
+bson_hard_limit_bytes: 16777216
+execution:
+  mode: sequential_engines_disk_backed_cache
+  cache_root: runtime/tmp/verification_cache
+  scratch_mysql_prefix: exp_p7_
+  scratch_mongo_prefix: smig_exp_
+  stream_batch_size: 1000
+  external_multiset_threshold_rows: 25000
+  max_mismatch_examples_per_case: 10
+resource_guardrails:
+  min_free_disk_gb: 10.0
+  min_free_ram_gb: 1.0
+  keep_spark_stopped: true
+  allow_concurrent_mysql_mongo: false
+numeric_tolerance_policy:
+  integer_comparison: exact
+  decimal_comparison: exact_decimal128_normalized_scale
+  float_comparison:
+    applies_only_to_double_or_mixed_float_expr: true
+    abs_tol: 1.0e-12
+    rel_tol: 1.0e-9
+    forbid_tolerance_on_decimal_only_queries: true
+write_verification:
+  deterministic_timestamp_epoch: 1767000000
+  deterministic_timestamp_iso_utc: "2025-12-29T09:20:00Z"
+  preserve_sakila_triggers_via_app_emulation: true
+  verify_full_table_state_after_sequence: true
+random_seeds:
+  parameter_case_seed: 20260701
+  adversarial_seed: 20260702
+  recovery_seed: 20260703
+artifacts_dir: artifacts/verification
+plots_dir: artifacts/verification/plots

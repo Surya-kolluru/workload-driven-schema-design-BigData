@@ -1,0 +1,17 @@
+dataset,logical_id,planned_eligible_cases,executed_cases,infeasible_excluded_cases,equivalent_cases,non_equivalent_cases,unsupported_cases,coverage_pct,result_equivalence_pct,supported_result_equivalence_pct
+northwind,northwind/B1,300,300,0,300,0,0,100.0,100.0,100.0
+northwind,northwind/B2,300,300,0,300,0,0,100.0,100.0,100.0
+northwind,northwind/B4,300,300,0,300,0,0,100.0,100.0,100.0
+northwind,northwind/B5_read_heavy_fitting,300,300,0,300,0,0,100.0,100.0,100.0
+sakila,sakila/B1,300,300,0,300,0,0,100.0,100.0,100.0
+sakila,sakila/B2,300,300,0,300,0,0,100.0,100.0,100.0
+sakila,sakila/B4,300,300,0,300,0,0,100.0,100.0,100.0
+sakila,sakila/B5_read_heavy_fitting,300,300,0,300,0,0,100.0,100.0,100.0
+tpch_sf001,tpch_sf001/B1,300,300,0,300,0,0,100.0,100.0,100.0
+tpch_sf001,tpch_sf001/B2,300,300,0,300,0,0,100.0,100.0,100.0
+tpch_sf001,tpch_sf001/B4,300,300,0,300,0,0,100.0,100.0,100.0
+tpch_sf001,tpch_sf001/B5_read_heavy_fitting,300,300,0,300,0,0,100.0,100.0,100.0
+tpch_sf01,tpch_sf01/B1,180,180,0,180,0,0,100.0,100.0,100.0
+tpch_sf01,tpch_sf01/B2,180,180,0,180,0,0,100.0,100.0,100.0
+tpch_sf01,tpch_sf01/B4,180,180,0,180,0,0,100.0,100.0,100.0
+tpch_sf01,tpch_sf01/B5_read_heavy_fitting,180,180,0,180,0,0,100.0,100.0,100.0

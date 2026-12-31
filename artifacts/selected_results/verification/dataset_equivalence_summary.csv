@@ -1,0 +1,5 @@
+dataset,planned_eligible_cases,executed_cases,infeasible_excluded_cases,equivalent_cases,non_equivalent_cases,unsupported_cases,coverage_pct,result_equivalence_pct,supported_result_equivalence_pct
+northwind,1620,1620,46,1620,0,0,100.0,100.0,100.0
+sakila,1711,1711,60,1711,0,0,100.0,100.0,100.0
+tpch_sf001,1662,1662,53,1662,0,0,100.0,100.0,100.0
+tpch_sf01,1182,1182,56,1182,0,0,100.0,100.0,100.0

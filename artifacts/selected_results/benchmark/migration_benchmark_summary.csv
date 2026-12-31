@@ -1,0 +1,13 @@
+dataset,physical_target_id,n_reps,all_integrity_pass,source_rows,exact_bson_bytes,mean_stage_a_s,mean_stage_b_s,mean_total_s,median_total_s,min_total_s,max_total_s,std_total_s,variability_note
+northwind,northwind_b1_2de52b,3,True,3308,2155843,2.1934,2.1173,4.3107,4.3376,3.8899,4.7045,0.408,n=3 supports descriptive variability only (no strong inferential claim).
+northwind,northwind_b2_5a35d7,3,True,3308,1286848,2.2765,2.0371,4.3136,4.6156,3.6922,4.6331,0.5382,n=3 supports descriptive variability only (no strong inferential claim).
+northwind,northwind_b5_read_c244cf,3,True,3308,1313585,2.2953,2.017,4.3123,4.3638,3.6901,4.8829,0.5981,n=3 supports descriptive variability only (no strong inferential claim).
+sakila,sakila_b1_101fd0,3,True,47268,31708434,11.0897,15.9952,27.085,26.2842,24.9919,29.9788,2.5881,n=3 supports descriptive variability only (no strong inferential claim).
+sakila,sakila_b2_ca85fb,3,True,47268,13042813,6.2745,8.9172,15.1916,15.1647,13.9431,16.4671,1.2622,n=3 supports descriptive variability only (no strong inferential claim).
+sakila,sakila_b5_read_5ad983,3,True,47268,16444685,6.6213,10.6114,17.2327,16.9179,15.6669,19.1132,1.7446,n=3 supports descriptive variability only (no strong inferential claim).
+tpch_sf001,tpch_sf001_b1_f13ad8,3,True,86805,114353808,25.4037,38.9807,64.3844,63.0213,57.4665,72.6655,7.6906,n=3 supports descriptive variability only (no strong inferential claim).
+tpch_sf001,tpch_sf001_b24_52cb68,3,True,86805,47054147,10.6793,19.9268,30.6061,31.1542,26.717,33.9471,3.6461,n=3 supports descriptive variability only (no strong inferential claim).
+tpch_sf001,tpch_sf001_b5_read_ffaf10,3,True,86805,47087148,10.4478,20.2109,30.6587,30.898,27.4678,33.6103,3.0782,n=3 supports descriptive variability only (no strong inferential claim).
+tpch_sf01,tpch_sf01_b1_0cb3a1,3,True,866602,1141368019,420.8725,406.1905,827.063,834.6185,739.2945,907.276,84.2452,n=3 supports descriptive variability only (no strong inferential claim).
+tpch_sf01,tpch_sf01_b24_46176e,3,True,866602,469668271,91.6981,201.5879,293.286,276.4646,275.7649,327.6286,29.7436,n=3 supports descriptive variability only (no strong inferential claim).
+tpch_sf01,tpch_sf01_b5_anal_f9c8c0,3,True,866602,474766799,93.2136,219.5233,312.737,324.7352,280.9689,332.5068,27.785,n=3 supports descriptive variability only (no strong inferential claim).

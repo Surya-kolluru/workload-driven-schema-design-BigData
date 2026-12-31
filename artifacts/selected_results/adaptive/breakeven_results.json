@@ -1,0 +1,31 @@
+{
+  "generated_at_utc": "2026-12-30T16:52:56.728387+00:00",
+  "dataset": "northwind",
+  "current_logical_id": "northwind/B5_write_heavy_fitting",
+  "candidate_id": "ADAPT_northwind_W02",
+  "planning_horizon_windows": 20,
+  "l_current_median_ms": 6413.2734,
+  "l_candidate_median_ms": 3859.9991,
+  "g_nominal_ms_per_window": 2555.854,
+  "g_conservative_ms_per_window": 2295.1295,
+  "migration_cost_m_ms": 2857.0,
+  "switching_overhead_o_ms": 37606.7858,
+  "break_even_nominal_windows": 16,
+  "break_even_conservative_windows": 18,
+  "net_benefit_nominal_by_horizon_ms": {
+    "5": -27684.5158,
+    "10": -14905.2458,
+    "20": 10653.2942,
+    "50": 87328.9142,
+    "100": 215121.6142
+  },
+  "net_benefit_conservative_by_horizon_ms": {
+    "5": -28988.1383,
+    "10": -17512.4908,
+    "20": 5438.8042,
+    "50": 74292.6892,
+    "100": 189049.1642
+  },
+  "decision": "SWITCH_APPROVED",
+  "rationale": "Conservative G_cons=2295.13 ms/window recovers M+O=40463.79 ms in 18 <= 20 windows (Net_H20=5438.8042)."
+}

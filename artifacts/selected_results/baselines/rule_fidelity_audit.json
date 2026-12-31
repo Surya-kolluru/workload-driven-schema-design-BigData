@@ -1,0 +1,139 @@
+{
+  "generated_at_utc": "2026-12-28T19:32:35.750230+00:00",
+  "paper_doi": "10.46481/jnsps.2023.1089",
+  "pdf_sha256": "d5a4aa2206dbe0d879c774db720f4c58fb1fd17c38e9c201f470c5c9337a7ad3",
+  "paper_implementation_status": "CONCEPTUAL_ONLY_FUTURE_WORK_P23",
+  "b1_is_official_author_code": false,
+  "rules_audited": 15,
+  "relationship_rules_r1_to_r6_verified": true,
+  "sakila_language_film_path_collision_detected": false,
+  "northwind_pure_r1_junctions_dropped": true,
+  "northwind_b1_collection_count": 11,
+  "dataset_rule_applications": [
+    {
+      "dataset": "sakila",
+      "collections": 16,
+      "relationships": 22,
+      "rule_mapping_counts": [
+        {
+          "rule_id": "BP_REL_R1",
+          "mapping_type": "ASSOCIATION_COLLECTION",
+          "classification": "IMPLEMENTATION_ADAPTATION",
+          "count": 4
+        },
+        {
+          "rule_id": "BP_REL_R2",
+          "mapping_type": "REFERENCE",
+          "classification": "IMPLEMENTATION_ADAPTATION",
+          "count": 1
+        },
+        {
+          "rule_id": "BP_REL_R3",
+          "mapping_type": "EMBED_MANY",
+          "classification": "DIRECTLY_SPECIFIED",
+          "count": 1
+        },
+        {
+          "rule_id": "BP_REL_R4",
+          "mapping_type": "DUPLICATED_EMBEDDING",
+          "classification": "INTERPRETED_FROM_EXAMPLE",
+          "count": 15
+        },
+        {
+          "rule_id": "BP_REL_R4",
+          "mapping_type": "REFERENCE",
+          "classification": "IMPLEMENTATION_ADAPTATION",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "dataset": "northwind",
+      "collections": 11,
+      "relationships": 13,
+      "rule_mapping_counts": [
+        {
+          "rule_id": "BP_REL_R1",
+          "mapping_type": "ASSOCIATION_COLLECTION",
+          "classification": "IMPLEMENTATION_ADAPTATION",
+          "count": 2
+        },
+        {
+          "rule_id": "BP_REL_R1",
+          "mapping_type": "BIDIRECTIONAL_REFERENCE_ARRAY",
+          "classification": "INTERPRETED_FROM_EXAMPLE",
+          "count": 4
+        },
+        {
+          "rule_id": "BP_REL_R3",
+          "mapping_type": "EMBED_MANY",
+          "classification": "DIRECTLY_SPECIFIED",
+          "count": 4
+        },
+        {
+          "rule_id": "BP_REL_R4",
+          "mapping_type": "DUPLICATED_EMBEDDING",
+          "classification": "INTERPRETED_FROM_EXAMPLE",
+          "count": 2
+        },
+        {
+          "rule_id": "BP_REL_R5",
+          "mapping_type": "REFERENCE",
+          "classification": "UNDERSPECIFIED",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "dataset": "tpch_sf001",
+      "collections": 8,
+      "relationships": 8,
+      "rule_mapping_counts": [
+        {
+          "rule_id": "BP_REL_R1",
+          "mapping_type": "ASSOCIATION_COLLECTION",
+          "classification": "IMPLEMENTATION_ADAPTATION",
+          "count": 2
+        },
+        {
+          "rule_id": "BP_REL_R3",
+          "mapping_type": "EMBED_MANY",
+          "classification": "DIRECTLY_SPECIFIED",
+          "count": 1
+        },
+        {
+          "rule_id": "BP_REL_R4",
+          "mapping_type": "DUPLICATED_EMBEDDING",
+          "classification": "INTERPRETED_FROM_EXAMPLE",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "dataset": "tpch_sf01",
+      "collections": 8,
+      "relationships": 8,
+      "rule_mapping_counts": [
+        {
+          "rule_id": "BP_REL_R1",
+          "mapping_type": "ASSOCIATION_COLLECTION",
+          "classification": "IMPLEMENTATION_ADAPTATION",
+          "count": 2
+        },
+        {
+          "rule_id": "BP_REL_R3",
+          "mapping_type": "EMBED_MANY",
+          "classification": "DIRECTLY_SPECIFIED",
+          "count": 1
+        },
+        {
+          "rule_id": "BP_REL_R4",
+          "mapping_type": "DUPLICATED_EMBEDDING",
+          "classification": "INTERPRETED_FROM_EXAMPLE",
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "status": "PASS"
+}
