@@ -1,0 +1,61 @@
+# Phase 9 Minimum-Viable Adaptive Schema Re-Decision Configuration (N5)
+# Project: Workload-Driven Embed/Reference Schema Design
+# Thresholds calibrated strictly on separate dev episodes and frozen before test evaluation.
+
+version: "1.0.0"
+phase: "phase9_adaptive_redecision"
+objective_version: "2.0.0-template-accounting"
+bson_hard_limit_bytes: 16777216
+seed: 20260901
+
+windowing:
+  window_size_ops: 40            # Frozen within [30, 60] op budget before evaluation
+  min_observations_per_window: 30
+  live_episode_windows: 6        # 6 x 40 = 240 live Northwind SQL/MQL ops
+  dev_calibration_episodes: 3
+
+detector:
+  # Frozen after dev-split calibration (never tuned on test windows)
+  jsd_template_threshold: 0.14
+  rw_ratio_delta_threshold: 0.25
+  jsd_relationship_threshold: 0.12
+  persistence_windows: 2         # Consecutive drifted windows required to confirm
+  cooldown_windows: 2            # Suppress re-triggering for c windows after switch decision
+
+candidate_selection:
+  allowed_candidate_actions:
+    - "REFERENCE"
+    - "EMBED_ONE"
+    - "EMBED_MANY"
+    - "DUPLICATED_EMBEDDING"
+    - "ASSOCIATION_COLLECTION"
+  require_distinct_physical_layout: true
+  require_bson_and_growth_feasible: true
+  require_full_query_mutation_support: true
+  default_growth_factor: 2.0
+
+empirical_probing:
+  dataset: "northwind"
+  probe_repetitions: 3           # Short paired bounded probes (descriptive only)
+  probe_window_ops: 40
+  warmup_select_ops: 8
+
+breakeven:
+  default_planning_horizon_windows: 20
+  projection_horizons: [5, 10, 20, 50, 100]
+  # Explicit non-double-counted monitoring/optimization/probe amortized overhead (ms)
+  conservative_rule: "min_paired_probe_saving_ms"
+  reject_nonpositive_conservative_saving: true
+  reject_exceeding_horizon: true
+
+policies_ablation:
+  - "STATIC"
+  - "DRIFT_ONLY_SWITCH"
+  - "FULL_ADAPTIVE"
+  - "FULL_ADAPTIVE_NO_COOLDOWN"
+
+guardrails:
+  min_free_disk_gb: 10.0
+  min_free_ram_gb: 1.0
+  preserve_frozen_b5_plans: true
+  preserve_canonical_snapshots: true
